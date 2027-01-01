@@ -317,8 +317,8 @@
   border-color: var(--atelier-bronze);
 }
 
-/* The Raft of the Medusa. Keep the horizon and the raised scarf clear of
- * the portrait. Only the painting rocks, with passing light over the sky. */
+/* The Raft of the Medusa. Only the living figures move. Keep the
+ * canvas registered to the painting as the viewport crops its edges. */
 .about-sea {
   position: fixed;
   inset: 0;
@@ -327,26 +327,31 @@
   pointer-events: none;
   background: #090a0b;
 }
-.about-sea__swell {
+.about-sea__painting {
   position: absolute;
   inset: 3.8rem -6% 0 13%;
-  transform-origin: 58% 59%;
+  opacity: 0.94;
 }
-.about-sea__swell img {
+.about-sea__painting img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 68% 9%;
   filter: saturate(0.65) contrast(1.04);
-  opacity: 0.94;
 }
-.about-sea__swell::after {
+.about-sea__painting canvas {
+  position: absolute;
+  filter: saturate(0.65) contrast(1.04);
+  mask-image: linear-gradient(to right, transparent, black 4% 96%, transparent), linear-gradient(to bottom, transparent, black 4% 96%, transparent);
+  mask-composite: intersect;
+}
+.about-sea__painting::after {
   content: "";
   position: absolute;
   inset: -6% -22%;
   background: linear-gradient(109deg, transparent 24%, rgba(7, 10, 16, 0.48) 47%, transparent 68%, rgba(3, 8, 16, 0.37) 83%);
-  opacity: 0.65;
+  opacity: 0.48;
 }
 .about-sea::before {
   content: "";
@@ -354,7 +359,7 @@
   z-index: 1;
   inset: 6% 0 36% 51%;
   background: radial-gradient(ellipse at 57% 41%, rgba(171, 201, 216, 0.18), transparent 57%);
-  opacity: 0.28;
+  opacity: 0.36;
 }
 .about-sea::after {
   content: "";
@@ -374,116 +379,19 @@
     bottom: auto;
     height: calc(12rem + var(--sea-height));
   }
-  .about-sea__swell {
-    inset: 10.3rem 0 0;
+  .about-sea__painting {
+    inset: 11.6rem 0 0;
   }
-  .about-sea__swell img {
-    object-position: 64% 24%;
+  .about-sea__painting img {
+    object-position: 64% 0%;
   }
   .about-sea::before {
     inset: 10rem -7% 25% 27%;
   }
   .about-sea::after {
     background:
-      linear-gradient(180deg, #090a0b 0 10.4rem, rgba(6, 9, 14, 0.46) 12.35rem, transparent 51% 68%, rgba(9, 9, 10, 0.31) 83%, #0b0a09 99%),
+      linear-gradient(180deg, #090a0b 0 11.6rem, rgba(6, 9, 14, 0.37) 12.65rem, transparent 48% 68%, rgba(9, 9, 10, 0.31) 83%, #0b0a09 99%),
       linear-gradient(90deg, rgba(8, 9, 12, 0.32), transparent 62%), rgba(5, 19, 32, 0.07);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  /* Two layers drift by exactly one tile per pass. Keep the spray over
-   * the sky and water, outside the text and portrait. */
-  .about-sea__rain {
-    position: absolute;
-    inset: 6% 0 0 48%;
-    mask-image: radial-gradient(ellipse at 63% 36%, black 14%, transparent 74%);
-  }
-  .about-sea__rain::before,
-  .about-sea__rain::after {
-    content: "";
-    position: absolute;
-    inset: -260px -38% 0 -28%;
-    background: url("../img/profile/rain.svg") repeat;
-    animation: sea-rain 1.33s linear infinite;
-    opacity: 0.46;
-  }
-  .about-sea__rain::after {
-    background-size: 280px 210px;
-    background-position: 127px 50px;
-    animation-duration: 2.2s;
-    animation-delay: -1.2s;
-    opacity: 0.3;
-    --fall-y: 210px;
-  }
-  .about-sea::before {
-    animation: raft-light 9s ease-in-out -1.3s infinite;
-  }
-  .about-sea__swell {
-    animation: raft-roll 8.5s ease-in-out -1s infinite;
-  }
-  .about-sea__swell::after {
-    animation: raft-shadow 8s ease-in-out -2.3s infinite alternate;
-  }
-}
-@keyframes raft-roll {
-  0%,
-  100% {
-    transform: translate3d(-1.4%, 1.7%, 0) rotate(-0.98deg) scale(1.06);
-  }
-  26% {
-    transform: translate3d(0.68%, -1.85%, 0) rotate(0.8deg) scale(1.077);
-  }
-  51% {
-    transform: translate3d(1.47%, 0.94%, 0) rotate(1.1deg) scale(1.06);
-  }
-  76% {
-    transform: translate3d(-0.14%, -1.15%, 0) rotate(-0.54deg) scale(1.07);
-  }
-}
-@keyframes raft-shadow {
-  0% {
-    transform: translateX(-14%);
-    opacity: 0.84;
-  }
-  36% {
-    opacity: 0.45;
-  }
-  66% {
-    opacity: 0.7;
-  }
-  100% {
-    transform: translateX(14%);
-    opacity: 0.39;
-  }
-}
-@keyframes raft-light {
-  0%,
-  100% {
-    opacity: 0.08;
-    transform: translateX(-12%);
-  }
-  28% {
-    opacity: 0.91;
-  }
-  53% {
-    opacity: 0.11;
-    transform: translateX(12%);
-  }
-  81% {
-    opacity: 0.44;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) and (max-width: 47.99em) {
-  .about-sea__rain {
-    inset: 9rem 0 0 10%;
-  }
-}
-@keyframes sea-rain {
-  from {
-    transform: skewX(-16.7deg) translateY(0);
-  }
-  to {
-    transform: skewX(-16.7deg) translateY(var(--fall-y, 240px));
   }
 }
 
