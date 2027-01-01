@@ -2,7 +2,6 @@
   "use strict";
   var data = null,
     currentLayer = 12,
-    cropImage = new Image(),
     generation = 0;
   var exampleNames = {
     "routing-win": "iNaturalist · flowers",
@@ -47,6 +46,7 @@
     $("#input-preview").src = "examples/example-" + name + ".webp";
     $("#input-preview").alt = exampleNames[name] + " — selected benchmark example";
     $("#image-name").textContent = exampleNames[name];
+    $("#blur-demo").setAttribute("href", "../?example=" + name + "#demo");
     return fetch("examples/" + name + ".json")
       .then(function (r) {
         if (!r.ok) throw new Error("Could not load this recorded model run. Please try another example.");
@@ -114,9 +114,8 @@
       "%. Recorded inference time " +
       fmt(result.inference_ms, 0) +
       " ms. No training or threshold fitting uses this input.";
-    cropImage = new Image();
-    cropImage.onload = drawMap;
-    cropImage.src = result.crop;
+    $("#patch-source").src = result.crop;
+    $("#patch-source").alt = result.display_name + " — model crop";
     selectLayer(currentLayer);
   }
   function drawChart() {
@@ -208,14 +207,13 @@
     drawMap();
   }
   function drawMap() {
-    if (!data || !cropImage.complete || !cropImage.naturalWidth) return;
+    if (!data) return;
     var r = data.layers[currentLayer - 1],
       canvas = $("#patch-canvas"),
       ctx = canvas.getContext("2d"),
       size = canvas.width,
       grid = data.patch_grid;
     ctx.clearRect(0, 0, size, size);
-    ctx.drawImage(cropImage, 0, 0, size, size);
     var low = Math.min.apply(null, r.patch_scores),
       high = Math.max.apply(null, r.patch_scores),
       span = high - low || 1,
@@ -236,6 +234,14 @@
       "Layer " + currentLayer + " local ID-match map on the actual model crop. Strongest patch matches " + r.patch_classes[best] + "."
     );
   }
+  function updateSplit() {
+    var slider = $("#patch-split"),
+      split = Number(slider.value);
+    slider.parentElement.style.setProperty("--split", split + "%");
+    slider.setAttribute("aria-valuetext", split + "% original, " + (100 - split) + "% local matches");
+  }
+  $("#patch-split").addEventListener("input", updateSplit);
+  updateSplit();
   $("#chart-mode").addEventListener("change", drawChart);
   $("#layer-select").addEventListener("change", function () {
     selectLayer(Number(this.value));

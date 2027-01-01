@@ -22,10 +22,11 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="method-interactive.css?v=orlando-1" />
-    <script src="script.js?v=orlando-1" defer></script>
+    <script src="route-map.js?v=profiles-1" defer></script>
+    <script src="script.js?v=profiles-1" defer></script>
     <script src="method-interactive.js?v=orlando-1" defer></script>
-    <link rel="stylesheet" href="layer-lesson.css" />
-    <script src="layer-lesson.js?v=20261103-paper" defer></script>
+    <link rel="stylesheet" href="layer-lesson.css?v=profiles-1" />
+    <script src="layer-lesson.js?v=profiles-1" defer></script>
     <link rel="stylesheet" href="webcontex.css?v=rose-1" />
     <link rel="stylesheet" href="space-theme.css?v=rose-1" />
     <link rel="stylesheet" href="web-story.css?v=wacv27-1" />
@@ -41,6 +42,11 @@
     <script src="bird-finale.js?v=wacv27-2" defer></script>
     <script src="webcontex.js?v=rose-1" defer></script>
     <link rel="stylesheet" href="voyager.css?v=orlando-1" />
+    <link rel="stylesheet" href="route-map.css?v=profiles-1" />
+    <link rel="stylesheet" href="gallery.css?v=profiles-1" />
+    <script src="gallery.js?v=profiles-1" defer></script>
+    <link rel="stylesheet" href="probe.css?v=profiles-1" />
+    <script src="probe.js?v=profiles-1" defer></script>
   </head>
   <body class="voyager-page">
     <a class="skip" href="#main">Skip to content</a>
@@ -59,12 +65,12 @@
         <span></span><span></span>
       </button>
       <nav id="project-nav" aria-label="Main navigation">
+        <a id="demo-link" href="demo/">Demo</a>
         <a href="#layer-evidence">Interpretability</a>
         <a href="#method">Method</a>
         <a href="#webcontex">WebContEX</a>
         <a href="#results">Results</a>
         <a href="#resources">Paper &amp; citation</a>
-        <a href="demo/">Demo ↗</a>
       </nav>
     </header>
 
@@ -83,7 +89,7 @@
           </p>
           <div class="hero-actions">
             <a class="button" href="assets/manuscript.pdf">Read the paper <span aria-hidden="true">↗</span></a
-            ><a class="text-link" href="#layer-evidence">See how it works <span aria-hidden="true">↓</span></a>
+            ><a class="text-link" id="probe-launch" href="demo/">Try the demo <span aria-hidden="true">↓</span></a>
           </div>
           <div class="authors">
             <a href="https://mezosky.github.io/">Ignacio Meza de la Jara<sup>1,3</sup></a
@@ -289,6 +295,83 @@
             >Voyager <span class="metric-name">AUROC ↑</span>
           </div>
           <a href="#results">All results ↓</a>
+        </div>
+      </section>
+      <section id="demo" class="probe wrap" aria-label="Interactive demo" hidden>
+        <div class="probe-heading">
+          <button type="button" id="probe-toggle" aria-controls="probe-view" aria-expanded="false">
+            <span class="probe-expand" aria-hidden="true"></span>
+            <span>Interactive demo<small>Choose a photo to reveal the evidence.</small></span>
+          </button>
+          <div class="probe-picker" role="group" aria-label="Choose a recorded example"></div>
+        </div>
+        <div id="probe-view" hidden>
+          <p class="probe-loading" role="status">Loading the recorded scores…</p>
+          <div class="probe-intro">
+            <p id="probe-source"></p>
+            <h2 id="probe-title"></h2>
+            <p id="probe-story"></p>
+          </div>
+          <figure class="probe-figure">
+            <div class="probe-labels"><span>Original</span><span id="probe-map-name">Voyager</span></div>
+            <div class="probe-wipe">
+              <img
+                id="probe-photo"
+                src="demo/examples/example-routing-win.webp"
+                alt="Flowers from iNaturalist"
+                loading="lazy"
+                width="224"
+                height="224"
+              />
+              <canvas id="probe-overlay" width="448" height="448" aria-hidden="true"></canvas>
+              <span class="probe-divider" aria-hidden="true"><i></i></span>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="42"
+                id="probe-split"
+                aria-label="Reveal the original photo"
+                aria-describedby="probe-read"
+              />
+            </div>
+            <figcaption id="probe-read">
+              <span class="probe-key">Less change<i aria-hidden="true"></i>More change</span>
+              Drag the divider. The outline marks the 10% most sensitive pixels.
+            </figcaption>
+          </figure>
+          <div class="probe-models" role="group" aria-label="Compare detectors on the original image">
+            <button type="button" data-probe="12"><span>Last layer</span><strong></strong></button>
+            <button type="button" data-probe="0" aria-pressed="true"><span>Voyager</span><strong></strong></button>
+          </div>
+          <div class="probe-controls">
+            <div class="probe-layers-head">
+              <h3>Layer contributions</h3>
+              <span>Select a bar</span>
+            </div>
+            <div class="probe-bars" role="group" aria-label="Select a layer to show its sensitivity map"></div>
+            <div id="probe-observation" role="status"></div>
+            <div class="probe-links">
+              <details>
+                <summary>How to read this</summary>
+                <p>
+                  For each photo we blurred a 48 × 48 window at 2,025 positions, moving four pixels at a time. We ran CLIP and the five routers again
+                  for every position. These results are precomputed.
+                </p>
+                <p>
+                  Each pixel shows the average absolute score change for windows covering it. Each map uses its own color scale. The contour encloses
+                  the top 10% of pixels by sensitivity. A bright region tells us the score is sensitive to blur there.
+                </p>
+                <p>
+                  On the original photo, bars above zero favor acceptance and bars below zero favor rejection. Each bar is the layer’s weighted
+                  contribution to Voyager’s margin on the original photo. Gray numbers mark unused layers. The last layer alone uses its own
+                  threshold. Both detectors are calibrated to retain 95% of known images.
+                </p>
+              </details>
+              <a id="probe-trace" href="demo/">Full model trace ↗</a>
+            </div>
+          </div>
+          <p id="probe-error" role="alert" hidden>Couldn’t load this example. <a href="demo/">Open the recorded examples ↗</a></p>
         </div>
       </section>
       <section id="layer-evidence" class="case-study wrap" aria-labelledby="case-title" data-ui>
@@ -1656,7 +1739,7 @@
                 </details>
               </div>
             </div>
-            <section aria-labelledby="rose-title" class="rose-study">
+            <section aria-labelledby="rose-title" class="rose-study" id="gallery">
               <h3 id="rose-title">One search, three kinds of rose</h3>
               <p>
                 Searching Wikimedia Commons for “rose photo” returned a flower, a window and a bird. All three provide weak outlier supervision. The
@@ -2074,18 +2157,89 @@
         <div class="wrap section">
           <div class="section-intro">
             <h2 id="evidence-title">Which layers does Voyager choose?</h2>
-            <p>Explore the layers Voyager selects across datasets, then compare the routes it uses for individual images.</p>
+            <p>
+              All five routers favor layers 3–7 for ImageNet and 1–3 for DTD textures. For iNaturalist, they combine early layers with layers 8 and
+              10.
+            </p>
           </div>
-          <div class="evidence-layout">
-            <div class="evidence-index" aria-label="Research figure selector">
-              <button type="button" class="chosen" data-figure="routes" aria-pressed="true">
-                Layer use<span>How the selected depths are distributed ↗</span></button
-              ><button type="button" data-figure="sparsity" aria-pressed="false">
-                Sparse experts<span>The effect of allowing more layers ↗</span></button
-              ><button type="button" data-figure="evidence" aria-pressed="false">
-                Routed examples<span>Recorded evidence from the paper ↗</span>
-              </button>
+          <div class="evidence-layout" id="layer-use">
+            <div class="figure-guide">
+              <div class="evidence-index" role="group" aria-label="Research figure selector">
+                <button type="button" class="chosen" data-figure="routes" aria-pressed="true">Layer use<span>Compare five datasets</span></button>
+                <button type="button" data-figure="sparsity" aria-pressed="false">Sparse experts<span>How many layers help?</span></button>
+                <button type="button" data-figure="evidence" aria-pressed="false">Routed examples<span>Follow individual images</span></button>
+              </div>
+              <div class="route-help" hidden>
+                <h3>How to read the maps</h3>
+                <p>A shows how often each CLIP layer appears in a route. We omit layer 12 because every route includes it.</p>
+                <p>
+                  B compares each layer with the average for layers 1–11. We do this separately for each router and dataset, then average the five
+                  differences.
+                </p>
+                <p>To see how much a layer contributes to a single decision, <a class="route-try" href="demo/">try the demo</a>.</p>
+                <a href="assets/manuscript.pdf#page=8">See the figure in the paper ↗</a>
+              </div>
             </div>
+            <figure id="route-map" hidden aria-label="Voyager layer selection across five datasets">
+              <div class="route-panel">
+                <div class="route-head">
+                  <h3 id="route-rate"><span>A</span>Selection rate</h3>
+                  <div class="route-scale" aria-label="Scale from 0 to 70 percent"><span>0%</span><span>35%</span><span>70%</span></div>
+                </div>
+                <table aria-labelledby="route-rate" aria-describedby="route-hint"></table>
+              </div>
+              <div id="route-detail" aria-live="polite" aria-atomic="true">
+                <strong></strong>
+                <dl>
+                  <div>
+                    <dt>Selected</dt>
+                    <dd></dd>
+                  </div>
+                  <div>
+                    <dt>Dataset mean</dt>
+                    <dd></dd>
+                  </div>
+                  <div>
+                    <dt>Difference</dt>
+                    <dd></dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="route-panel">
+                <div class="route-head">
+                  <h3 id="route-diff"><span>B</span>Difference from average</h3>
+                  <div class="route-scale" aria-label="Scale from minus 32 to plus 32 percentage points">
+                    <span>−32</span><span>0</span><span>+32 pp</span>
+                  </div>
+                </div>
+                <table aria-labelledby="route-diff" aria-describedby="route-hint route-stability"></table>
+              </div>
+              <figcaption>
+                <span id="route-stability">Orange outlines mark layers above average for all five routers.</span>
+                <span id="route-hint">Select a cell or use the arrow keys to compare both maps. Differences are in percentage points (pp).</span>
+              </figcaption>
+              <script type="application/json" id="route-data">
+                {
+                  "rows": ["ImageNet-1K ID", "iNaturalist", "Places", "SUN", "DTD"],
+                  "blocks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+                  "inclusion": [
+                    [44.5608, 50.408, 59.4096, 56.7352, 54.1212, 50.6072, 52.0132, 40.9968, 26.1256, 24.4448, 20.2456],
+                    [65.932, 51.722, 50.412, 6.97, 10.2, 7.562, 14.694, 58.414, 42.344, 57.662, 16.034],
+                    [57.556, 23.734, 26.736, 12.61, 18.452, 35.534, 24.032, 18.68, 27.748, 31.742, 38.946],
+                    [51.436, 31.864, 31.016, 23.374, 25.306, 33.666, 28.554, 24.788, 33.834, 37.8, 38.54],
+                    [50.10994, 42.25532, 32.43262, 11.12766, 12.28014, 14.71986, 14.84398, 13.48582, 10.91134, 23.34398, 32.15604]
+                  ],
+                  "enrichment": [
+                    [0.954618, 6.801818, 15.803418, 13.129018, 10.515018, 7.001018, 8.407018, -2.609382, -17.480582, -19.161382, -23.360582],
+                    [31.209636, 16.999636, 15.689636, -27.752364, -24.522364, -27.160364, -20.028364, 23.691636, 7.621636, 22.939636, -18.688364],
+                    [28.849636, -4.972364, -1.970364, -16.096364, -10.254364, 6.827636, -4.674364, -10.026364, -0.958364, 3.035636, 10.239636],
+                    [18.692545, -0.879455, -1.727455, -9.369455, -7.437455, 0.922545, -4.189455, -7.955455, 1.090545, 5.056545, 5.796545],
+                    [26.685695, 18.831075, 9.008375, -12.296585, -11.144105, -8.704385, -8.580265, -9.938425, -12.512905, -0.080265, 8.731795]
+                  ],
+                  "stable": [[3, 4, 5, 6, 7], [1, 2, 3, 8, 10], [1, 11], [1], [1, 2, 3]]
+                }
+              </script>
+            </figure>
             <figure class="evidence-frame">
               <a id="figure-link" href="assets/routes.webp" aria-label="Open the selected research figure at full resolution"
                 ><img

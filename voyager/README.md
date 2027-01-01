@@ -16,7 +16,7 @@ The published page is https://mezosky.github.io/voyager/. The original checkout 
 - The FPR@95 tables are transcribed from `tables/main_results.tex` in Round 2 v2; all 80 values across both shot settings were checked against the source. Numbers and figures were preserved by the camera-ready revision.
 - All headline results are explicitly ImageNet-1K / CLIP ViT-B/16 / four ID shots per class **plus WebContEX**. Local-Prompt's four-shot average is 27.66; Voyager's is 18.86. The 8.8-point difference is rounded. One-shot Local-Prompt is the authors' rerun.
 - `method.webp` is extracted from Figure 4 in the completed camera-ready PDF, including the corrected context label.
-- `routes.webp` comes from `images/voyager_layer_distribution.pdf`.
+- The linked heatmaps at `#layer-use` use the aggregate measurements from `voyager_layer_distribution.json`. Inclusion is a percentage. Enrichment is the mean of five differences in percentage points, each relative to that router’s dataset average over layers 1–11. The orange outlines use the original five-router agreement flags. Layer 12 is always included. The paper figure `routes.webp` remains available without JavaScript.
 - `evidence.webp` comes from `images/imagenet_voyager_route_evidence.pdf`.
 - `sparsity.webp` comes from `images/fig_sparsity_analysis.pdf`. It is explicitly labeled a **random-selection diagnostic**, not Voyager's result.
 - `example-*.webp` are four photographic excerpts from the recorded routing figure: DTD, iNaturalist, Places, and SUN. They are reproduced as paper research examples, not newly sourced stock photos or new model predictions. The page credits the authors' paper; underlying benchmark-image rights remain with their respective rights holders. No separate photography licence is asserted.
@@ -40,6 +40,16 @@ Citation metadata is provisional camera-ready metadata, with no fabricated DOI o
 - No full Jekyll build was run on AIML-PC: its Ruby environment has Bundler but no Jekyll executable. This addition consists only of static files; the existing GitHub pull-request build remains the integration check.
 
 Design direction: **One motif**, seed **1931247166**. The sparse, final-layer-anchored expert supplies the recurring layer-stack shape. The proof layout was redrawn to a table because the content is quantitative evidence, not partner logos; the palette was mapped to the paper's scientific figures and the navy/teal consultation direction. The folder-stack hero geometry is expressed as actual CLIP layers, and a manually selected figure replaces automatic cycling so readers control scientific comparisons. The live element is the binary routing explainer. Motion is limited to layer entrances, section entrances, and control feedback; no unrelated footage was added.
+
+## Recorded sensitivity demo
+
+The expandable `#demo` section accepts `?example=routing-win`, `id-rescue`, `texture-win` or `failure` before the fragment. The image wipe compares the original 224 × 224 crop with its score sensitivity to local blur. Both detectors and the selected layer bars use the same image. The readout distinguishes the baseline’s independently calibrated margin from layer 12’s weighted contribution to Voyager.
+
+Each `demo/examples/*-blur.bin` stores a 45 × 45 grid in row-major order with 13 little-endian Float32 scores per position. Each record contains the recomputed Voyager ensemble score followed by CLIP layer scores 1–12. For each position we replaced one 48 × 48 window with the same area of the Gaussian-blurred crop (radius 15). Top-left coordinates run from 0 through 176 in steps of 4. These measurements use the same model and original crops as the four JSON traces. The unperturbed scores, thresholds and routes matched the original traces. The browser averages absolute score changes for all windows covering a pixel and scales each map independently. The outline marks the top decile.
+
+The detailed explorer at `demo/` has a second wipe for patch-level class matches. Its map and the blur test answer different questions. All outputs are recorded and no images are uploaded.
+
+The compact WebContEX galleries at `#gallery` open in a native dialog. The 22 image pairs stay synchronized with the active chart markers, similarities and credits.
 
 ## Interactive architecture
 

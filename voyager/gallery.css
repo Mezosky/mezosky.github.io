@@ -1,0 +1,302 @@
+/* A short contact sheet by the search example. Keep credits inline without JS. */
+.rose-study .rose-images.wg-ready {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.1vw, 16px);
+  margin-top: 18px;
+}
+.rose-images.wg-ready img {
+  aspect-ratio: 1.32;
+}
+.rose-images.wg-ready figcaption {
+  font-size: clamp(13px, 1.12vw, 16px);
+  line-height: 1.25;
+  padding-top: 8px;
+  text-wrap: pretty;
+}
+@media screen {
+  .rose-images.wg-ready small {
+    display: none;
+  }
+}
+@media (max-width: 580px) {
+  .rose-images.wg-ready figcaption {
+    text-align: center;
+  }
+}
+@media (min-width: 960px) {
+  .rose-study:has(.wg-ready) {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    column-gap: clamp(28px, 5vw, 80px);
+    grid-template-rows: 1fr auto auto 1fr;
+  }
+  .rose-study:has(.wg-ready) h3 {
+    grid-row: 2;
+  }
+  .rose-study:has(.wg-ready) > p {
+    grid-row: 3;
+  }
+  .rose-study .rose-images.wg-ready {
+    grid-area: 1 / 2 / 5 / 3;
+    align-self: center;
+    margin-top: 0;
+  }
+}
+.ctx-details .ctx-gallery.wg-ready {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 620px;
+  gap: clamp(8px, 1.1vw, 16px);
+}
+.ctx-gallery.wg-ready img {
+  aspect-ratio: 1.15;
+}
+.wc-samples.wg-ready {
+  width: 100%;
+  max-width: 580px;
+  justify-self: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wc-samples.wg-ready img {
+  height: clamp(96px, min(31cqw, 16vw), 162px);
+}
+.wc-samples.wg-ready figure > div {
+  background: transparent;
+}
+.wc-samples.wg-ready .wg-thumb {
+  margin-inline: auto;
+  width: fit-content;
+  max-width: 100%;
+}
+.wc-samples.wg-ready .wg-thumb img {
+  width: auto;
+}
+.wg-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.wg-thumb span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.wg-thumb svg,
+.wg-viewer svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wg-thumb svg {
+  position: absolute;
+  z-index: 1;
+  bottom: 5px;
+  right: 5px;
+  color: white;
+  width: 19px;
+  height: 19px;
+  filter: drop-shadow(0 1px 2px #071021);
+}
+@media (hover: hover) {
+  .wg-thumb svg {
+    opacity: 0;
+  }
+  .wg-thumb:is(:hover, :focus-visible) svg {
+    opacity: 1;
+  }
+}
+
+html:has(.wg-viewer[open]) {
+  overflow: hidden;
+}
+.wg-viewer {
+  color: #f6faff;
+  background: var(--space, #0e1a31);
+  border: 0;
+  width: min(740px, 94vw);
+  max-width: none;
+  max-height: 95vh;
+  max-height: 95dvh;
+  margin: auto;
+  padding: 8px clamp(12px, 2.3vw, 30px) 10px;
+  overscroll-behavior: contain;
+}
+.wg-viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+.wg-viewer.wg-context {
+  width: min(500px, 94vw);
+}
+.wg-context .wg-stage img {
+  height: min(52vh, 345px);
+  height: min(52dvh, 345px, 84vw);
+}
+.wg-viewer.wg-pair {
+  width: min(960px, 94vw);
+}
+.wg-viewer::backdrop {
+  background: rgba(5, 14, 31, 0.86);
+}
+.wg-viewer .wg-bar,
+.wg-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wg-viewer #wg-title {
+  font-size: clamp(16px, 1.5vw, 21px);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.wg-viewer button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: 0;
+}
+.wg-viewer button:hover,
+.wg-viewer a {
+  color: #9fe3c8;
+}
+.wg-viewer :focus-visible {
+  outline: 2px solid #9fe3c8;
+  outline-offset: 1px;
+}
+.wg-stage {
+  display: grid;
+  overflow: auto;
+  padding-bottom: 4px;
+  gap: 14px;
+  margin: 12px 0;
+  text-align: center;
+}
+.wg-stage figure {
+  min-width: 0;
+}
+.wg-stage img {
+  width: 100%;
+  height: min(59vh, 600px);
+  height: min(59dvh, 600px);
+  object-fit: contain;
+}
+.wg-stage figcaption {
+  color: inherit;
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.wg-stage small {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: #c5d2e3;
+}
+.wg-stage a {
+  text-underline-offset: 3px;
+}
+.wg-navigation {
+  justify-content: center;
+  border-top: 1px solid #354762;
+  padding-top: 6px;
+  color: #c5d2e3;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.wg-navigation span {
+  min-width: 104px;
+  text-align: center;
+}
+.wg-pair .wg-stage {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wg-pair .wg-stage img {
+  height: min(41vh, 375px);
+  height: min(41dvh, 375px);
+}
+.wg-pair .wg-stage figure > strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #adbdff;
+  font-size: 15px;
+  font-weight: 600;
+}
+.wg-pair .wg-stage figure + figure > strong {
+  color: #ffb498;
+}
+.wg-pair .wg-similarity {
+  color: #d0dceb;
+  font-size: 15px;
+  grid-column: 1/-1;
+  justify-self: center;
+}
+.wg-pair .wg-similarity strong {
+  color: #9fe3c8;
+}
+@media (max-width: 580px) {
+  .wg-pair .wg-stage {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 6px 0;
+  }
+  .wg-pair .wg-stage img {
+    height: min(22vh, 215px);
+    height: min(22dvh, 215px, max(115px, 46dvh - 161px));
+  }
+  .wg-pair .wg-stage figure > strong {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .wg-pair .wg-stage figcaption {
+    font-size: 15px;
+    margin-top: 5px;
+  }
+  .wg-pair .wg-stage small {
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  .wg-pair .wg-similarity {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wg-thumb img {
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.25, 1);
+  }
+  .wg-thumb svg {
+    transition: opacity 0.2s;
+  }
+  .wg-thumb:is(:hover, :focus-visible) img {
+    transform: scale(1.045);
+  }
+  .wg-stage figure {
+    animation: wg-show 0.24s ease-out;
+  }
+  @keyframes wg-show {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}

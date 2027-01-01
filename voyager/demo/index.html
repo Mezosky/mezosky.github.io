@@ -9,9 +9,9 @@
     />
     <title>Voyager | Explore the layer evidence</title>
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="demo.css?v=orlando-1" />
+    <link rel="stylesheet" href="demo.css?v=orlando-2" />
     <link rel="stylesheet" href="../space-theme.css" />
-    <script src="demo.js?v=orlando-1" defer></script>
+    <script src="demo.js?v=orlando-2" defer></script>
   </head>
   <body>
     <a class="skip" href="#analysis">Skip to analysis</a>
@@ -20,7 +20,7 @@
         ><span class="voyager-rocket" aria-hidden="true">🚀<!-- taste-skill-ignore: brand --></span>Voyager</a
       ><!-- taste-skill-ignore: author-requested rocket identity -->
       <p>ImageNet-1K <span>· CLIP ViT-B/16 · five trained routers</span></p>
-      <a href="../">Project page ↗</a>
+      <a id="blur-demo" href="../?example=routing-win#demo">← Blur sensitivity demo</a>
     </header>
     <div class="workspace">
       <aside class="image-panel" aria-labelledby="image-title">
@@ -107,8 +107,35 @@
                   </select></label
                 >
               </div>
-              <div class="crop-frame">
-                <canvas id="patch-canvas" width="448" height="448" aria-label="Model crop and local patch ID-match map"></canvas>
+              <div class="map-comparison">
+                <div class="comparison-labels" aria-hidden="true"><span>Original</span><span>Local matches</span></div>
+                <div class="crop-frame">
+                  <img id="patch-source" width="224" height="224" alt="" draggable="false" />
+                  <canvas id="patch-canvas" width="448" height="448" aria-label="Local ID matches on the model crop"></canvas>
+                  <input
+                    id="patch-split"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="42"
+                    aria-label="Compare original and local ID matches"
+                    aria-describedby="patch-guide"
+                  />
+                  <div class="split-handle" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 28 16"
+                      width="26"
+                      height="16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M10 3 5 8l5 5M18 3l5 5-5 5" />
+                    </svg>
+                  </div>
+                </div>
               </div>
               <div class="overlay-control">
                 <label for="overlay">Map opacity</label><input id="overlay" type="range" min="0" max="90" value="55" /><output
@@ -122,9 +149,9 @@
                 ><span id="patch-max"></span>
               </div>
               <p id="patch-detail" class="small"></p>
-              <p class="small">
-                Actual 224 × 224 CLIP crop. Colour is local maximum ID-class match within this layer, not attention or causal importance. Map scales
-                vary across layers.
+              <p id="patch-guide" class="small">
+                Drag the divider or use the arrow keys. Deeper green shows a stronger match to an ImageNet class in each patch of the 224 × 224 crop.
+                Each layer has its own scale.
               </p>
             </section>
           </div>

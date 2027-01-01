@@ -24,11 +24,14 @@
   header.addEventListener("focusout", (event) => {
     if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
   });
-  const sections = [...header.querySelectorAll('nav a[href^="#"]')].map((link) => [link, $(link.hash)]);
+  const sections = [...header.querySelectorAll('nav a[href^="#"], #demo-link')].map((link) => [
+    link,
+    $(link.id === "demo-link" ? "#demo" : link.hash),
+  ]);
   let pending = false;
   function updateHeader() {
     pending = false;
-    const here = sections.filter(([, el]) => el.getBoundingClientRect().top <= header.offsetHeight + 95).pop();
+    const here = sections.filter(([, el]) => !el.hidden && el.getBoundingClientRect().top <= header.offsetHeight + 95).pop();
     for (const item of sections) {
       if (item === here) item[0].setAttribute("aria-current", "location");
       else item[0].removeAttribute("aria-current");
@@ -184,6 +187,12 @@
         other.classList.toggle("chosen", chosen);
         other.setAttribute("aria-pressed", String(chosen));
       });
+      const map = $("#route-map");
+      if (map?.dataset.ready) {
+        map.hidden = $(".route-help").hidden = key !== "routes";
+        $(".evidence-frame").hidden = !map.hidden;
+        if (!map.hidden) return;
+      }
       $("#evidence-image").src = `assets/${key}.webp`;
       $("#evidence-image").alt = figures[key].alt;
       $("#figure-link").href = `assets/${key}.webp`;

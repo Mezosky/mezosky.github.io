@@ -1,0 +1,120 @@
+(() => {
+  if (!window.HTMLDialogElement?.prototype.showModal) return;
+
+  const dialog = document.createElement("dialog");
+  dialog.className = "wg-viewer";
+  dialog.setAttribute("aria-labelledby", "wg-title");
+  dialog.innerHTML = `
+    <div class="wg-bar">
+      <h2 id="wg-title"></h2>
+      <button type="button" aria-label="Close gallery" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg>
+      </button>
+    </div>
+    <div class="wg-stage"></div>
+    <div class="wg-navigation">
+      <button type="button" aria-label="Previous">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+      </button>
+      <span role="status" aria-atomic="true"></span>
+      <button type="button" aria-label="Next">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+      </button>
+    </div>`;
+  document.body.append(dialog);
+  const [close, previous, next] = dialog.querySelectorAll("button");
+  const stage = dialog.querySelector(".wg-stage");
+  const status = dialog.querySelector("[role=status]");
+  let current, opener;
+
+  function photo(original) {
+    const figure = document.createElement("figure");
+    const img = new Image();
+    img.src = original.src;
+    img.alt = original.alt;
+    const source = original.closest("figure");
+    const caption = source?.querySelector("figcaption")?.cloneNode(true) || document.createElement("figcaption");
+    // Keep attribution links live without duplicating IDs used by the plot.
+    caption.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+    if (!source) caption.textContent = original.alt;
+    if (current.pair) figure.append(source.querySelector("strong").cloneNode(true));
+    figure.append(img, caption);
+    return figure;
+  }
+
+  function render() {
+    const { images, index, pair } = current;
+    dialog.classList.toggle("wg-pair", pair);
+    if (pair) {
+      const metric = document.querySelector(".wc-pair-result").cloneNode(true);
+      metric.className = "wg-similarity";
+      metric.removeAttribute("role");
+      metric.querySelector("br")?.replaceWith("  ·  ");
+      stage.replaceChildren(...images.map(photo), metric);
+      status.textContent = document.querySelector("#wc-pair-index").textContent;
+    } else {
+      stage.replaceChildren(photo(images[index]));
+      status.textContent = `${index + 1} of ${images.length}`;
+    }
+  }
+
+  function move(step) {
+    if (current.pair) {
+      // Navigate the same pair on the page so graph markers follow the viewer.
+      document.getElementById(step > 0 ? "wc-next" : "wc-previous").click();
+    } else {
+      const n = current.images.length;
+      current.index = (current.index + step + n) % n;
+    }
+    render();
+  }
+
+  close.onclick = () => dialog.close();
+  previous.onclick = () => move(-1);
+  next.onclick = () => move(1);
+  dialog.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      move(event.key === "ArrowRight" ? 1 : -1);
+    }
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    stage.replaceChildren();
+    opener.focus({ preventScroll: true });
+  });
+
+  for (const [selector, title, pair] of [
+    [".rose-images", "One search, three kinds of rose", false],
+    [".ctx-gallery", "WebContEX · Figure C.1", false],
+    [".wc-samples", "ImageNet and WebContEX", true],
+  ]) {
+    const group = document.querySelector(selector);
+    if (!group) continue;
+    const images = [...group.querySelectorAll("img")];
+    images.forEach((image, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "wg-thumb";
+      button.setAttribute("aria-haspopup", "dialog");
+      button.innerHTML = `<span>${pair ? "Enlarge image pair" : "Enlarge image"} </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg>`;
+      image.before(button);
+      button.append(image);
+      button.onclick = () => {
+        opener = button;
+        current = { images, index, pair };
+        dialog.classList.toggle("wg-context", selector === ".ctx-gallery");
+        dialog.querySelector("#wg-title").textContent = title;
+        render();
+        dialog.showModal();
+      };
+    });
+    group.classList.add("wg-ready");
+  }
+})();
