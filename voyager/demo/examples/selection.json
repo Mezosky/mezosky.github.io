@@ -5,7 +5,7 @@
     "reference_label": "OOD",
     "decision": "OOD-like",
     "baseline_decision": "ID-like",
-    "selection_note": "Selected to illustrate a fixed-threshold decision contrast; not an unbiased sample or aggregate performance estimate."
+    "selection_note": "Selected because Voyager corrected a final-layer error at fixed thresholds. See the full benchmark for aggregate performance."
   },
   {
     "name": "id-rescue",
@@ -13,7 +13,7 @@
     "reference_label": "ID",
     "decision": "ID-like",
     "baseline_decision": "OOD-like",
-    "selection_note": "Selected to illustrate a fixed-threshold decision contrast; not an unbiased sample or aggregate performance estimate."
+    "selection_note": "Selected because Voyager corrected a final-layer error at fixed thresholds. See the full benchmark for aggregate performance."
   },
   {
     "name": "texture-win",
@@ -21,14 +21,14 @@
     "reference_label": "OOD",
     "decision": "OOD-like",
     "baseline_decision": "ID-like",
-    "selection_note": "Selected to illustrate a fixed-threshold decision contrast; not an unbiased sample or aggregate performance estimate."
+    "selection_note": "Selected because Voyager corrected a final-layer error at fixed thresholds. See the full benchmark for aggregate performance."
   },
   {
-    "name": "failure",
-    "dataset": "places",
+    "name": "bird-win",
+    "dataset": "SSB-Hard",
     "reference_label": "OOD",
-    "decision": "ID-like",
+    "decision": "OOD-like",
     "baseline_decision": "ID-like",
-    "selection_note": "Selected to illustrate a fixed-threshold decision contrast; not an unbiased sample or aggregate performance estimate."
+    "selection_note": "Selected because Voyager corrected a final-layer error at fixed thresholds. See the full benchmark for aggregate performance."
   }
 ]

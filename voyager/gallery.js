@@ -94,6 +94,7 @@
   for (const [selector, title, pair] of [
     [".rose-images", "One search, three kinds of rose", false],
     [".ctx-gallery", "WebContEX · Figure C.1", false],
+    ["#photo-routes", "Routed examples · Figure Q.1", false],
     [".wc-samples", "ImageNet and WebContEX", true],
   ]) {
     const group = document.querySelector(selector);

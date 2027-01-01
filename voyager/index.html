@@ -22,8 +22,8 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="method-interactive.css?v=orlando-1" />
-    <script src="route-map.js?v=profiles-1" defer></script>
-    <script src="script.js?v=profiles-1" defer></script>
+    <script src="route-map.js?v=plots-1" defer></script>
+    <script src="script.js?v=plots-1" defer></script>
     <script src="method-interactive.js?v=orlando-1" defer></script>
     <link rel="stylesheet" href="layer-lesson.css?v=profiles-1" />
     <script src="layer-lesson.js?v=profiles-1" defer></script>
@@ -32,21 +32,24 @@
     <link rel="stylesheet" href="web-story.css?v=wacv27-1" />
     <link rel="stylesheet" href="wc-scale.css?v=wacv27-1" />
     <script src="wc-scale.js?v=wacv27-1" defer></script>
-    <link rel="stylesheet" href="layer-case.css?v=orlando-1" />
+    <link rel="stylesheet" href="layer-case.css?v=plots-1" />
     <script src="web-story.js?v=wacv27-1" defer></script>
-    <script src="layer-case.js?v=wacv27-1" defer></script>
+    <script src="blur-map.js?v=plots-1" defer></script>
+    <script src="layer-case.js?v=plots-1" defer></script>
     <link rel="stylesheet" href="bird-finale.css?v=wacv27-1" />
     <link rel="stylesheet" href="starlight.css?v=20261103-stars" />
     <script src="starlight.js?v=20261103-stars" defer></script>
-    <script src="hero-voyager.js?v=orlando-1" defer></script>
+    <script src="hero-voyager.js?v=plots-1" defer></script>
     <script src="bird-finale.js?v=wacv27-2" defer></script>
     <script src="webcontex.js?v=rose-1" defer></script>
-    <link rel="stylesheet" href="voyager.css?v=orlando-1" />
+    <link rel="stylesheet" href="voyager.css?v=plots-1" />
     <link rel="stylesheet" href="route-map.css?v=profiles-1" />
     <link rel="stylesheet" href="gallery.css?v=profiles-1" />
-    <script src="gallery.js?v=profiles-1" defer></script>
-    <link rel="stylesheet" href="probe.css?v=profiles-1" />
-    <script src="probe.js?v=profiles-1" defer></script>
+    <link rel="stylesheet" href="research-plots.css?v=plots-1" />
+    <script src="research-plots.js?v=plots-1" defer></script>
+    <script src="gallery.js?v=plots-1" defer></script>
+    <link rel="stylesheet" href="probe.css?v=plots-1" />
+    <script src="probe.js?v=plots-1" defer></script>
   </head>
   <body class="voyager-page">
     <a class="skip" href="#main">Skip to content</a>
@@ -192,14 +195,17 @@
               <div>
                 <dt>Last layer</dt>
                 <dd id="hero-last" data-correct="false">ID-like</dd>
+                <dd class="hero-verdict" data-correct="false">✕ Incorrect</dd>
               </div>
               <div>
                 <dt>Voyager</dt>
                 <dd id="hero-ensemble" data-correct="true">OOD-like</dd>
+                <dd class="hero-verdict" data-correct="true">✓ Correct</dd>
               </div>
               <div>
-                <dt>Reference</dt>
+                <dt>Ground truth</dt>
                 <dd id="hero-reference">OOD</dd>
+                <dd id="hero-expected" class="hero-verdict">Reject</dd>
               </div>
             </dl>
             <fieldset class="hero-example-picker" disabled>
@@ -214,8 +220,8 @@
                 <button type="button" data-hero-example="texture-win" aria-pressed="false" aria-label="Show recorded texture example" disabled>
                   <img src="demo/examples/example-texture-win.webp" alt="" width="64" height="64" /><span>Honeycomb</span>
                 </button>
-                <button type="button" data-hero-example="failure" aria-pressed="false" aria-label="Show recorded lionfish example" disabled>
-                  <img src="demo/examples/example-failure.webp" alt="" width="64" height="64" /><span>Lionfish</span>
+                <button type="button" data-hero-example="bird-win" aria-pressed="false" aria-label="Show recorded yellow bird example" disabled>
+                  <img src="assets/bird-input.webp" alt="" width="64" height="64" /><span>Bird</span>
                 </button>
               </div>
             </fieldset>
@@ -261,15 +267,15 @@
                 "baseline": "ID-like"
               },
               {
-                "id": "failure",
-                "label": "Lionfish",
-                "alt": "Lionfish scene from Places",
-                "image": "demo/examples/example-failure.webp",
-                "title": "Both detectors miss this outlier",
-                "source": "Places",
+                "id": "bird-win",
+                "label": "Bird",
+                "alt": "Yellow bird from SSB-Hard on a mossy branch",
+                "image": "assets/bird-input.webp",
+                "title": "Voyager catches an unfamiliar bird",
+                "source": "SSB-Hard",
                 "reference": "OOD",
-                "decision": "ID-like",
-                "layers": [12],
+                "decision": "OOD-like",
+                "layers": [11, 12],
                 "baseline": "ID-like"
               }
             ]
@@ -341,8 +347,8 @@
             </figcaption>
           </figure>
           <div class="probe-models" role="group" aria-label="Compare detectors on the original image">
-            <button type="button" data-probe="12"><span>Last layer</span><strong></strong></button>
-            <button type="button" data-probe="0" aria-pressed="true"><span>Voyager</span><strong></strong></button>
+            <button type="button" data-probe="12"><span>Last layer</span><strong></strong><small></small></button>
+            <button type="button" data-probe="0" aria-pressed="true"><span>Voyager</span><strong></strong><small></small></button>
           </div>
           <div class="probe-controls">
             <div class="probe-layers-head">
@@ -354,6 +360,10 @@
             <div class="probe-links">
               <details>
                 <summary>How to read this</summary>
+                <p>
+                  We chose four cases where Voyager corrects a last-layer error. <a href="#results">See the full benchmark results</a> for overall
+                  performance.
+                </p>
                 <p>
                   For each photo we blurred a 48 × 48 window at 2,025 positions, moving four pixels at a time. We ran CLIP and the five routers again
                   for every position. These results are precomputed.
@@ -2162,14 +2172,22 @@
               10.
             </p>
           </div>
+          <div id="routed-examples"></div>
+          <div id="sparse-experts"></div>
           <div class="evidence-layout" id="layer-use">
             <div class="figure-guide">
               <div class="evidence-index" role="group" aria-label="Research figure selector">
-                <button type="button" class="chosen" data-figure="routes" aria-pressed="true">Layer use<span>Compare five datasets</span></button>
-                <button type="button" data-figure="sparsity" aria-pressed="false">Sparse experts<span>How many layers help?</span></button>
-                <button type="button" data-figure="evidence" aria-pressed="false">Routed examples<span>Follow individual images</span></button>
+                <button type="button" class="chosen" data-figure="routes" aria-controls="route-map" aria-pressed="true">
+                  Layer use<span>Compare five datasets</span>
+                </button>
+                <button type="button" data-figure="sparsity" aria-controls="sparse-plot" aria-pressed="false">
+                  Sparse experts<span>How many layers help?</span>
+                </button>
+                <button type="button" data-figure="evidence" aria-controls="photo-routes" aria-pressed="false">
+                  Routed examples<span>Follow individual images</span>
+                </button>
               </div>
-              <div class="route-help" hidden>
+              <div class="route-help" data-guide="routes" hidden>
                 <h3>How to read the maps</h3>
                 <p>A shows how often each CLIP layer appears in a route. We omit layer 12 because every route includes it.</p>
                 <p>
@@ -2178,6 +2196,27 @@
                 </p>
                 <p>To see how much a layer contributes to a single decision, <a class="route-try" href="demo/">try the demo</a>.</p>
                 <a href="assets/manuscript.pdf#page=8">See the figure in the paper ↗</a>
+              </div>
+              <div class="route-help" data-guide="evidence" hidden>
+                <h3>From dataset to photo</h3>
+                <p>Bars show how often the five routers select each layer across the dataset. Orange outlines mark the three most selected layers.</p>
+                <p>
+                  Each curve shows how many routers select each layer for one photo. We drew three photos at random per dataset. Layer 12 always
+                  participates, so we omit it.
+                </p>
+                <a href="assets/manuscript.pdf#page=26">Figure Q.1 in the paper ↗</a>
+              </div>
+              <div class="route-help" data-guide="sparsity" hidden>
+                <h3>What if we pick at random?</h3>
+                <p>
+                  For each image, we pick a set of layers at random and average their scores. The limit includes the last layer, which is always
+                  selected.
+                </p>
+                <p>
+                  We ran this separate experiment with CLIP ViT-B/32 and MCM. We averaged results over DTD, iNaturalist, Places and SUN with ImageNet
+                  as the known set. The shaded bands show one standard deviation over five runs.
+                </p>
+                <a href="#results">See Voyager’s learned routing results ↑</a>
               </div>
             </div>
             <figure id="route-map" hidden aria-label="Voyager layer selection across five datasets">
@@ -2240,31 +2279,170 @@
                 }
               </script>
             </figure>
-            <figure class="evidence-frame">
-              <a id="figure-link" href="assets/routes.webp" aria-label="Open the selected research figure at full resolution"
-                ><img
-                  id="evidence-image"
-                  src="assets/routes.webp"
-                  width="1900"
-                  height="1000"
-                  alt="Paper figure showing Voyager’s distribution of selected layers."
-                  loading="lazy"
-              /></a>
-              <figcaption id="evidence-caption" aria-live="polite">
-                Voyager favors middle layers for ImageNet and earlier layers for textures. The lower panel compares each layer with the average for
-                that dataset and router, so choosing more layers does not inflate the comparison.
-              </figcaption>
+            <figure class="research-plot" id="photo-routes" hidden aria-label="Layer selection for the full dataset and three individual photos">
+              <div class="plot-sets" role="group" aria-label="Choose an out-of-distribution dataset"></div>
+              <div class="scan-area">
+                <div class="scan-row scan-axis">
+                  <strong>Layer <span></span></strong>
+                  <div class="scan-keys" role="group" aria-label="Inspect auxiliary layer"></div>
+                </div>
+                <div class="scan-row scan-all">
+                  <div class="scan-label"><span>All photos</span><strong></strong></div>
+                  <div class="scan-graph"></div>
+                </div>
+                <div class="scan-row scan-photo">
+                  <div class="scan-label">
+                    <figure>
+                      <img loading="lazy" width="145" height="145" alt="Veined leaves" src="assets/routes/dtd-1.png" />
+                      <figcaption>Veined leaves</figcaption>
+                    </figure>
+                    <strong></strong>
+                  </div>
+                  <div class="scan-graph"></div>
+                </div>
+                <div class="scan-row scan-photo">
+                  <div class="scan-label">
+                    <figure>
+                      <img loading="lazy" width="145" height="145" alt="Iridescent crystals" src="assets/routes/dtd-2.png" />
+                      <figcaption>Iridescent crystals</figcaption>
+                    </figure>
+                    <strong></strong>
+                  </div>
+                  <div class="scan-graph"></div>
+                </div>
+                <div class="scan-row scan-photo">
+                  <div class="scan-label">
+                    <figure>
+                      <img loading="lazy" width="145" height="145" alt="Sheer curtains" src="assets/routes/dtd-3.png" />
+                      <figcaption>Sheer curtains</figcaption>
+                    </figure>
+                    <strong></strong>
+                  </div>
+                  <div class="scan-graph"></div>
+                </div>
+              </div>
+              <figcaption><strong></strong><span>Select a layer to compare router counts. Tap any photo to enlarge it.</span></figcaption>
+              <script type="application/json" id="photo-routes-data">
+                [
+                  {
+                    "name": "DTD",
+                    "n": 5640,
+                    "photos": [
+                      { "name": "Veined leaves", "counts": [4, 4, 0, 0, 0, 0, 0, 0, 1, 0, 3] },
+                      { "name": "Iridescent crystals", "counts": [3, 3, 2, 1, 0, 0, 1, 1, 1, 1, 3] },
+                      { "name": "Sheer curtains", "counts": [1, 1, 2, 0, 0, 1, 1, 0, 1, 2, 4] }
+                    ],
+                    "insight": "Four routers pick layer 1 for the leaves. Only one picks it for the curtains."
+                  },
+                  {
+                    "name": "iNaturalist",
+                    "n": 10000,
+                    "photos": [
+                      { "name": "Purple wildflower", "counts": [3, 5, 3, 0, 1, 0, 0, 0, 3, 4, 2] },
+                      { "name": "Red berries", "counts": [4, 0, 2, 0, 0, 3, 0, 2, 5, 4, 0] },
+                      { "name": "Flowering shrubs", "counts": [3, 0, 4, 0, 0, 0, 0, 3, 4, 5, 1] }
+                    ],
+                    "insight": "All five routers pick layer 2 for the wildflower. None pick it for the berries or shrubs."
+                  },
+                  {
+                    "name": "Places",
+                    "n": 10000,
+                    "photos": [
+                      { "name": "Canyon", "counts": [5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] },
+                      { "name": "Red badlands", "counts": [1, 2, 4, 0, 0, 0, 0, 0, 0, 0, 2] },
+                      { "name": "Bird over the shore", "counts": [5, 1, 0, 0, 0, 2, 0, 0, 3, 3, 3] }
+                    ],
+                    "insight": "Layer 1 appears in all five routes for the canyon and shore, but only one for the badlands."
+                  },
+                  {
+                    "name": "SUN",
+                    "n": 10000,
+                    "photos": [
+                      { "name": "Woodland pond", "counts": [2, 0, 0, 0, 0, 0, 0, 1, 2, 1, 2] },
+                      { "name": "Rocky stream", "counts": [1, 0, 0, 0, 0, 0, 0, 1, 2, 3, 3] },
+                      { "name": "Ski slope", "counts": [4, 0, 1, 2, 2, 2, 2, 2, 1, 1, 0] }
+                    ],
+                    "insight": "Four routers pick layer 1 for the ski slope. The stream draws more votes at layers 10 and 11."
+                  }
+                ]
+              </script>
             </figure>
+            <figure class="research-plot" id="sparse-plot" hidden aria-label="Random selection compared with the last layer on CLIP ViT-B/32">
+              <h3>Random layer selection</h3>
+              <div class="sparse-legend"><span>Random subset</span><span>Last layer alone</span></div>
+              <div class="scan-area">
+                <div class="scan-row scan-axis">
+                  <strong>Up to <span></span> <span class="limit-unit">layers</span></strong>
+                  <div class="scan-keys" role="group" aria-label="Maximum number of layers"></div>
+                </div>
+                <div class="scan-row scan-metric">
+                  <div class="scan-label"><span>AUROC ↑</span><strong></strong><small></small></div>
+                  <div class="scan-graph"></div>
+                </div>
+                <div class="scan-row scan-metric">
+                  <div class="scan-label"><span>FPR@95 ↓</span><strong></strong><small></small></div>
+                  <div class="scan-graph"></div>
+                </div>
+              </div>
+              <figcaption>
+                <strong>FPR@95 falls from 45.61% to 33.89% as the limit rises from one to nine layers. It then levels off.</strong>
+                <span>Select a layer limit to see the five-run mean and standard deviation in percentage points (pp).</span>
+              </figcaption>
+              <script type="application/json" id="sparse-data">
+                [
+                  { "s": 1, "auroc": 89.86709, "aurocSD": 0.0, "fpr95": 45.61356, "fpr95SD": 0.0 },
+                  { "s": 2, "auroc": 90.23173, "aurocSD": 0.02947, "fpr95": 42.36198, "fpr95SD": 0.06542 },
+                  { "s": 3, "auroc": 90.78138, "aurocSD": 0.02451, "fpr95": 39.92717, "fpr95SD": 0.21634 },
+                  { "s": 4, "auroc": 91.25932, "aurocSD": 0.05536, "fpr95": 37.7692, "fpr95SD": 0.12333 },
+                  { "s": 5, "auroc": 91.55406, "aurocSD": 0.02498, "fpr95": 36.32657, "fpr95SD": 0.15672 },
+                  { "s": 6, "auroc": 91.74813, "aurocSD": 0.017, "fpr95": 35.1625, "fpr95SD": 0.1633 },
+                  { "s": 7, "auroc": 91.84236, "aurocSD": 0.01517, "fpr95": 34.47873, "fpr95SD": 0.09211 },
+                  { "s": 8, "auroc": 91.84284, "aurocSD": 0.03259, "fpr95": 34.26827, "fpr95SD": 0.29413 },
+                  { "s": 9, "auroc": 91.85329, "aurocSD": 0.04207, "fpr95": 33.89495, "fpr95SD": 0.14792 },
+                  { "s": 10, "auroc": 91.82086, "aurocSD": 0.05419, "fpr95": 33.96571, "fpr95SD": 0.12272 },
+                  { "s": 11, "auroc": 91.8458, "aurocSD": 0.03912, "fpr95": 33.95423, "fpr95SD": 0.10809 }
+                ]
+              </script>
+            </figure>
+            <noscript
+              ><figure class="evidence-frame">
+                <a id="figure-link" href="assets/routes.webp" aria-label="Open the selected research figure at full resolution"
+                  ><img
+                    id="evidence-image"
+                    src="assets/routes.webp"
+                    width="1900"
+                    height="1000"
+                    alt="Paper figure showing Voyager’s distribution of selected layers."
+                    loading="lazy"
+                /></a>
+                <figcaption id="evidence-caption" aria-live="polite">
+                  Voyager favors middle layers for ImageNet and earlier layers for textures. The lower panel compares each layer with the average for
+                  that dataset and router, so choosing more layers does not inflate the comparison.
+                </figcaption>
+              </figure></noscript
+            >
           </div>
           <noscript
             ><div class="fallback-figures">
               <figure>
-                <img src="assets/sparsity.webp" width="1900" height="1000" alt="Paper sparsity analysis." loading="lazy" />
-                <figcaption>Sparse expert analysis.</figcaption>
+                <img
+                  src="assets/sparsity.webp"
+                  width="1900"
+                  height="1000"
+                  alt="Random layer selection on CLIP ViT-B/32 reduces FPR@95 from 45.61% to 33.89% at a limit of nine layers."
+                  loading="lazy"
+                />
+                <figcaption>Random selection versus the last layer, averaged over five runs.</figcaption>
               </figure>
               <figure>
-                <img src="assets/evidence.webp" width="1900" height="1000" alt="Recorded routing examples from the paper." loading="lazy" />
-                <figcaption>Recorded routing evidence.</figcaption>
+                <img
+                  src="assets/evidence.webp"
+                  width="1900"
+                  height="1000"
+                  alt="Four OOD datasets with layer selection rates and three randomly sampled photos each."
+                  loading="lazy"
+                />
+                <figcaption>Each curve shows the fraction of routers selecting each layer for one photo.</figcaption>
               </figure>
             </div></noscript
           >

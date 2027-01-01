@@ -27,6 +27,27 @@
   const total = study.querySelector(".case-total");
   const signed = (n) => (n < 0 ? "−" : "+") + Math.abs(n).toFixed(2);
   let without11 = false;
+  // Keep the pre-rendered WebPs until all three overlays and their common crop are ready.
+  async function loadSensitivity() {
+    const holder = study.querySelector(".case-map");
+    const photo = study.querySelector(".case-images figure:first-child img").cloneNode(false);
+    photo.alt = "";
+    photo.loading = "eager";
+    const [run] = await Promise.all([window.VoyagerBlurMap.load("bird-win"), photo.decode()]);
+    const overlays = [...holder.querySelectorAll("img[data-blur]")].map((fallback) => {
+      const layer = fallback.dataset.blur;
+      const { overlay } = window.VoyagerBlurMap.measure(run, Number(layer));
+      overlay.dataset.blur = layer;
+      overlay.setAttribute("role", "img");
+      overlay.setAttribute("aria-label", fallback.alt);
+      overlay.setAttribute("aria-hidden", fallback.getAttribute("aria-hidden"));
+      return overlay;
+    });
+    holder.replaceChildren(photo, ...overlays);
+  }
+  if (window.VoyagerBlurMap) {
+    loadSensitivity().catch((error) => console.warn("Using the pre-rendered sensitivity maps.", error.message));
+  }
   function show(layer) {
     for (const btn of buttons) btn.setAttribute("aria-pressed", String(btn.dataset.layer === layer));
     for (const img of study.querySelectorAll("[data-blur]")) img.setAttribute("aria-hidden", String(img.dataset.blur !== layer));

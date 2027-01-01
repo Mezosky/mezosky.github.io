@@ -7,7 +7,7 @@
     "routing-win": "iNaturalist · flowers",
     "id-rescue": "ImageNet · folding chair",
     "texture-win": "DTD · honeycomb texture",
-    failure: "Places · lionfish scene",
+    "bird-win": "SSB-Hard · yellow bird",
   };
   var $ = function (s) {
     return document.querySelector(s);
@@ -43,7 +43,7 @@
       b.classList.toggle("selected", b.dataset.example === name);
       b.setAttribute("aria-pressed", String(b.dataset.example === name));
     });
-    $("#input-preview").src = "examples/example-" + name + ".webp";
+    $("#input-preview").src = name === "bird-win" ? "../assets/bird-input.webp" : "examples/example-" + name + ".webp";
     $("#input-preview").alt = exampleNames[name] + " — selected benchmark example";
     $("#image-name").textContent = exampleNames[name];
     $("#blur-demo").setAttribute("href", "../?example=" + name + "#demo");
@@ -58,7 +58,11 @@
         $("#case-title").textContent = result.case_title;
         $("#case-context").textContent = result.case_explanation;
         render(result);
-        setSource("Recorded " + result.recorded_at + " · " + result.source_dataset + " · reference: " + result.reference_label);
+        setSource(
+          (result.source_dataset === "dtd" ? "DTD" : result.source_dataset) +
+            " · Ground truth · " +
+            (result.reference_label === "ID" ? "Known (ID) · Accept" : "Outlier (OOD) · Reject")
+        );
       })
       .catch(function (e) {
         if (request === generation) showError(e.message);
@@ -73,7 +77,13 @@
     data = result;
     $("#result").hidden = false;
     $("#decision").textContent = result.decision;
-    $("#decision").className = "decision " + (result.decision === "ID-like" ? "id" : "ood");
+    function verdict(id, record) {
+      const correct = record.decision === result.reference_label + "-like";
+      $(id).textContent = correct ? "✓ Correct" : "✕ Incorrect";
+      $(id).dataset.correct = String(correct);
+    }
+    verdict("#routed-verdict", result);
+    verdict("#last-verdict", result.baseline);
     $("#decision-description").textContent = "ID reference rank: " + fmt(result.id_reference_percentile, 1) + "%";
     $("#score").textContent = fmt(result.score * 1000);
     $("#threshold").textContent = fmt(result.threshold * 1000);

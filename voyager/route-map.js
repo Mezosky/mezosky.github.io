@@ -130,7 +130,6 @@
   select(1, 0);
   map.dataset.ready = "true";
   map.hidden = document.querySelector(".route-help").hidden = false;
-  document.querySelector(".evidence-frame").hidden = true;
   if ("IntersectionObserver" in window) {
     const reveal = new IntersectionObserver(
       (entries) => {

@@ -29,9 +29,13 @@
       route.appendChild(line);
     });
     $("#hero-reference").textContent = example.reference;
+    $("#hero-expected").textContent = example.reference === "ID" ? "Accept" : "Reject";
     function showDecision(id, decision) {
       $(id).textContent = decision;
-      $(id).dataset.correct = String(decision === example.reference + "-like");
+      const correct = decision === example.reference + "-like";
+      const note = $(id).nextElementSibling;
+      note.textContent = correct ? "✓ Correct" : "✕ Incorrect";
+      $(id).dataset.correct = note.dataset.correct = String(correct);
     }
     showDecision("#hero-last", example.baseline);
     showDecision("#hero-ensemble", example.decision);
@@ -85,9 +89,13 @@
           example.layers.join(", ") +
           ". Last layer " +
           example.baseline +
-          ". Ensemble decision " +
+          ". " +
+          $("#hero-last").nextElementSibling.textContent +
+          ". Voyager " +
           example.decision +
-          ". Reference " +
+          ". " +
+          $("#hero-ensemble").nextElementSibling.textContent +
+          ". Ground truth " +
           example.reference +
           ".";
     };

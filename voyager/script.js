@@ -163,42 +163,6 @@
     updateColumns();
   });
   if ($("#shots").value !== "4") $("#shots").dispatchEvent(new Event("change"));
-  const figures = {
-    routes: {
-      alt: "Paper figure showing Voyager’s distribution of selected layers.",
-      caption:
-        "Voyager favors middle layers for ImageNet and earlier layers for textures. The lower panel compares each layer with the average for that dataset and router, so choosing more layers does not inflate the comparison.",
-    },
-    sparsity: {
-      alt: "Random-selection diagnostic plotting AUROC and FPR95 against sparsity level, compared with the last-layer baseline.",
-      caption:
-        "Random-selection diagnostic from the paper, compared with the final-layer baseline (dashed). This plot is not Voyager’s headline result.",
-    },
-    evidence: {
-      alt: "Recorded input images, routes, and supporting diagnostics from the paper.",
-      caption: "Recorded routing examples from the paper. These are research diagnostics, not live browser predictions.",
-    },
-  };
-  document.querySelectorAll("[data-figure]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const key = button.dataset.figure;
-      document.querySelectorAll("[data-figure]").forEach((other) => {
-        const chosen = other === button;
-        other.classList.toggle("chosen", chosen);
-        other.setAttribute("aria-pressed", String(chosen));
-      });
-      const map = $("#route-map");
-      if (map && map.dataset.ready) {
-        map.hidden = $(".route-help").hidden = key !== "routes";
-        $(".evidence-frame").hidden = !map.hidden;
-        if (!map.hidden) return;
-      }
-      $("#evidence-image").src = `assets/${key}.webp`;
-      $("#evidence-image").alt = figures[key].alt;
-      $("#figure-link").href = `assets/${key}.webp`;
-      $("#evidence-caption").textContent = figures[key].caption;
-    });
-  });
   $("#copy-citation").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText($("#citation-text").textContent);
