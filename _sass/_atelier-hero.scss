@@ -246,24 +246,6 @@ body:not(.atelier-home) .ascii-field {
   mask-image: linear-gradient(to right, transparent 0 30%, rgba(0, 0, 0, 0.25) 55%, #000 82%);
 }
 
-/* The About page is short and its copy sits in one column, so its backdrop can
- * carry more weight than the denser reading pages without crowding anything. */
-body.about-page .ascii-field__plate {
-  opacity: 0.1;
-}
-
-body.about-page .ascii-field__layer--atmosphere {
-  opacity: 0.12;
-}
-
-body.about-page .ascii-field__layer--architecture {
-  opacity: 0.24;
-}
-
-body.about-page .ascii-field__layer--figures {
-  opacity: 0.4;
-}
-
 /* The fade is a mask, not a stack of overlay gradients, so the page background
  * shows through untouched and the text above stays at full contrast. */
 .ascii-field {

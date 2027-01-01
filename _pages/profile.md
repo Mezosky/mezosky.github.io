@@ -4,7 +4,7 @@ permalink: /about/
 title: About
 description: Ignacio Meza de la Jara is a Chilean computer scientist studying how vision models recognise unfamiliar images.
 body_class: about-page
-ascii_field: medusa_field
+backdrop: medusa
 nav: true
 nav_order: 3
 social: true

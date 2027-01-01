@@ -26,11 +26,22 @@
     {% include header.liquid %}
 
     <!--
-      ASCII backdrop. Sits outside [data-page-shell] on purpose: that element
+      Backdrop. Sits outside [data-page-shell] on purpose: that element
       is transformed for the page transition, which would otherwise become the
       containing block for this fixed-position field and trap it in the container.
     -->
-    {% if page.ascii_field %}
+    {% if page.backdrop == 'medusa' %}
+      <div class="about-sea" aria-hidden="true">
+        <div class="about-sea__swell">
+          <img
+            src="{{ '/assets/img/profile/raft-of-the-medusa.webp' | relative_url | bust_file_cache }}"
+            width="1920"
+            height="1311"
+            alt=""
+          >
+        </div>
+      </div>
+    {% elsif page.ascii_field %}
       {% if page.ascii_field_alternatives %}
         {% for key in page.ascii_field_alternatives %}
           {% assign ascii_hidden = true %}

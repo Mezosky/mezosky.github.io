@@ -1,10 +1,4 @@
-{% assign landscape = site.data.ascii[include.field].source %}
-{% assign compact = site.data.ascii[include.compact].source %}
 <p class="atelier-colophon">
-  ASCII backdrops based on
-  <a href="{{ landscape.url }}">{{ landscape.title }}</a>
-  {% if compact and include.compact != include.field %}
-    and <a href="{{ compact.url }}">{{ compact.title }}</a>
-  {%- endif -%}
-  . Both paintings are in the public domain.
+  Théodore Géricault, <a href="{{ site.data.ascii.medusa_field.source.url }}"><em>The Raft of the Medusa</em></a> (1818–1819). Musée du Louvre, Paris.
+  Public domain.
 </p>

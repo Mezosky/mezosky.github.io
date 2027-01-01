@@ -18,6 +18,7 @@
   "use strict";
 
   var SHELL = "[data-page-shell]";
+  var BACKDROP = ".ascii-field, .about-sea";
   // Body classes that belong to the running page rather than to the markup. The
   // fetched document is always in its pre-JavaScript state, so it carries
   // `page-preload` — the class that holds the shell at opacity 0 until the page is
@@ -73,7 +74,7 @@
   }
 
   function fields() {
-    return document.querySelectorAll(".ascii-field");
+    return document.querySelectorAll(BACKDROP);
   }
 
   function swap(doc) {
@@ -99,7 +100,7 @@
     });
 
     // The backdrop differs per page and sits outside the shell, so replace it too.
-    var incomingFields = doc.querySelectorAll(".ascii-field");
+    var incomingFields = doc.querySelectorAll(BACKDROP);
     var existing = fields();
     for (var i = 0; i < existing.length; i += 1) {
       existing[i].parentNode.removeChild(existing[i]);
