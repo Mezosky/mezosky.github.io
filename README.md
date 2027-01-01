@@ -114,14 +114,13 @@ Structure:
 
 ### Navigating between pages
 
-Internal links replace the page contents instead of reloading the document, so the
-audio player keeps going when the reader moves around. Only `[data-page-shell]`, the
-backdrop and the navigation are swapped; the header, the player and the invitation sit
-outside that region and are never touched.
+Within a single build, internal links replace the main content, backdrop and
+navigation. The audio player keeps playing. The main container carries the Jekyll
+build time in `data-atelier-build`. When that value changes, the browser loads a
+fresh document so the markup, styles and scripts come from the same release.
 
-Every link is a real `href`. Without JavaScript, on a failed request, or for anything
-that is not a page of this layout — PDFs, `/mysteries-of-the-deep/` — the browser does
-an ordinary navigation. Add `data-no-page-transition` to a link to force that.
+Links use real URLs and still work without JavaScript. Add
+`data-no-page-transition` to a link to force a full page load.
 
 After each swap `assets/js/navigate.js` dispatches `atelier:navigated`. Anything that
 reads the DOM on load has to listen for it and rebind; `ascii-field.js`,

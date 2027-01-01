@@ -117,7 +117,7 @@
     if (node.closest("a, button, input, [role='button'], dialog, canvas, [data-entry], .atelier-dock, .atelier-section, header, footer")) return null;
     if (node.closest(".atelier-hero")) return "cover";
     // Wide screens have gutters outside the content column.
-    if (node === document.body || node.matches("[data-page-shell], div.atelier-home")) {
+    if (node === document.body || node.matches("[data-atelier-build], div.atelier-home")) {
       var hero = document.querySelector(".atelier-hero");
       if (hero) {
         var bounds = hero.getBoundingClientRect();

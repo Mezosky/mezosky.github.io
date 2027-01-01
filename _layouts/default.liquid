@@ -26,7 +26,7 @@
     {% include header.liquid %}
 
     <!--
-      Backdrop. Sits outside [data-page-shell] on purpose: that element
+      Backdrop. Sits outside [data-atelier-build] on purpose: that element
       is transformed for the page transition, which would otherwise become the
       containing block for this fixed-position field and trap it in the container.
     -->
@@ -61,7 +61,7 @@
     {% endif %}
 
     <!-- Content -->
-    <div class="container mt-5" role="main" data-page-shell>
+    <div class="container mt-5" role="main" data-atelier-build="{{ site.time | date: '%s' }}">
       {% if page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
           <div class="row">

@@ -17,7 +17,9 @@
 (function () {
   "use strict";
 
-  var SHELL = "[data-page-shell]";
+  // An older tab looks for [data-page-shell]. Retire that marker so it
+  // falls back to a document load rather than styling new HTML with old CSS.
+  var SHELL = "[data-atelier-build]";
   var BACKDROP = ".ascii-field, .about-sea";
   // Body classes that belong to the running page rather than to the markup. The
   // fetched document is always in its pre-JavaScript state, so it carries
@@ -27,6 +29,7 @@
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var parser = new DOMParser();
   var token = 0;
+  var currentPath = location.pathname + location.search;
 
   if (!window.fetch || !window.history || !window.history.pushState) {
     return;
@@ -80,7 +83,12 @@
   function swap(doc) {
     var incomingShell = doc.querySelector(SHELL);
     var currentShell = document.querySelector(SHELL);
-    if (!incomingShell || !currentShell) {
+    if (
+      !incomingShell ||
+      !currentShell ||
+      !currentShell.dataset.atelierBuild ||
+      incomingShell.dataset.atelierBuild !== currentShell.dataset.atelierBuild
+    ) {
       return false;
     }
 
@@ -147,29 +155,54 @@
     }
   }
 
-  // A small mouse-wheel notch can fall short of the browser's snap threshold
-  // on a tall display. Help at section boundaries only. Leave touch, zoom,
-  // horizontal cover browsing and the interior of long sections to the browser.
+  function canPage(event) {
+    return (
+      document.body.classList.contains("atelier-home") &&
+      !event.defaultPrevented &&
+      !(window.visualViewport && window.visualViewport.scale > 1.01) &&
+      !document.documentElement.classList.contains("has-entry-open") &&
+      !document.querySelector("dialog[open]") &&
+      !event.target.closest("input, textarea, select, [role=dialog], .navbar, ninja-keys")
+    );
+  }
+
+  // Only step off an edge: an expanded list, zoomed text or a short screen
+  // can make a section taller than the viewport. Allow reading it normally.
+  function adjacent(step) {
+    var sections = document.querySelectorAll(".atelier-home > .atelier-hero, .atelier-home > .atelier-section");
+    for (var i = 0; i < sections.length; i++) {
+      var section = sections[i],
+        bounds = section.getBoundingClientRect();
+      var inset = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+      if (Math.abs(bounds.top - inset) > 3) continue;
+      if (step < 0) return sections[i - 1];
+      if (bounds.bottom <= innerHeight + 3) return sections[i + 1] || document.querySelector("body > footer");
+    }
+  }
+
+  function advance(target, step) {
+    target.scrollIntoView({
+      block: target.tagName === "FOOTER" ? "end" : step < 0 ? "nearest" : "start",
+      behavior: reducedMotion.matches ? "instant" : "smooth",
+    });
+  }
+
+  // A mouse wheel notch can fall short of native snap on taller screens.
   var lastWheel = 0,
     lockUntil = 0,
     distance = 0,
     direction = 0;
   function pageWheel(event) {
     if (
-      !document.body.classList.contains("atelier-home") ||
-      event.defaultPrevented ||
+      !canPage(event) ||
       !event.cancelable ||
       event.ctrlKey ||
       event.metaKey ||
       event.shiftKey ||
       event.altKey ||
-      Math.abs(event.deltaX) >= Math.abs(event.deltaY) ||
-      document.documentElement.classList.contains("has-entry-open") ||
-      document.querySelector("dialog[open]") ||
-      event.target.closest("input, textarea, select, [role=dialog], .navbar, ninja-keys")
+      Math.abs(event.deltaX) >= Math.abs(event.deltaY)
     )
       return;
-
     var now = performance.now(),
       step = Math.sign(event.deltaY);
     var continuing = now - lastWheel < 155 && direction === step;
@@ -181,33 +214,70 @@
     if (!continuing) distance = 0;
     direction = step;
     lockUntil = 0;
-    var sections = document.querySelectorAll(".atelier-home > .atelier-hero, .atelier-home > .atelier-section");
-    var target;
-    for (var i = 0; i < sections.length; i++) {
-      var section = sections[i],
-        bounds = section.getBoundingClientRect();
-      var inset = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-      if (step === -1 && Math.abs(bounds.top - inset) < 3 && i > 0) {
-        target = sections[i - 1];
-        break;
-      }
-      if (step === 1 && bounds.top <= inset + 2 && Math.abs(bounds.bottom - innerHeight) < 3) {
-        target = sections[i + 1] || document.querySelector("body > footer");
-        break;
-      }
-    }
+    var target = adjacent(step);
     if (!target) return;
     event.preventDefault();
     distance += Math.abs(event.deltaY) * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
     if (distance < 26) return;
     distance = 0;
     lockUntil = now + (reducedMotion.matches ? 100 : 480);
-    target.scrollIntoView({
-      block: target.tagName === "FOOTER" ? "end" : step < 0 ? "nearest" : "start",
-      behavior: reducedMotion.matches ? "instant" : "smooth",
-    });
+    advance(target, step);
   }
   document.addEventListener("wheel", pageWheel, { passive: false });
+
+  // Let the browser handle momentum and every horizontal gesture. If a
+  // deliberate, short swipe snaps back to its starting edge, finish that
+  // single step. Debounce scroll for WebKit versions without scrollend.
+  var swipe, pending, timer;
+  function cancelSwipe() {
+    clearTimeout(timer);
+    swipe = pending = null;
+  }
+  function startSwipe(event) {
+    cancelSwipe();
+    if (event.touches.length !== 1 || !canPage(event)) return;
+    var touch = event.touches[0];
+    swipe = { x: touch.clientX, y: touch.clientY, top: window.scrollY, prev: adjacent(-1), next: adjacent(1) };
+  }
+  function finishSwipe() {
+    var move = pending;
+    cancelSwipe();
+    if (
+      !move ||
+      !move.target.isConnected ||
+      performance.now() > move.until ||
+      Math.abs(window.scrollY - move.top) > 3 ||
+      adjacent(move.step) !== move.target ||
+      (window.visualViewport && window.visualViewport.scale > 1.01)
+    )
+      return;
+    advance(move.target, move.step);
+  }
+  function afterScroll() {
+    if (!pending) return;
+    clearTimeout(timer);
+    timer = setTimeout(finishSwipe, 150);
+  }
+  function endSwipe(event) {
+    var start = swipe;
+    swipe = null;
+    if (!start || event.touches.length || !canPage(event)) return;
+    var touch = event.changedTouches[0],
+      dy = start.y - touch.clientY;
+    if (Math.abs(dy) < 44 || Math.abs(dy) < 1.35 * Math.abs(start.x - touch.clientX)) return;
+    var target = dy > 0 ? start.next : start.prev;
+    if (!target || target.tagName === "FOOTER") return;
+    pending = { target: target, top: start.top, step: Math.sign(dy), until: performance.now() + 1200 };
+    afterScroll();
+  }
+  document.addEventListener("touchstart", startSwipe, { passive: true });
+  document.addEventListener("touchcancel", cancelSwipe, { passive: true });
+  document.addEventListener("touchend", endSwipe, { passive: true });
+  window.addEventListener("scroll", afterScroll, { passive: true });
+  document.addEventListener("scrollend", function () {
+    if (pending) finishSwipe();
+  });
+  document.addEventListener("atelier:navigated", cancelSwipe);
 
   function settle(hash) {
     if (hash) {
@@ -231,7 +301,7 @@
 
     document.body.classList.add("is-page-leaving");
 
-    var fetched = fetch(url.href, { credentials: "same-origin" }).then(function (response) {
+    var fetched = fetch(url.href, { credentials: "same-origin", cache: "no-cache" }).then(function (response) {
       if (!response.ok) {
         throw new Error("status " + response.status);
       }
@@ -249,8 +319,15 @@
         }
         var doc = parser.parseFromString(results[0], "text/html");
         if (!swap(doc)) {
-          throw new Error("no page shell");
+          // Revalidate the document too, even if a previous route is cached
+          // or a history traversal has already updated the address bar.
+          var incoming = doc.querySelector(SHELL);
+          if (incoming && incoming.dataset.atelierBuild) url.searchParams.set("v", incoming.dataset.atelierBuild);
+          if (push) location.assign(url.href);
+          else location.replace(url.href);
+          return;
         }
+        currentPath = url.pathname + url.search;
         if (push) {
           window.history.pushState({ atelier: true }, "", url.href);
         }
@@ -277,6 +354,14 @@
   });
 
   window.addEventListener("popstate", function () {
+    // Hash links are already handled natively. Fetching the same page again
+    // used to reset the selected topic and could swap in a newer build.
+    if (location.pathname + location.search === currentPath) {
+      token++;
+      document.body.classList.remove("is-page-leaving");
+      closeMenu();
+      return;
+    }
     go(new URL(window.location.href), false);
   });
 })();

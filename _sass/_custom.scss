@@ -8,7 +8,7 @@
  *
  *   .blog-note-*        used by _posts/*.md
  *   .reveal-*           driven by common.js
- *   [data-page-shell]   set in _layouts/default.liquid, driven by common.js
+ *   [data-atelier-build]   set in _layouts/default.liquid, driven by common.js
  *
  * Palette and typography come from _sass/_atelier-tokens.scss.
  ******************************************************************************/
@@ -156,23 +156,23 @@
 
 /* --- Page transitions ----------------------------------------------------- */
 
-[data-page-shell] {
+[data-atelier-build] {
   transition:
     opacity 0.36s cubic-bezier(0.2, 0.8, 0.2, 1),
     transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-html.js body.page-preload [data-page-shell] {
+html.js body.page-preload [data-atelier-build] {
   opacity: 0;
   transform: translateY(10px);
 }
 
-html.js body.page-ready [data-page-shell] {
+html.js body.page-ready [data-atelier-build] {
   opacity: 1;
   transform: translateY(0);
 }
 
-html.js body.is-page-leaving [data-page-shell] {
+html.js body.is-page-leaving [data-atelier-build] {
   opacity: 0;
   transform: translateY(10px);
 }
@@ -185,7 +185,7 @@ html.js body.is-page-leaving [data-page-shell] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-page-shell],
+  [data-atelier-build],
   .blog-note-source {
     transition: none;
   }
