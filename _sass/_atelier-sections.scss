@@ -48,7 +48,10 @@
 .descent {
   isolation: isolate;
   position: relative;
-  padding-block: clamp(3.25rem, 8.5vh, 6rem);
+  min-height: calc(100svh - var(--atelier-navbar-height) - 1rem);
+  display: grid;
+  align-content: center;
+  padding-block: clamp(2rem, 6svh, 5rem) clamp(4.5rem, 9svh, 7rem);
 }
 
 .descent::before {
@@ -57,167 +60,334 @@
   inset: 0 calc(-1 * var(--atelier-gutter));
   background: linear-gradient(transparent, var(--atelier-void) 19% 81%, transparent);
   mask-image: linear-gradient(to right, transparent, black 5% 92%, transparent);
-  opacity: 0.81;
+  opacity: 0.88;
   z-index: -1;
   pointer-events: none;
 }
-
 .descent .atelier-section__head {
   display: flex;
   align-items: baseline;
   gap: 1.35rem;
-  margin: 0 0 clamp(1.8rem, 4vh, 3rem);
+  margin: 0 0 clamp(2rem, 5.5svh, 4rem);
 }
-
 .descent .atelier-section__title {
   font-size: clamp(2.35rem, 4.1vw, 3.6rem);
   letter-spacing: -0.055em;
 }
-
 .descent .atelier-section__index {
   color: var(--atelier-bronze);
   letter-spacing: 0.07em;
 }
-
-.depth-index {
-  width: 56%;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.depth-atlas {
+  --ink: var(--atelier-bronze-bright);
+  position: relative;
 }
-
-.depth-row {
+.depth-atlas[data-print="II"] {
+  --ink: #a2c9de;
+}
+.depth-atlas[data-print="III"] {
+  --ink: #a6cbb6;
+}
+.depth-atlas[data-print="IV"] {
+  --ink: #e6a088;
+}
+.depth-atlas[data-print] {
   display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr);
-  align-items: baseline;
-  padding-block: clamp(1rem, 2.4vh, 1.55rem);
+  grid-template-columns: 44% 56%;
+  grid-template-areas: "study art" "choices art";
+  align-items: center;
+  row-gap: clamp(1.5rem, 4svh, 3rem);
 }
-
-.depth-row:nth-child(2) {
-  margin-left: 1.25rem;
+.depth-field {
+  display: none;
+  width: 100%;
+  height: auto;
+  grid-area: art;
+  transform: translate(2%, -5%);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
 }
-
-.depth-row:nth-child(3) {
-  margin-left: 2.5rem;
+.depth-atlas[data-print] .depth-field {
+  display: block;
 }
-
-.depth-row:nth-child(4) {
-  margin-left: 3.75rem;
+.depth-studies {
+  grid-area: study;
 }
-
-.depth-number {
-  color: #ad936f;
-  font: italic 1rem/1 var(--atelier-serif);
+.depth-atlas[data-print] .depth-studies {
+  display: grid;
 }
-
-.depth-row h3 {
+.depth-study {
+  grid-area: 1 / 1;
+  align-self: start;
+  max-width: 35rem;
+  margin-bottom: 2rem;
+}
+.depth-atlas[data-print] .depth-study {
   margin: 0;
-  font: 400 clamp(1.5rem, 2.13vw, 2rem) / 1.16 var(--atelier-serif);
-  letter-spacing: -0.02em;
+  padding-right: 0.5rem;
+}
+.depth-study[aria-hidden="true"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.depth-name {
+  margin: 0 0 clamp(0.9rem, 2.2svh, 1.6rem);
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  font-size: clamp(0.75rem, 1vw, 0.875rem);
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+}
+.depth-name span {
+  display: inline-flex;
+  align-items: center;
+  font: italic 1.25rem/1 var(--atelier-serif);
+}
+.depth-name span::after {
+  content: "";
+  margin: 0 0.85rem;
+  width: 1.9rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.depth-study h3 {
+  font: 400 clamp(2.2rem, 4.15vw, 3.9rem) / 1.02 var(--atelier-serif);
+  letter-spacing: -0.035em;
+  margin: 0;
   text-wrap: balance;
 }
-
-.depth-row p {
-  margin: 0.45rem 0 0;
-  color: #aea596;
-  font-size: clamp(0.8125rem, 0.98vw, 0.875rem);
-  line-height: 1.6;
+.depth-study em {
+  color: var(--ink);
+  white-space: nowrap;
+}
+.depth-copy {
+  max-width: 49ch;
+  font-size: clamp(0.8125rem, 1.03vw, 0.91rem);
+  line-height: 1.72;
+  color: #c4bcaf;
+  margin: clamp(1rem, 2.6svh, 1.6rem) 0 0;
   text-wrap: pretty;
 }
-
-.depth-row svg {
-  margin-left: 0.45em;
-  color: var(--atelier-ash);
-  vertical-align: baseline;
-  width: 0.47em;
-  height: 0.47em;
+.depth-paper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font: 400 1.25rem/1.3 var(--atelier-serif);
+  margin-top: 0.65rem;
+  min-height: 2.65rem;
+  text-decoration: underline;
+  text-decoration-color: var(--atelier-line-strong);
+  text-underline-offset: 0.25em;
 }
-
-.depth-row a:is(:hover, :focus-visible) svg {
-  color: inherit;
+.depth-paper svg,
+.depth-paper:hover,
+.depth-paper:focus-visible {
+  color: var(--ink);
 }
-
-.depth-field {
-  pointer-events: none;
+.depth-choices {
+  grid-area: choices;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: stretch;
+  max-width: 30rem;
+}
+.depth-choices button {
+  position: relative;
+  background: transparent;
+  color: #ada598;
+  padding: 1.05rem 0 0.15rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.56rem;
+  font: 400 clamp(0.7rem, 0.94vw, 0.8125rem) / 1.4 var(--atelier-mono);
+  border: 0;
+  border-top: 1px solid var(--atelier-line-strong);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.depth-choices button::before {
+  content: "";
   position: absolute;
-  z-index: -1;
-  right: 0;
-  top: 50%;
-  transform: translateY(-45%) rotate(-6deg);
-  width: 46%;
+  top: -1px;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+}
+.depth-choices svg {
+  width: clamp(3rem, 4.4vw, 4.3rem);
   height: auto;
+}
+.depth-choices button:is(:hover, :focus-visible) {
+  color: var(--atelier-ivory);
+}
+.depth-choices button[aria-selected="true"] {
+  color: var(--ink);
+}
+.depth-choices button[aria-selected="true"]::before {
+  transform: scaleX(1);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .depth-field.is-turnable {
-    z-index: 1;
-    clip-path: polygon(0 0, 100% 0, 100% 54%, 74% 100%, 26% 100%, 0 54%);
-    pointer-events: auto;
+  .depth-field {
     cursor: grab;
-    user-select: none;
-    touch-action: pan-y pinch-zoom;
   }
-  .depth-field.is-turnable:active {
+  .depth-field:active {
     cursor: grabbing;
   }
+  .depth-choices button {
+    transition: color 0.28s;
+  }
+  .depth-choices button::before,
+  .depth-choices svg {
+    transition: transform 0.35s ease;
+  }
+  .depth-choices button:is(:hover, :focus-visible) svg {
+    transform: translateY(-0.22rem);
+  }
+  .depth-study[aria-hidden="false"] {
+    animation: study-in 0.48s ease both;
+  }
+  @keyframes study-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.42rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
-
 @media (max-width: 63.99em) {
-  .depth-index {
-    width: 58%;
+  .depth-atlas[data-print] {
+    grid-template-columns: 49% 51%;
   }
-
-  .depth-field {
-    width: 41%;
-    right: -0.75%;
-  }
-
-  .depth-row:nth-child(n) {
-    margin-left: 0;
+  .depth-study h3 {
+    font-size: clamp(2rem, 4.45vw, 2.8rem);
   }
 }
-
-@media (max-width: 47.9em) {
+@media (max-width: 47.99em) {
   .descent {
-    padding-block: 2.5rem;
+    padding-block: clamp(1rem, 3svh, 2.35rem) calc(4.5rem + env(safe-area-inset-bottom, 0px));
   }
-
-  .descent .atelier-section__head {
-    gap: 0.875rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .depth-index {
-    width: 100%;
-  }
-
-  .depth-row {
-    grid-template-columns: 1.875rem minmax(0, 1fr);
-  }
-
   .descent::before {
     mask-image: none;
   }
-
-  .depth-row h3 {
-    font-size: clamp(1.375rem, 5.7vw, 1.625rem);
+  .descent .atelier-section__head {
+    gap: 0.875rem;
+    margin: 0;
   }
-
-  .depth-field {
-    width: min(32%, 8.5rem);
-    transform: translateY(-50%);
-    top: 3.9rem;
-    right: 0;
+  .depth-atlas[data-print] {
+    grid-template-areas: "art" "choices" "study";
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(0.8rem, 2.2svh, 1.5rem);
+    justify-items: center;
+  }
+  .depth-atlas[data-print] .depth-field {
+    width: min(100%, clamp(13rem, calc(107svh - 32rem), 29rem));
+    transform: none;
+    margin-block: -0.5rem;
+  }
+  .depth-studies {
+    width: 100%;
+    max-width: 30rem;
+  }
+  .depth-atlas[data-print] .depth-study {
+    padding: 0;
+  }
+  .depth-study h3 {
+    font-size: clamp(2rem, 8.65vw, 2.6rem);
+    text-wrap: balance;
+  }
+  .depth-choices {
+    width: 100%;
+  }
+  .depth-choices button {
+    padding: 0.67rem 0 0.15rem;
+    gap: 0.32rem;
+  }
+  .depth-choices svg {
+    width: clamp(2.6rem, 11vw, 3.25rem);
+  }
+  .depth-name {
+    margin-bottom: 0.75rem;
+    font-size: 0.725rem;
+  }
+  .depth-name span::after {
+    width: 1.25rem;
+    margin-inline: 0.6rem;
+  }
+  .depth-copy {
+    margin-top: 0.82rem;
+    line-height: 1.55;
+    max-width: unset;
+  }
+  .depth-paper {
+    margin-top: 0.25rem;
+    font-size: 1.14rem;
   }
 }
-
+@media (max-width: 47.99em) and (max-height: 44em) {
+  .descent {
+    padding-top: 0.875rem;
+  }
+  .descent .atelier-section__title {
+    font-size: 2rem;
+  }
+  .depth-atlas[data-print] {
+    row-gap: 0.75rem;
+  }
+  .depth-atlas[data-print] .depth-field {
+    width: clamp(11rem, calc(100svh - 27rem), 15rem);
+  }
+  .depth-name {
+    margin-bottom: 0.55rem;
+  }
+  .depth-study h3 {
+    font-size: 1.9rem;
+  }
+  .depth-copy {
+    margin-top: 0.5rem;
+    font-size: 0.775rem;
+  }
+  .depth-choices button {
+    padding-top: 0.45rem;
+  }
+  .depth-choices svg {
+    width: 2.5rem;
+  }
+}
 @media (max-width: 22em) {
   .descent .atelier-section__title {
     font-size: 2.05rem;
   }
-
+  .depth-name {
+    font-size: 0.665rem;
+  }
+  .depth-choices button {
+    font-size: 0.665rem;
+  }
   body.atelier-home .navbar .navbar-brand {
     font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 47.99em) and (max-height: 38em) {
+  .descent {
+    padding-block: 0.75rem calc(3.6rem + env(safe-area-inset-bottom, 0px));
+  }
+  .depth-paper {
+    min-height: 2.125rem;
+  }
+  .depth-atlas[data-print] .depth-field {
+    width: 9.4rem;
+  }
+  .depth-atlas[data-print] {
+    row-gap: 0.55rem;
   }
 }
 

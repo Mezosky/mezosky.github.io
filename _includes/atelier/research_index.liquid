@@ -1,23 +1,69 @@
-<ol class="depth-index" aria-labelledby="research-title">
-  {% for theme in site.data.research %}
-    <li class="depth-row">
-      <span class="depth-number" aria-hidden="true">{{ theme.index }}</span>
-      <div>
+<div class="depth-atlas">
+  <canvas class="depth-field" width="1000" height="800" aria-hidden="true"></canvas>
+  <div class="depth-choices" role="tablist" aria-label="Research topics" hidden>
+    {% for theme in site.data.research %}
+      <button
+        type="button"
+        role="tab"
+        data-topic="{{ theme.index }}"
+        id="topic-{{ theme.index }}"
+        aria-controls="study-{{ theme.index }}"
+        aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+        tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+      >
+        <svg viewBox="0 0 72 46" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+          {% case theme.index %}
+            {% when 'I' %}
+              <g transform="rotate(-9 36 23)">
+                <ellipse cx="36" cy="12" rx="29" ry="8.5"/>
+                <ellipse cx="36" cy="18" rx="24" ry="7.6"/>
+                <ellipse cx="36" cy="24" rx="18" ry="6.3"/>
+                <ellipse cx="36" cy="30" rx="12" ry="4.6"/>
+                <ellipse cx="36" cy="36" rx="6" ry="2.8"/>
+                <circle cx="12" cy="16.8" r="2.5" fill="currentColor"/>
+              </g>
+            {% when 'II' %}
+              <g transform="rotate(-24 34 23)">
+                <ellipse cx="32" cy="23" rx="28" ry="10"/>
+                <ellipse cx="32" cy="23" rx="19" ry="6.5"/>
+                <ellipse cx="32" cy="23" rx="8" ry="3.5"/>
+              </g>
+              <path d="M42 23Q49 26 53 27M58 30l2-7 1.8 7 6.2 2-6.2 1.6-1.8 7-2-7-6-1.6Z" fill="currentColor"/>
+            {% when 'III' %}
+              {% for offset in (0..3) %}
+                <path transform="translate({{ offset | times: 7 }} 0)" d="M22 42q2-6-3-12C4 12 26-5 37 9q3 4 3 9l3.8 5.5-3.4 1.6.1 3.1-1.2 1.2q1 6-3.5 6h-5l-.4 6"/>
+              {% endfor %}
+            {% when 'IV' %}
+              {% for offset in (0..3) %}
+                <path d="M5 {{ offset | times: 3 | plus: 20 }}C34 23 30 {{ offset | times: 4 | plus: 1 }} 61 9M5 {{ offset | times: 3 | plus: 20 }}C34 23 30 {{ offset | times: 4 | plus: 29 }} 61 37"/>
+              {% endfor %}
+              <circle cx="61" cy="9" r="2.6" fill="currentColor"/><circle cx="61" cy="37" r="2.5"/>
+          {% endcase %}
+        </svg>
+        {{ theme.label }}
+      </button>
+    {% endfor %}
+  </div>
+  <div class="depth-studies">
+    {% for theme in site.data.research %}
+      <article class="depth-study" id="study-{{ theme.index }}">
+        <p class="depth-name">
+          <span>{{ theme.index }}</span>{{ theme.title }}
+        </p>
         <h3>
-          {% if theme.paper %}
-            <a href="{{ '/publications/' | relative_url }}#{{ theme.paper }}">
-              {{- theme.title -}}
-              <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-                <path d="M4 16 16 4M5 4h11v11"/>
-              </svg>
-            </a>
-          {% else %}
-            {{ theme.title }}
-          {% endif %}
+          {{ theme.question }}
+          <em>{{ theme.emphasis }}</em>
         </h3>
-        <p>{{ theme.summary }}</p>
-      </div>
-    </li>
-  {% endfor %}
-</ol>
-<canvas class="depth-field" width="1120" height="1040" aria-hidden="true"></canvas>
+        <p class="depth-copy">{{ theme.summary }}</p>
+        {% if theme.paper %}
+          <a href="{{ '/publications/' | relative_url }}#{{ theme.paper }}" class="depth-paper">
+            {{ theme.link }}
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M4 16 16 4M5 4h11v11"/>
+            </svg>
+          </a>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</div>

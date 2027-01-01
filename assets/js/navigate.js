@@ -147,6 +147,68 @@
     }
   }
 
+  // A small mouse-wheel notch can fall short of the browser's snap threshold
+  // on a tall display. Help at section boundaries only. Leave touch, zoom,
+  // horizontal cover browsing and the interior of long sections to the browser.
+  var lastWheel = 0,
+    lockUntil = 0,
+    distance = 0,
+    direction = 0;
+  function pageWheel(event) {
+    if (
+      !document.body.classList.contains("atelier-home") ||
+      event.defaultPrevented ||
+      !event.cancelable ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey ||
+      Math.abs(event.deltaX) >= Math.abs(event.deltaY) ||
+      document.documentElement.classList.contains("has-entry-open") ||
+      document.querySelector("dialog[open]") ||
+      event.target.closest("input, textarea, select, [role=dialog], .navbar, ninja-keys")
+    )
+      return;
+
+    var now = performance.now(),
+      step = Math.sign(event.deltaY);
+    var continuing = now - lastWheel < 155 && direction === step;
+    lastWheel = now;
+    if (now < lockUntil || (continuing && lockUntil)) {
+      event.preventDefault();
+      return;
+    }
+    if (!continuing) distance = 0;
+    direction = step;
+    lockUntil = 0;
+    var sections = document.querySelectorAll(".atelier-home > .atelier-hero, .atelier-home > .atelier-section");
+    var target;
+    for (var i = 0; i < sections.length; i++) {
+      var section = sections[i],
+        bounds = section.getBoundingClientRect();
+      var inset = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+      if (step === -1 && Math.abs(bounds.top - inset) < 3 && i > 0) {
+        target = sections[i - 1];
+        break;
+      }
+      if (step === 1 && bounds.top <= inset + 2 && Math.abs(bounds.bottom - innerHeight) < 3) {
+        target = sections[i + 1] || document.querySelector("body > footer");
+        break;
+      }
+    }
+    if (!target) return;
+    event.preventDefault();
+    distance += Math.abs(event.deltaY) * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+    if (distance < 26) return;
+    distance = 0;
+    lockUntil = now + (reducedMotion.matches ? 100 : 480);
+    target.scrollIntoView({
+      block: target.tagName === "FOOTER" ? "end" : step < 0 ? "nearest" : "start",
+      behavior: reducedMotion.matches ? "instant" : "smooth",
+    });
+  }
+  document.addEventListener("wheel", pageWheel, { passive: false });
+
   function settle(hash) {
     if (hash) {
       var target = document.getElementById(hash.slice(1));

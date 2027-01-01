@@ -12,7 +12,7 @@ body.atelier-home .container[role="main"] {
   position: relative;
   display: grid;
   align-content: center;
-  min-height: calc(100svh - var(--atelier-navbar-height) - 2rem);
+  min-height: calc(100svh - var(--atelier-navbar-height) - 1rem - 1px);
   padding: clamp(3rem, 9vh, 7rem) 0 clamp(5rem, 12vh, 8rem);
 }
 
@@ -272,10 +272,6 @@ body:not(.atelier-home) .ascii-field {
 /* --- Narrow screens ------------------------------------------------------- */
 
 @media (max-width: 47.9em) {
-  .atelier-hero {
-    min-height: calc(100svh - var(--atelier-navbar-height));
-  }
-
   .atelier-hero__copy {
     max-width: none;
   }
@@ -645,5 +641,35 @@ body:has(.calling-card[open]) {
   from {
     transform: translateY(0.6rem);
     opacity: 0;
+  }
+}
+
+/* --- Homepage snap -------------------------------------------------------- */
+/* Scope the viewport to the home layout. The body class follows soft navigation.
+ * Keep sections at their natural heights so long lists can scroll internally. */
+html:has(> body.atelier-home) {
+  scroll-snap-type: y mandatory;
+}
+
+.atelier-home > .atelier-hero,
+.atelier-home > .atelier-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.atelier-home > .atelier-hero {
+  scroll-margin-top: calc(var(--atelier-navbar-height) + 1rem + 1px);
+}
+
+body.atelier-home > footer {
+  scroll-snap-align: end;
+}
+
+/* The player reserves bottom scroll padding for focused links. Keep it for
+ * links, but don't count it twice when aligning a full-height composition. */
+@media (max-width: 47.9em) {
+  .atelier-home > .atelier-hero,
+  .atelier-home > #research {
+    scroll-margin-bottom: calc(-4rem - env(safe-area-inset-bottom, 0px));
   }
 }

@@ -1,16 +1,32 @@
+# Each question has a corresponding illustration in research.js.
 # The optional paper key is a BibTeX id in the publications archive.
-- index: "I"
-  title: Representation Trajectories
-  summary: What information survives from one layer to the next?
+- index: I
+  label: Layers
+  title: Representation trajectories
+  question: What gets lost on the way to
+  emphasis: the last layer?
+  summary: I track an image from layer to layer to find clues to its identity that disappear by the end.
   paper: De_la_Jara_2026_arXiv_Representation_Trajectories
-- index: "II"
-  title: Out-of-Distribution Detection
-  summary: Can earlier layers spot unfamiliar images the last one misses?
+  link: View paper
+- index: II
+  label: Outliers
+  title: Out-of-distribution detection
+  question: Can a model tell when it sees
+  emphasis: something new?
+  summary: Voyager chooses layers for each image to catch unfamiliar inputs that the last layer accepts.
   paper: De_la_Jara_2027_WACV_Voyager
-- index: "III"
-  title: Segmentation and Latent Selection
-  summary: How can we choose the best mask from a frozen model?
-- index: "IV"
-  title: Language Model Reasoning
-  summary: When does a language model first stray from the truth?
+  link: Voyager
+- index: III
+  label: Masks
+  title: Segmentation and latent selection
+  question: Which mask captures
+  emphasis: the object?
+  summary: I study how to pick one of several masks using features the frozen model already computes.
+- index: IV
+  label: Reasoning
+  title: Language model reasoning
+  question: When does an answer start to
+  emphasis: go wrong?
+  summary: I follow a language model’s reasoning to see where its internal states diverge for true and false answers.
   paper: De_la_Jara_2026_ACL
+  link: Truth as a Trajectory
