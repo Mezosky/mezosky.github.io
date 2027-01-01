@@ -270,6 +270,40 @@
     font-size: clamp(2rem, 4.45vw, 2.8rem);
   }
 }
+/* Let the engraving use space alongside the heading on wide, short screens.
+ * Its aspect ratio must not add an extra vertical scroll stop. */
+@media (min-width: 48em) {
+  .depth-atlas[data-print] {
+    min-height: clamp(0px, calc(86svh - 13rem), 33.125rem);
+  }
+  .depth-field {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: min(100%, 81svh);
+    transform: translate(1%, -55%);
+  }
+}
+@media (min-width: 48em) and (max-height: 42em) {
+  .descent {
+    padding-block: 1.5rem 3rem;
+  }
+  .descent .atelier-section__head {
+    margin-bottom: 1.5rem;
+  }
+  .depth-atlas[data-print] {
+    row-gap: 1.25rem;
+  }
+  .depth-study h3 {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+  }
+  .depth-choices button {
+    padding-top: 0.5rem;
+  }
+  .depth-copy {
+    margin-top: 0.75rem;
+  }
+}
 @media (max-width: 47.99em) {
   .descent {
     padding-block: clamp(1rem, 3svh, 2.35rem) calc(4.5rem + env(safe-area-inset-bottom, 0px));
@@ -288,7 +322,7 @@
     justify-items: center;
   }
   .depth-atlas[data-print] .depth-field {
-    width: min(100%, clamp(13rem, calc(107svh - 32rem), 29rem));
+    width: min(100%, clamp(13rem, calc(107svh - 32.5rem), 29rem));
     transform: none;
     margin-block: -0.5rem;
   }
