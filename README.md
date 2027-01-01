@@ -6,7 +6,7 @@ The site is built with Jekyll on top of the `al-folio` theme, but it has been cu
 
 ## What is in this repo
 
-- Public homepage, CV, blog, news, and publications pages
+- Personal homepage, About, CV, news and publications pages
 - Art-directed dark visual system with a layered ASCII backdrop on the homepage
 - An offline generator that renders the backdrop from a source painting
 - Bibliography-driven publications
@@ -77,7 +77,7 @@ npx prettier . --write
 ### Main pages
 
 - `_pages/about.md`: homepage content
-- `_pages/blog.md`: blog index
+- `_pages/profile.md` holds the About biography, location and time zone.
 - `_pages/publications.md`: publications page
 - `_pages/cv.md`: CV page
 - `_pages/news.md`: news page
@@ -105,7 +105,7 @@ Structure:
 
 - `_layouts/about.liquid`: homepage; decides section order only, each block is an include
 - `_layouts/default.liquid`: global page wrapper
-- `_includes/atelier/`: hero, nav, section heading, research index, notes, links,
+- `_includes/atelier/`: hero, nav, section heading, research index, publication carousel, links,
   portrait, colophon
 - `_includes/atelier/ascii/field.liquid`: renders the ASCII backdrop from data
 - `assets/js/ascii-field.js`: pointer and scroll parallax for the backdrop
@@ -149,7 +149,7 @@ presses pause; the track, its position and the paused state are kept in
 
 ### Homepage content sources
 
-- `_pages/about.md`: front matter carries the hero copy; the body is the About prose
+- `_pages/about.md` supplies the hero copy.
 - `_data/navigation.yml`: primary navigation, including the `[0n]` indices
 - `_data/research.yml`: research themes shown as an indexed list
 - `_data/ascii/bosch_field.yml`: the generated ASCII artwork
@@ -180,11 +180,17 @@ artwork, and notes on choosing a source image. `tools/` is excluded from the bui
 
 Edit:
 
-- `_pages/about.md` for the hero copy and the About prose
+- `_pages/about.md` for the hero copy
+- `_pages/profile.md` for the About page and `_includes/atelier/portrait.liquid` to change its photograph
 - `_data/navigation.yml` and `_data/research.yml` for the nav and research themes
 - `_layouts/about.liquid` only to add, remove or reorder whole sections
 
 ### Add or update publications
+
+The homepage and archive use the same record shelf. To give a paper a cover, put a square WebP in
+`assets/img/sleeves/` and map its bibliography key to the filename without the extension in `_data/sleeves.yml`.
+Optional animations in `assets/js/sleeves.js` use that same name and a 960 × 960 drawing area.
+The static print remains visible for readers who prefer reduced motion.
 
 Edit:
 

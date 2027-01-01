@@ -10,8 +10,5 @@
   label: Publications
   url: /publications/
 - index: "03"
-  label: Notes
-  url: /blog/
-- index: "04"
   label: About
   url: /about/

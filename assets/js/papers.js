@@ -30,6 +30,7 @@
     var views = archive.querySelector(".paper-views");
     var status = flow.querySelector("[role=status]");
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var art = window.atelierSleeves && window.atelierSleeves(stage, reduced);
     var albums = items.map(function (item) {
       var paper = item.querySelector(".paper");
       var title = paper.querySelector("h3");
@@ -66,7 +67,7 @@
       step.setAttribute("aria-label", "Show " + text);
       stage.appendChild(cover);
       steps.appendChild(step);
-      return { item: item, paper: paper, cover: cover, step: step, title: text };
+      return { item: item, paper: paper, cover: cover, step: step, title: text, image: img };
     });
     var active = albums[0];
     var pool = albums;
@@ -125,10 +126,14 @@
       if (Math.abs(position - target) < 0.002 || reduced.matches) position = target;
       draw();
       if (target !== position) frame = requestAnimationFrame(animate);
-      else last = 0;
+      else {
+        last = 0;
+        if (art) art.center(active.image);
+      }
     }
 
     function select(index, instant) {
+      if (art) art.center(null);
       var previous = active;
       active = pool[wrap(index)];
       target = pool.length <= 2 ? wrap(index) : index;
@@ -158,6 +163,7 @@
         last = frame = 0;
         position = target;
         draw();
+        if (art) art.center(active.image);
       } else if (!frame) frame = requestAnimationFrame(animate);
     }
 
@@ -275,6 +281,7 @@
         }
         stage.setPointerCapture(event.pointerId);
         stage.classList.add("is-dragging");
+        if (art) art.center(null);
         drag.moved = suppress = true;
         cancelAnimationFrame(frame);
         frame = last = 0;
@@ -320,6 +327,7 @@
     window.addEventListener("hashchange", showLinkedPaper);
     document.addEventListener("atelier:navigated", function cleanup() {
       if (archive.isConnected) return;
+      if (art) art.destroy();
       window.removeEventListener("hashchange", showLinkedPaper);
       document.removeEventListener("atelier:navigated", cleanup);
       cancelAnimationFrame(frame);

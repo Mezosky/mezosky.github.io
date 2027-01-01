@@ -5,10 +5,10 @@ title: Blog
 
 # Backdrop for this page; keys are files in _data/ascii/.
 ascii_field: garden_field
-nav: true
-nav_order: 1
+published: false
+nav: false
 pagination:
-  enabled: true
+  enabled: false
   collection: posts
   permalink: /page/:num/
   per_page: 5

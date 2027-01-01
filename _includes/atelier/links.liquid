@@ -1,24 +1,29 @@
-{% comment %}
-  Contact and profile links as plain typographic tokens rather than icons, built
-  from the same _config.yml fields the icon-based social include uses.
-{% endcomment %}
-
-<ul class="atelier-links">
-  {% if page.cv_link != false %}
-    <li><a class="atelier-token" href="{{ '/cv/' | relative_url }}">Curriculum vitae</a></li>
-  {% endif %}
+<ul class="atelier-links" aria-label="Contact and profiles">
   {% if site.email %}
-    <li><a class="atelier-token" href="mailto:{{ site.email | encode_email }}">Email</a></li>
+    <li>
+      <a href="mailto:{{ site.email | encode_email }}">Email {% include atelier/paper-icon.liquid icon="external" %}</a>
+    </li>
+  {% endif %}
+  {% if page.cv_link != false %}
+    <li>
+      <a href="{{ '/cv/' | relative_url }}">CV {% include atelier/paper-icon.liquid icon="paper" %}</a>
+    </li>
   {% endif %}
   {% if site.scholar_userid %}
     <li>
-      <a class="atelier-token" href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>
+      <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}"
+        >Google Scholar {% include atelier/paper-icon.liquid icon="external" -%}
+      </a>
     </li>
   {% endif %}
   {% if site.github_username %}
-    <li><a class="atelier-token" href="https://github.com/{{ site.github_username }}">GitHub</a></li>
+    <li>
+      <a href="https://github.com/{{ site.github_username }}">GitHub {% include atelier/paper-icon.liquid icon="external" %}</a>
+    </li>
   {% endif %}
   {% if site.linkedin_username %}
-    <li><a class="atelier-token" href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a></li>
+    <li>
+      <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn {% include atelier/paper-icon.liquid icon="external" %}</a>
+    </li>
   {% endif %}
 </ul>
