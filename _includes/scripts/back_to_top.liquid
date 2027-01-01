@@ -1,6 +1,25 @@
-<script src="{{ '/assets/js/vanilla-back-to-top.min.js' | relative_url | bust_file_cache }}"></script>
-<script>
-  {% if site.back_to_top %}
-    addBackToTop();
-  {% endif %}
-</script>
+{% if site.back_to_top %}
+  <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path d="M4 9l6-6 6 6M10 3v14"/>
+    </svg>
+  </button>
+  <script>
+    (function () {
+      var up = document.getElementById('back-to-top');
+      function sync() {
+        var hidden = window.scrollY < 160;
+        if (up.hidden !== hidden) up.hidden = hidden;
+      }
+      up.addEventListener('click', function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var brand = document.querySelector('.atelier-brand');
+        if (brand) brand.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' });
+      });
+      window.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('pageshow', sync);
+      sync();
+    })();
+  </script>
+{% endif %}

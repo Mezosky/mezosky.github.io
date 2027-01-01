@@ -105,93 +105,208 @@ html.has-entry-open body {
   border-bottom-color: var(--atelier-line-strong);
 }
 
-/* --- The control in its own corner ---------------------------------------- */
-
-/* Fixed, bottom right. It used to live in the top panel, but the panel collapses
- * behind the menu button on a phone, which put the control out of reach at exactly
- * the size where it is hardest to find. Being outside the navigation also means a
- * page change never touches it, which is what keeps the music playing.
- *
- * z-index 1041 clears the fixed navbar (Bootstrap 1030) and stays under the
- * invitation (1060), so the overlay covers it while it is open. */
-.atelier-player {
+/* Player and return button share a row, even on a phone with a safe area. */
+.atelier-dock {
+  --dock-edge: clamp(1rem, 2vw, 2rem);
   position: fixed;
-  right: max(var(--atelier-gutter), env(safe-area-inset-right));
-  bottom: max(var(--atelier-gutter), env(safe-area-inset-bottom));
-  z-index: 1041;
+  right: max(var(--dock-edge), env(safe-area-inset-right));
+  bottom: calc(var(--dock-edge) + env(safe-area-inset-bottom, 0px));
+  z-index: 1035;
   display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  padding: 0.3rem 0.7rem;
-  background: rgba(11, 10, 9, 0.82);
-  border: 1px solid var(--atelier-line);
+  align-items: center;
+  gap: 0.625rem;
+  pointer-events: none;
 }
 
-@supports (backdrop-filter: blur(2px)) {
-  /* Just enough to keep the label legible over the artwork; no frosted panel. */
-  .atelier-player {
-    backdrop-filter: blur(2px);
-  }
+.atelier-dock [hidden] {
+  display: none !important;
 }
 
-.atelier-player:hover,
-.atelier-player:focus-within {
-  border-color: var(--atelier-line-strong);
+/* Reserve the arrow's place so the player never jumps under the pointer. */
+.atelier-dock #back-to-top[hidden] {
+  display: grid !important;
+  visibility: hidden;
+  pointer-events: none;
 }
 
-.atelier-player__toggle,
-.atelier-player__next {
-  background: none;
+.atelier-dock button {
+  display: grid;
+  place-items: center;
+  padding: 0;
   border: none;
-  padding: 0.25rem 0;
-  font-family: var(--atelier-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  color: var(--atelier-dim);
+  background: none;
+  color: var(--atelier-ivory);
+  flex: none;
+  width: 44px;
+  height: 44px;
   cursor: pointer;
-  white-space: nowrap;
+  transition: color 160ms ease;
 }
 
-.atelier-player__toggle:hover,
-.atelier-player__toggle:focus-visible,
-.atelier-player__next:hover,
-.atelier-player__next:focus-visible {
+.atelier-player,
+.atelier-dock #back-to-top {
+  pointer-events: auto;
+  background: rgba(15, 13, 11, 0.96);
+  border: 1px solid var(--atelier-line-strong);
+  border-radius: 3px;
+}
+
+.atelier-player {
+  display: flex;
+  align-items: center;
+  font: 0.75rem/1 var(--atelier-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.atelier-dock #back-to-top {
+  width: 46px;
+  height: 46px;
+  color: var(--atelier-ivory);
+}
+
+.atelier-dock button:is(:hover, :focus-visible),
+.atelier-dock #back-to-top:is(:hover, :focus-visible) {
   color: var(--atelier-bronze-bright);
 }
 
-.atelier-player__toggle[aria-pressed="true"] {
-  color: var(--atelier-bronze);
+.atelier-dock button:focus-visible {
+  outline-offset: -4px;
 }
 
-/* The title only appears while something is playing, so the panel stays quiet
- * when it is not. Capped and clipped so a long title cannot push the navigation
- * around. */
-.atelier-player__track {
-  max-width: 12ch;
-  overflow: hidden;
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  color: var(--atelier-ash);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-/* Native audio element, never shown: the control above drives it. */
-.atelier-player audio {
+.atelier-player audio,
+.atelier-player .player-pause,
+.atelier-player.is-playing .player-play {
   display: none;
 }
 
+.atelier-player.is-playing .player-pause {
+  display: block;
+}
+
+.atelier-player__track {
+  margin-right: 0.75rem;
+  color: var(--atelier-bronze-bright);
+}
+
+.atelier-player__wave {
+  position: relative;
+  width: 100px;
+  min-width: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.atelier-player__wave canvas {
+  width: 100%;
+  height: 28px;
+}
+
+.atelier-player__wave input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.atelier-player__wave input:disabled {
+  cursor: default;
+}
+
+.atelier-player__wave:has(input:focus-visible) {
+  outline: 1px solid var(--atelier-bronze);
+  outline-offset: -2px;
+}
+
+.atelier-player__wave output {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.6875rem;
+  background: var(--atelier-deep);
+  color: var(--atelier-ivory);
+  border: 1px solid var(--atelier-line-strong);
+  pointer-events: none;
+}
+
+.atelier-player__wave input:enabled:is(:hover, :focus-visible, :active) + output {
+  display: block;
+}
+
+/* Keep the last line and links readable above the floating controls. */
+footer.sticky-bottom,
+footer.fixed-bottom {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+}
+
 @media (max-width: 47.9em) {
-  /* Narrower screens have less room beside the text, so the corner tightens up
-   * rather than the title getting shorter — a track name is the only thing the
-   * control says. */
+  html {
+    scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .atelier-dock:not(:has(> :not([hidden], script))) {
+    display: none;
+  }
+
+  .atelier-dock {
+    inset: auto 0 0;
+    padding: 3px max(0.75rem, env(safe-area-inset-right)) calc(3px + env(safe-area-inset-bottom, 0px)) max(0.75rem, env(safe-area-inset-left));
+    background: var(--atelier-void);
+    border-top: 1px solid var(--atelier-line-strong);
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: auto;
+  }
+
+  .atelier-player,
+  .atelier-dock #back-to-top {
+    background: none;
+    border: none;
+  }
+
+  .atelier-dock #back-to-top {
+    margin-left: auto;
+  }
+
   .atelier-player {
-    right: max(0.75rem, env(safe-area-inset-right));
-    bottom: max(0.75rem, env(safe-area-inset-bottom));
-    padding: 0.3rem 0.6rem;
+    min-width: 0;
+    width: min(19rem, calc(100% - 54px));
+  }
+
+  .atelier-player__wave {
+    flex: 1;
   }
 
   .atelier-player__track {
-    max-width: 14ch;
+    margin-right: 0.625rem;
+  }
+
+  .atelier-player__wave output {
+    display: block;
+    position: static;
+    transform: none;
+    padding: 0 0 0 10px;
+    border: none;
+    color: var(--atelier-ash);
+    background: none;
+    width: 40px;
+    flex: none;
+    text-align: right;
+  }
+
+  .atelier-player__wave input,
+  .atelier-player__wave canvas {
+    width: calc(100% - 40px);
+  }
+
+  .atelier-player__wave output span {
+    display: none;
   }
 }

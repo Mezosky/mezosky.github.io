@@ -1,18 +1,4 @@
-{% comment %}
-  Audio player, driven by _data/playlist.yml. Change track names there.
-
-  Renders nothing when the playlist is empty. The <audio> element carries
-  preload="none", so no audio is fetched until a visitor presses play, and it is a
-  plain native element — no third-party embed, no ads, nothing to leak out of its
-  container.
-
-  It sits in its own fixed corner rather than in the top panel: the panel collapses
-  behind the menu button on a phone, which would put the control out of reach at
-  exactly the size where it is hardest to find.
-
-  One token, which reads `[ play ]` when idle and the track name when playing.
-  Tracks advance on their own, so there is nothing else to press.
-{% endcomment %}
+{% comment %} Keep this player outside the page shell so navigation preserves audio. {% endcomment %}
 
 {% assign tracks = site.data.playlist %}
 
@@ -23,10 +9,26 @@
     {% assign sources = sources | push: entry %}
   {% endfor %}
 
-  <div class="atelier-player" data-player data-player-tracks="[{{ sources | join: ',' | escape }}]">
-    <button class="atelier-player__toggle" type="button" data-player-toggle aria-pressed="false" aria-label="Play">
-      <span class="atelier-player__state" data-player-state>[ play ]</span>
+  <div class="atelier-player" data-player data-player-tracks="[{{ sources | join: ',' | escape }}]" role="group" aria-label="Music player" hidden>
+    <button type="button" data-player-toggle aria-label="Play">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path class="player-play" d="M5 3.8Q5 2.4 6.3 3.1L17 9.2Q18.3 10 17 10.8L6.3 16.9Q5 17.6 5 16.2Z"/>
+        <path class="player-pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/>
+      </svg>
     </button>
+    <span class="atelier-player__track" data-player-track aria-hidden="true"></span>
+    <div class="atelier-player__wave">
+      <canvas data-player-meter width="224" height="56" aria-hidden="true"></canvas>
+      <input type="range" data-player-seek aria-label="Seek" min="0" max="0" step="1" value="0" disabled>
+      <output aria-hidden="true"><b data-player-clock>0:00</b><span data-player-length></span></output>
+    </div>
+    {% if tracks.size > 1 %}
+      <button type="button" data-player-next aria-label="Next track">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M3 4.4Q3 3.3 4.1 4L13.1 9.3Q14.2 10 13.1 10.7L4.1 16Q3 16.7 3 15.6ZM14.5 3.6h2.4v12.8h-2.4z"/>
+        </svg>
+      </button>
+    {% endif %}
     <audio data-player-audio preload="none"></audio>
   </div>
 {% endif %}

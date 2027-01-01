@@ -1,17 +1,6 @@
 /**
- * Audio player for the top panel, plus the one-time invitation that can start it.
- *
- * Self-hosted files through a native <audio> element: no third-party embed, so no
- * ads, no tracking, and nothing that can paint outside its container.
- *
- * Playback never starts on its own. Browsers block autoplay with sound, and a
- * research site should not ambush a visitor with music either — the invitation is
- * offered once per session and can be declined, and the control in the panel works
- * whichever way that went.
- *
- * A page load destroys the element, so the track and position are stashed and
- * restored, which makes navigation close to seamless. If the browser refuses to
- * resume without a fresh gesture, the control is right there.
+ * The player persists across page swaps. Remember the visitor's choice, track
+ * and position for full page loads within the same session.
  */
 (function () {
   "use strict";
@@ -37,7 +26,12 @@
 
   var audio = player.querySelector("[data-player-audio]");
   var toggle = player.querySelector("[data-player-toggle]");
-  var stateLabel = player.querySelector("[data-player-state]");
+  var next = player.querySelector("[data-player-next]");
+  var number = player.querySelector("[data-player-track]");
+  var seek = player.querySelector("[data-player-seek]");
+  var label = player.querySelector("[data-player-clock]");
+  var lengthLabel = player.querySelector("[data-player-length]");
+  var stamped = 0;
   var entry = document.querySelector("[data-entry]");
   var index = 0;
   var lastFocus = null;
@@ -58,35 +52,142 @@
     }
   }
 
+  var canvas = player.querySelector("[data-player-meter]");
+  var brush = canvas.getContext("2d");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var context, analyser, spectrum, animation;
+  var lastFrame = 0;
+  // A quiet waveform when stopped. During playback, read 28 frequency bands
+  // from the same media element. No extra download or microphone access.
+  var rest = [2, 4, 3, 6, 9, 5, 3, 5, 8, 12, 9, 6, 4, 7, 10, 6, 3, 5, 7, 4, 6, 9, 6, 3, 5, 3, 4, 2];
+  var levels = rest.slice();
+
+  function enableMeter() {
+    var AudioEngine = window.AudioContext || window.webkitAudioContext;
+    if (!AudioEngine || (reduced.matches && !context) || !brush) return;
+    if (!context) {
+      try {
+        context = new AudioEngine();
+        analyser = context.createAnalyser();
+        analyser.fftSize = 1024;
+        analyser.smoothingTimeConstant = 0.78;
+        spectrum = new Uint8Array(analyser.frequencyBinCount);
+        var source = context.createMediaElementSource(audio);
+        source.connect(context.destination);
+        source.connect(analyser);
+      } catch (error) {
+        // Native playback and seeking also work without a spectrum analyser.
+        analyser = null;
+      }
+    }
+    if (context && context.state !== "running") context.resume().catch(function () {});
+  }
+
+  function draw(live) {
+    if (!brush) return;
+    var position = audio.duration > 0 ? audio.currentTime / audio.duration : 0;
+    var progress = Math.round(canvas.width * position);
+    brush.clearRect(0, 0, canvas.width, canvas.height);
+    if (live) analyser.getByteFrequencyData(spectrum);
+    var start = 1;
+    for (var i = 0; i < rest.length; i++) {
+      var height = rest[i];
+      if (live) {
+        // Narrow bands in the bass, progressively wider ones in the treble.
+        var end = Math.max(start + 1, Math.round(Math.pow(300, (i + 1) / rest.length)));
+        var sum = 0;
+        for (var j = start; j < end; j++) sum += spectrum[j];
+        var level = sum / (end - start) / 255;
+        var target = 2 + 25 * level * level;
+        height = levels[i] += (target - levels[i]) * (target > levels[i] ? 0.65 : 0.27);
+        start = end;
+      }
+      var x = i * 8;
+      brush.fillStyle = x < progress ? "#f0cf95" : position ? "#89765a" : "#c09a63";
+      brush.fillRect(x + 2, 28 - Math.round(height), 4, 2 * Math.round(height));
+    }
+    if (position) {
+      brush.fillStyle = "#fff1d8";
+      brush.fillRect(Math.min(progress, canvas.width - 2), 2, 2, 52);
+    }
+  }
+
+  function frame(now) {
+    if (now - lastFrame >= 1000 / 24) {
+      draw(true);
+      lastFrame = now;
+    }
+    animation = requestAnimationFrame(frame);
+  }
+
+  function syncMeter() {
+    cancelAnimationFrame(animation);
+    animation = null;
+    if (!audio.paused && !audio.ended && analyser && !document.hidden && !reduced.matches) {
+      animation = requestAnimationFrame(frame);
+    } else {
+      draw(false);
+    }
+  }
+
+  function clock(seconds) {
+    seconds = Math.floor(seconds);
+    return Math.floor(seconds / 60) + ":" + (seconds % 60 < 10 ? "0" : "") + (seconds % 60);
+  }
+
+  function updateTime() {
+    var duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+    seek.disabled = duration <= 0;
+    if (duration > 0 && (Number(seek.max) !== Math.floor(duration) || label.textContent !== clock(audio.currentTime) || !lengthLabel.textContent)) {
+      seek.max = Math.floor(duration);
+      seek.value = Math.floor(audio.currentTime);
+      label.textContent = clock(audio.currentTime);
+      lengthLabel.textContent = " / " + clock(duration);
+      seek.setAttribute("aria-valuetext", label.textContent + lengthLabel.textContent);
+    }
+    if (!animation) draw(false);
+  }
+
   function render() {
-    // Purely `paused`: the play event fires while currentTime is still 0, so
-    // testing the clock as well would leave the label a state behind.
-    var on = !audio.paused;
-    stateLabel.textContent = on ? "[ " + tracks[index].title + " ]" : "[ play ]";
-    toggle.setAttribute("aria-pressed", on ? "true" : "false");
-    toggle.setAttribute("aria-label", (on ? "Pause" : "Play") + " " + tracks[index].title);
+    var on = !audio.paused && !audio.ended;
+    var title = tracks[index].title;
+    player.classList.toggle("is-playing", on);
+    number.textContent = (index < 9 ? "0" : "") + (index + 1);
+    number.title = title;
+    toggle.title = (on ? "Pause " : "Play ") + title;
+    toggle.setAttribute("aria-label", toggle.title);
+    seek.setAttribute("aria-label", "Seek in " + title);
+    if (next) {
+      next.title = "Next track · " + tracks[(index + 1) % tracks.length].title;
+      next.setAttribute("aria-label", next.title);
+    }
+    syncMeter();
   }
 
   function load(at, time) {
     index = ((at % tracks.length) + tracks.length) % tracks.length;
     audio.src = tracks[index].src;
-    if (time) {
-      audio.currentTime = time;
-    }
+    if (time) audio.currentTime = time;
+    stamped = time;
     store(TRACK, String(index));
+    store(TIME, String(time));
+    seek.disabled = true;
+    label.textContent = clock(time);
+    lengthLabel.textContent = "";
+    render();
   }
 
   function play() {
-    if (!audio.src) {
-      load(index, parseFloat(read(TIME)) || 0);
-    }
+    if (audio.error) load(index, 0);
     var attempt = audio.play();
     if (attempt && typeof attempt.catch === "function") {
-      // Autoplay refused: leave the control showing paused so it can be pressed.
-      attempt.catch(function () {
-        render();
-      });
+      attempt.catch(render);
     }
+  }
+
+  function advance(resume) {
+    load(index + 1, 0);
+    if (resume) play();
   }
 
   function closeEntry() {
@@ -132,24 +233,36 @@
     }
   }
 
+  document.addEventListener("visibilitychange", syncMeter);
+  reduced.addEventListener("change", syncMeter);
   audio.addEventListener("play", render);
   audio.addEventListener("pause", render);
-  // Throttled: timeupdate fires several times a second and the position only
-  // needs to survive a navigation.
-  var stamped = 0;
+  audio.addEventListener("error", render);
+  audio.addEventListener("durationchange", updateTime);
   audio.addEventListener("timeupdate", function () {
-    if (audio.currentTime - stamped > 1 || audio.currentTime < stamped) {
+    updateTime();
+    if (Math.abs(audio.currentTime - stamped) >= 1) {
       stamped = audio.currentTime;
-      store(TIME, String(audio.currentTime));
+      store(TIME, String(stamped));
     }
   });
   audio.addEventListener("ended", function () {
-    load(index + 1, 0);
-    play();
+    advance(true);
   });
+
+  seek.addEventListener("input", function () {
+    audio.currentTime = Number(seek.value);
+    updateTime();
+  });
+  if (next) {
+    next.addEventListener("click", function () {
+      advance(!audio.paused);
+    });
+  }
 
   toggle.addEventListener("click", function () {
     if (audio.paused) {
+      enableMeter();
       store(CHOICE, "on");
       play();
     } else {
@@ -160,6 +273,7 @@
 
   if (entry) {
     entry.querySelector("[data-entry-accept]").addEventListener("click", function () {
+      enableMeter();
       store(CHOICE, "on");
       closeEntry();
       play();
@@ -189,11 +303,22 @@
 
   var choice = read(CHOICE);
   load(parseInt(read(TRACK), 10) || 0, parseFloat(read(TIME)) || 0);
-  render();
+  player.hidden = false;
 
   if (choice === "on") {
-    // Already accepted this session: pick up where the last page left off.
+    // Resume natively. Attach Web Audio only on a gesture so a suspended
+    // context cannot silence a restored track on mobile browsers.
     play();
+    var restoreMeter = function () {
+      document.removeEventListener("pointerup", restoreMeter);
+      document.removeEventListener("keydown", restoreMeter);
+      if (!audio.paused && !context) {
+        enableMeter();
+        syncMeter();
+      }
+    };
+    document.addEventListener("pointerup", restoreMeter);
+    document.addEventListener("keydown", restoreMeter);
   } else if (choice !== "off") {
     openEntry();
   }

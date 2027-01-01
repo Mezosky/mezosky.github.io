@@ -414,11 +414,6 @@ footer a:hover {
   background: var(--atelier-bronze);
 }
 
-#back-to-top {
-  border-radius: 1px;
-  border: 1px solid var(--atelier-line-strong);
-}
-
 /* --- Search palette (ctrl k) ---------------------------------------------- */
 
 /* ninja-keys renders in a shadow root and ships a light default palette, of which
@@ -466,7 +461,7 @@ ninja-keys {
   --ninja-separate-border: 1px solid var(--atelier-line);
   --ninja-key-border-radius: 0;
 
-  /* Over the navbar (1030) and the corner player (1041); under the invitation
+  /* Over the navbar (1030) and the corner player (1035); under the invitation
    * (1060), which must stay the only thing on screen while it is open. */
   --ninja-z-index: 1050;
 }
