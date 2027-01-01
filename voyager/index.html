@@ -39,10 +39,11 @@
     <link rel="stylesheet" href="bird-finale.css?v=layers-1" />
     <link rel="stylesheet" href="starlight.css?v=20261103-stars" />
     <script src="starlight.js?v=20261103-stars" defer></script>
-    <script src="hero-voyager.js?v=plots-1" defer></script>
+    <script src="hero-voyager.js?v=orbit-2" defer></script>
+    <script src="visits.js?v=1" defer></script>
     <script src="bird-finale.js?v=layers-1" defer></script>
     <script src="webcontex.js?v=rose-1" defer></script>
-    <link rel="stylesheet" href="voyager.css?v=puffins-1" />
+    <link rel="stylesheet" href="voyager.css?v=orbit-2" />
     <link rel="stylesheet" href="route-map.css?v=profiles-1" />
     <link rel="stylesheet" href="gallery.css?v=layers-1" />
     <link rel="stylesheet" href="research-plots.css?v=layers-1" />
@@ -107,113 +108,60 @@
           </p>
         </div>
         <figure class="hero-art hero-recorded" data-ui aria-labelledby="hero-case-title">
-          <svg class="orbital-layers" viewBox="0 0 600 480" role="img" aria-labelledby="hero-visual-title hero-visual-description">
-            <title id="hero-visual-title">Recorded flowers example and selected CLIP layers</title>
-            <desc id="hero-visual-description">
-              Router 1 of 5 selects layers 1, 2, 7, 8 and 12. Positions follow layer order; all CLIP layers are computed.
-            </desc>
-            <defs>
-              <clipPath id="hero-photo-clip"><rect x="180" y="134" width="240" height="240" rx="14" /></clipPath>
-            </defs>
-            <path class="orbit-ring hero-depth-arc" d="M145.85 404.15 A218 218 0 1 1 454.15 404.15" />
-            <g class="hero-traces" aria-hidden="true"></g>
-            <g clip-path="url(#hero-photo-clip)">
-              <image
-                id="hero-image-under"
-                x="180"
-                y="134"
-                width="240"
-                height="240"
-                href="demo/examples/example-routing-win.webp"
-                preserveAspectRatio="xMidYMid slice"
-              />
-              <image
+          <div class="orbital-layers">
+            <div class="orbit-controls" role="group" aria-label="CLIP layers, one arc per router"></div>
+            <button type="button" class="orbit-lens" aria-label="Show the regional evidence map" aria-pressed="false" disabled>
+              <img
                 id="hero-image"
-                x="180"
-                y="134"
-                width="240"
-                height="240"
-                href="demo/examples/example-routing-win.webp"
-                preserveAspectRatio="xMidYMid slice"
+                width="224"
+                height="224"
+                src="demo/examples/example-puffin-win.webp"
+                alt="Two puffins perched on a cliff in a selected crop from SSB-Hard"
               />
-            </g>
-            <rect class="hero-photo-edge" x="180" y="134" width="240" height="240" rx="14" />
-            <text id="hero-image-name" x="300" y="409" class="hero-image-name">Flowers · iNaturalist</text>
-            <g class="orbital-layer is-selected" data-hero-layer="1">
-              <circle cx="145.85" cy="404.15" r="10" />
-              <text x="125.34" y="431.66" text-anchor="middle">1</text>
-            </g>
-            <g class="orbital-layer is-selected" data-hero-layer="2">
-              <circle cx="95.74" cy="326.18" r="10" />
-              <text x="68.57" y="343.32" text-anchor="middle">2</text>
-            </g>
-            <g class="orbital-layer" data-hero-layer="3">
-              <circle cx="82.56" cy="234.45" r="6" />
-              <text x="53.63" y="239.38" text-anchor="middle">3</text>
-            </g>
-            <g class="orbital-layer" data-hero-layer="4">
-              <circle cx="108.67" cy="145.52" r="6" />
-              <text x="83.21" y="138.63" text-anchor="middle">4</text>
-            </g>
-            <g class="orbital-layer" data-hero-layer="5">
-              <circle cx="169.36" cy="75.48" r="6" />
-              <text x="151.98" y="59.27" text-anchor="middle">5</text>
-            </g>
-            <g class="orbital-layer" data-hero-layer="6">
-              <circle cx="253.66" cy="36.98" r="6" />
-              <text x="247.50" y="23.64" text-anchor="middle">6</text>
-            </g>
-            <g class="orbital-layer is-selected" data-hero-layer="7">
-              <circle cx="346.34" cy="36.98" r="10" />
-              <text x="352.50" y="23.64" text-anchor="middle">7</text>
-            </g>
-            <g class="orbital-layer is-selected" data-hero-layer="8">
-              <circle cx="430.64" cy="75.48" r="10" />
-              <text x="448.02" y="59.27" text-anchor="middle">8</text>
-            </g>
-            <g class="orbital-layer" data-hero-layer="9">
-              <circle cx="491.33" cy="145.52" r="6" />
-              <text x="516.79" y="138.63" text-anchor="middle">9</text>
-            </g>
-            <g class="orbital-layer" data-hero-layer="10">
-              <circle cx="517.44" cy="234.45" r="6" />
-              <text x="546.37" y="239.38" text-anchor="middle">10</text>
-            </g>
-            <g class="orbital-layer" data-hero-layer="11">
-              <circle cx="504.26" cy="326.18" r="6" />
-              <text x="531.43" y="343.32" text-anchor="middle">11</text>
-            </g>
-            <g class="orbital-layer is-selected is-anchor" data-hero-layer="12">
-              <circle cx="454.15" cy="404.15" r="10" />
-              <text x="474.66" y="431.66" text-anchor="middle">12</text>
-            </g>
-            <text x="300" y="464" class="hero-depth-label">Layers selected by router 1 of 5</text>
-          </svg>
-          <figcaption>
-            <div class="hero-case-heading">
-              <strong id="hero-case-title">Voyager flags an unfamiliar flower</strong>
+              <canvas width="224" height="224" aria-hidden="true"></canvas>
+            </button>
+            <div class="orbit-reading">
+              <strong id="orbit-direction">Layer 11 favors OOD</strong>
+              <small id="orbit-count">Selected by 3 of 5 routers</small>
             </div>
-            <dl class="decisions">
+          </div>
+          <figcaption>
+            <div class="orbit-key">
+              <span id="orbit-hint">Tap a layer for its map</span>
+              <span class="to-ood">More OOD</span>
+              <span class="to-id">More ID</span>
+            </div>
+            <div class="orbit-caption">
+              <strong id="hero-case-title">Puffins</strong>
+              <span id="hero-source">SSB-Hard crop</span>
+              <span>True label <b id="hero-reference">OOD</b></span>
+            </div>
+            <dl class="orbit-verdicts">
               <div>
                 <dt>Last layer</dt>
-                <dd id="hero-last" data-correct="false">ID-like</dd>
-                <dd class="hero-verdict" data-correct="false">✕ Incorrect</dd>
+                <dd id="hero-last" data-correct="false">
+                  <b>ID</b> <small><span aria-hidden="true">×</span> Incorrect</small>
+                </dd>
+              </div>
+              <div aria-hidden="true" class="orbit-change">
+                <dt class="hero-sr-only">Compared with</dt>
+                <dd>
+                  <svg width="42" height="16" viewBox="0 0 42 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M1 8h39m-7-7 7 7-7 7" />
+                  </svg>
+                </dd>
               </div>
               <div>
                 <dt>Voyager</dt>
-                <dd id="hero-ensemble" data-correct="true">OOD-like</dd>
-                <dd class="hero-verdict" data-correct="true">✓ Correct</dd>
-              </div>
-              <div>
-                <dt>Ground truth</dt>
-                <dd id="hero-reference">OOD</dd>
-                <dd id="hero-expected" class="hero-verdict">Reject</dd>
+                <dd id="hero-ensemble" data-correct="true">
+                  <b>OOD</b> <small><span aria-hidden="true">✓</span> Correct</small>
+                </dd>
               </div>
             </dl>
             <fieldset class="hero-example-picker" disabled>
               <legend class="hero-sr-only">Choose a recorded example</legend>
               <div>
-                <button type="button" data-hero-example="routing-win" aria-pressed="true" aria-label="Show recorded flowers example" disabled>
+                <button type="button" data-hero-example="routing-win" aria-pressed="false" aria-label="Show recorded flowers example" disabled>
                   <img src="demo/examples/example-routing-win.webp" alt="" width="64" height="64" /><span>Flowers</span>
                 </button>
                 <button type="button" data-hero-example="id-rescue" aria-pressed="false" aria-label="Show recorded chair example" disabled>
@@ -225,12 +173,12 @@
                 <button type="button" data-hero-example="bird-win" aria-pressed="false" aria-label="Show recorded yellow bird example" disabled>
                   <img src="assets/bird-input.webp" alt="" width="64" height="64" /><span>Bird</span>
                 </button>
-                <button type="button" data-hero-example="puffin-win" aria-pressed="false" aria-label="Show recorded puffins example" disabled>
+                <button type="button" data-hero-example="puffin-win" aria-pressed="true" aria-label="Show recorded puffins example" disabled>
                   <img src="demo/examples/example-puffin-win.webp" alt="" width="64" height="64" /><span>Puffins</span>
                 </button>
               </div>
             </fieldset>
-            <a class="hero-recorded-note" id="trace-link" href="demo/">Inspect the recorded prediction ↗</a>
+            <a class="hero-recorded-note" id="trace-link" href="demo/?example=puffin-win">Explore the full prediction ↗</a>
           </figcaption>
           <p id="hero-example-announcement" class="hero-sr-only" role="status"></p>
           <script type="application/json" id="hero-example-data">
@@ -244,8 +192,9 @@
                 "source": "iNaturalist",
                 "reference": "OOD",
                 "decision": "OOD-like",
-                "layers": [1, 2, 7, 8, 12],
-                "baseline": "ID-like"
+                "baseline": "ID-like",
+                "votes": [5, 5, 2, 0, 1, 1, 2, 5, 3, 3, 0, 5],
+                "parts": [-1.7667, 0.2938, 0.0396, 0, -0.1822, -0.2885, -0.6378, -3.4867, -2.1351, -2.0156, 0, 7.8184]
               },
               {
                 "id": "id-rescue",
@@ -256,8 +205,9 @@
                 "source": "ImageNet",
                 "reference": "ID",
                 "decision": "ID-like",
-                "layers": [2, 5, 7, 8, 9, 10, 11, 12],
-                "baseline": "OOD-like"
+                "baseline": "OOD-like",
+                "votes": [0, 1, 2, 0, 5, 4, 5, 5, 5, 5, 4, 5],
+                "parts": [0, 0.435, 0.581, 0, 3.379, 2.3654, 4.0554, 5.1322, 3.7493, 4.6059, 3.2111, -2.3779]
               },
               {
                 "id": "texture-win",
@@ -268,8 +218,9 @@
                 "source": "DTD",
                 "reference": "OOD",
                 "decision": "OOD-like",
-                "layers": [1, 6, 9, 10, 11, 12],
-                "baseline": "ID-like"
+                "baseline": "ID-like",
+                "votes": [5, 1, 1, 0, 2, 1, 0, 2, 5, 4, 4, 5],
+                "parts": [-1.5124, 0.3121, -0.1623, 0, -0.2268, -0.3702, 0, 0.1878, -4.6314, -2.8093, -2.9518, 6.0019]
               },
               {
                 "id": "bird-win",
@@ -280,8 +231,9 @@
                 "source": "SSB-Hard",
                 "reference": "OOD",
                 "decision": "OOD-like",
-                "layers": [11, 12],
-                "baseline": "ID-like"
+                "baseline": "ID-like",
+                "votes": [0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 3, 5],
+                "parts": [0, 0, 0.5432, 0, 0, 0, 0, 0, 0, 0, -5.3117, 1.7934]
               },
               {
                 "id": "puffin-win",
@@ -292,8 +244,9 @@
                 "source": "SSB-Hard crop",
                 "reference": "OOD",
                 "decision": "OOD-like",
-                "layers": [11, 12],
-                "baseline": "ID-like"
+                "baseline": "ID-like",
+                "votes": [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 3, 5],
+                "parts": [-0.132, 0.4656, 0, 0, 0, 0, 0, 0, 0, 0, -7.9452, 1.0815]
               }
             ]
           </script>
@@ -3095,9 +3048,18 @@
     </main>
     <footer class="footer">
       <div class="wrap">
-        <a href="#main" class="footer-name"
-          ><span aria-hidden="true">🚀<!-- taste-skill-ignore: brand --></span> Voyager</a
-        ><!-- taste-skill-ignore: author-requested rocket identity -->
+        <div class="footer-project">
+          <a href="#main" class="footer-name"
+            ><span aria-hidden="true">🚀<!-- taste-skill-ignore: brand --></span> Voyager</a
+          ><!-- taste-skill-ignore: author-requested rocket identity -->
+          <span id="project-visits" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M1.5 12Q12 -3 22.5 12Q12 27 1.5 12Z" />
+              <circle cx="12" cy="12" r="3.4" />
+            </svg>
+            <span id="visit-total"></span>
+          </span>
+        </div>
         <div>
           <p>Learn which layers to trust.</p>
           <p class="note">

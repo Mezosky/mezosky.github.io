@@ -1,138 +1,197 @@
-/* Recorded image examples replace the looping rocket. No inference runs here. */
-(function () {
+// The five arcs count router selections. Color encodes the sign of the layer's
+// contribution to the recorded ensemble margin, independent of that count.
+(() => {
   "use strict";
-  var root = document.querySelector(".hero-recorded");
+  const root = document.querySelector(".hero-recorded");
   if (!root) return;
-  var cases = JSON.parse(root.querySelector("#hero-example-data").textContent);
-  var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var index = 0,
-    request = 0,
+  const $ = (selector) => root.querySelector(selector);
+  const cases = JSON.parse($("#hero-example-data").textContent);
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const buttons = root.querySelectorAll("[data-hero-example]");
+  const image = $("#hero-image");
+  const lens = $(".orbit-lens");
+  const canvas = $("canvas");
+  const hint = $("#orbit-hint");
+  const status = $("#hero-example-announcement");
+  const trace = $("#trace-link");
+  const requested = new URLSearchParams(location.search).get("example");
+  const initial = cases.findIndex((item) => item.id === requested);
+  let index,
+    layer,
     timer,
-    interacted = false;
-  var buttons = root.querySelectorAll("[data-hero-example]");
-  var image = root.querySelector("#hero-image");
-  var under = root.querySelector("#hero-image-under");
-  function $(selector) {
-    return root.querySelector(selector);
-  }
-  function showTrace(example) {
-    var route = root.querySelector(".hero-traces");
-    route.replaceChildren();
-    example.layers.forEach(function (n, index) {
-      var dot = root.querySelector('[data-hero-layer="' + n + '"] circle');
-      var x = Number(dot.getAttribute("cx")),
-        y = Number(dot.getAttribute("cy"));
-      var line = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      line.setAttribute("d", "M" + x + "," + y + "L300 254");
-      line.setAttribute("pathLength", "1");
-      line.style.animationDelay = index * 55 + "ms";
-      route.appendChild(line);
-    });
-    $("#hero-reference").textContent = example.reference;
-    $("#hero-expected").textContent = example.reference === "ID" ? "Accept" : "Reject";
-    function showDecision(id, decision) {
-      $(id).textContent = decision;
-      const correct = decision === example.reference + "-like";
-      const note = $(id).nextElementSibling;
-      note.textContent = correct ? "✓ Correct" : "✕ Incorrect";
-      $(id).dataset.correct = note.dataset.correct = String(correct);
-    }
-    showDecision("#hero-last", example.baseline);
-    showDecision("#hero-ensemble", example.decision);
-    $("#trace-link").href = "demo/?example=" + example.id;
-  }
-  showTrace(cases[0]);
-  function stopAutomatic() {
-    interacted = true;
+    mapVersion = 0,
+    imageVersion = 0,
+    stopped = initial >= 0;
+
+  function stop() {
+    stopped = true;
     clearInterval(timer);
+    imageVersion++;
+  }
+
+  // Rotate an entire sector, including its button, around the photo.
+  // Counter-rotate the label to keep all twelve numbers upright.
+  function sector(_, i) {
+    const b = document.createElement("button");
+    const n = i + 1;
+    b.type = "button";
+    b.className = "orbit-sector";
+    b.dataset.heroLayer = n;
+    b.style.setProperty("--angle", (i / 11 - 0.5) * 260 + "deg");
+    const label = document.createElement("span");
+    label.textContent = n;
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 64 86");
+    svg.setAttribute("aria-hidden", "true");
+    const segments = [];
+    for (let j = 0; j < 5; j++) {
+      const r = 142 + j * 8;
+      const dx = r * Math.sin(0.164);
+      const y = 220 - r * Math.cos(0.164);
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", "M" + (32 - dx) + " " + y + "a" + r + " " + r + " 0 0 1 " + 2 * dx + " 0");
+      svg.append(path);
+      segments.push(path);
+    }
+    b.append(svg, label);
+    b.addEventListener("click", () => {
+      stop();
+      inspect(n, n !== layer || lens.getAttribute("aria-pressed") === "false");
+    });
+    b.addEventListener("keydown", (e) => {
+      const delta = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
+      if (!delta) return;
+      e.preventDefault();
+      const next = (i + delta + 12) % 12;
+      dial[next].b.focus({ preventScroll: true });
+      inspect(next + 1, true);
+    });
+    $(".orbit-controls").append(b);
+    return { b, segments };
+  }
+  const dial = Array.from({ length: 12 }, sector);
+
+  function describe(item, i) {
+    const votes = item.votes[i];
+    return {
+      heading: "Layer " + (i + 1) + (votes ? " favors " + (item.parts[i] < 0 ? "OOD" : "ID") : " unused"),
+      count: "Selected by " + votes + " of 5 routers",
+    };
+  }
+
+  async function inspect(n, showMap) {
+    layer = n;
+    const version = ++mapVersion;
+    const item = cases[index];
+    const active = dial[n - 1].b;
+    dial.forEach(({ b }) => b.setAttribute("aria-pressed", String(b === active)));
+    const { heading, count } = describe(item, n - 1);
+    $("#orbit-direction").textContent = heading;
+    $("#orbit-direction").dataset.tone = active.dataset.tone;
+    $("#orbit-count").textContent = count;
+    canvas.hidden = true;
+    lens.setAttribute("aria-pressed", String(showMap));
+    lens.setAttribute("aria-label", item.alt + (showMap ? ". Show original photo" : ". Show layer " + n + " evidence"));
+    hint.textContent = "Tap a layer for its map";
+    if (!showMap) return;
+    hint.textContent = "Loading map…";
+    try {
+      const run = await window.VoyagerBlurMap.load(item.id);
+      if (version !== mapVersion) return;
+      const { overlay } = window.VoyagerBlurMap.measure(run, n, true);
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, 224, 224);
+      ctx.drawImage(overlay, 0, 0);
+      canvas.hidden = false;
+      hint.textContent = "Tap photo for original";
+      status.textContent = heading + ". " + count + ". The map shows how blurring regions affects this layer’s score.";
+    } catch (error) {
+      if (version !== mapVersion) return;
+      inspect(n, false);
+      hint.textContent = "Map unavailable";
+    }
+  }
+
+  function render(next, manual) {
+    const item = cases[next];
+    index = next;
+    image.src = item.image;
+    image.alt = item.alt;
+    $("#hero-case-title").textContent = item.label;
+    $("#hero-source").textContent = item.source;
+    $("#hero-reference").textContent = item.reference;
+    function verdict(id, decision) {
+      const label = decision.replace("-like", "");
+      const correct = label === item.reference;
+      const target = $(id);
+      target.dataset.correct = String(correct);
+      target.querySelector("b").textContent = label;
+      const mark = target.querySelector("span");
+      mark.textContent = correct ? "✓" : "×";
+      target.querySelector("small").replaceChildren(mark, correct ? " Correct" : " Incorrect");
+    }
+    verdict("#hero-last", item.baseline);
+    verdict("#hero-ensemble", item.decision);
+    trace.href = "demo/?example=" + item.id;
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.heroExample === item.id)));
+    if (!motion.matches && image.animate)
+      image.animate(
+        [
+          { opacity: 0.45, transform: "scale(1.045)" },
+          { opacity: 1, transform: "scale(1)" },
+        ],
+        { duration: 380, easing: "ease-out" }
+      );
+    let strongest = 0;
+    dial.forEach(({ b, segments }, i) => {
+      const { heading, count } = describe(item, i);
+      b.setAttribute("aria-label", heading + ", " + count + ". Toggle regional evidence");
+      b.dataset.tone = !item.votes[i] ? "unused" : item.parts[i] < 0 ? "ood" : "id";
+      segments.forEach((path, j) => {
+        const used = j < item.votes[i];
+        path.classList.toggle("used", used);
+        if (used && !motion.matches && path.animate)
+          path.animate([{ opacity: 0.08 }, { opacity: 1 }], { duration: 310, delay: i * 28 + j * 37, fill: "backwards" });
+      });
+      if (i < 11 && Math.abs(item.parts[i]) > Math.abs(item.parts[strongest])) strongest = i;
+    });
+    inspect(strongest + 1, false);
+    if (manual)
+      status.textContent = item.alt + ". True label " + item.reference + ". Last layer " + item.baseline + ". Voyager " + item.decision + ".";
   }
   function select(next, manual) {
-    var token = ++request;
-    var example = cases[next];
-    if (manual) stopAutomatic();
-    var preload = new Image();
-    preload.onload = function () {
-      if (token !== request) return;
-      index = next;
-      under.setAttribute("href", image.getAttribute("href"));
-      image.getAnimations().forEach(function (animation) {
-        animation.cancel();
-      });
-      image.setAttribute("href", example.image);
-      if (!motion.matches)
-        image.animate(
-          [
-            { opacity: 0, transform: "scale(1.025)" },
-            { opacity: 1, transform: "scale(1)" },
-          ],
-          { duration: 420, easing: "ease-out" }
-        );
-      $("#hero-image-name").textContent = example.label + " · " + example.source;
-      $("#hero-case-title").textContent = example.title;
-      showTrace(example);
-      $("#hero-visual-title").textContent = example.alt + " and selected CLIP layers";
-      $("#hero-visual-description").textContent =
-        "Router 1 of 5 selects layers " + example.layers.join(", ") + ". Positions follow layer order; all CLIP layers are computed.";
-      root.querySelectorAll("[data-hero-layer]").forEach(function (node) {
-        var selected = example.layers.indexOf(Number(node.dataset.heroLayer)) !== -1;
-        node.classList.toggle("is-selected", selected);
-        node.querySelector("circle").setAttribute("r", selected ? "10" : "6");
-        if (selected && !motion.matches) node.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 500, easing: "ease-out" });
-      });
-      buttons.forEach(function (button) {
-        button.setAttribute("aria-pressed", String(button.dataset.heroExample === example.id));
-      });
-      if (manual)
-        $("#hero-example-announcement").textContent =
-          example.alt +
-          ". Router 1 selects layers " +
-          example.layers.join(", ") +
-          ". Last layer " +
-          example.baseline +
-          ". " +
-          $("#hero-last").nextElementSibling.textContent +
-          ". Voyager " +
-          example.decision +
-          ". " +
-          $("#hero-ensemble").nextElementSibling.textContent +
-          ". Ground truth " +
-          example.reference +
-          ".";
+    if (manual) stop();
+    const token = ++imageVersion;
+    const photo = new Image();
+    photo.onload = () => {
+      if (token === imageVersion) render(next, manual);
     };
-    preload.onerror = function () {
-      if (token === request) clearInterval(timer);
+    photo.onerror = () => {
+      if (token === imageVersion) status.textContent = "Photo unavailable. Try another example.";
     };
-    preload.src = example.image;
+    photo.src = cases[next].image;
   }
-  buttons.forEach(function (button, i) {
-    button.disabled = false;
-    button.addEventListener("click", function () {
-      select(i, true);
-    });
-    button.addEventListener("focus", stopAutomatic);
+  buttons.forEach((b, i) => {
+    b.disabled = false;
+    b.addEventListener("click", () => select(i, true));
   });
-  $("#trace-link").addEventListener("focus", stopAutomatic);
-  $("#trace-link").addEventListener("pointerenter", stopAutomatic);
+  lens.disabled = false;
+  lens.addEventListener("click", () => {
+    stop();
+    inspect(layer, lens.getAttribute("aria-pressed") === "false");
+  });
   $(".hero-example-picker").disabled = false;
+  root.addEventListener("focusin", stop);
+  trace.addEventListener("pointerenter", stop);
   function automatic() {
     clearInterval(timer);
-    if (motion.matches || interacted) return;
-    timer = setInterval(function () {
-      if (!document.hidden) select((index + 1) % cases.length, false);
+    if (motion.matches || stopped) return;
+    timer = setInterval(() => {
+      if (!document.hidden && root.getBoundingClientRect().bottom > 0) select((index + 1) % cases.length, false);
     }, 7500);
   }
-  motion.addEventListener("change", function () {
-    if (motion.matches)
-      root.querySelectorAll("svg *").forEach(function (node) {
-        node.getAnimations().forEach(function (animation) {
-          animation.cancel();
-        });
-      });
-    automatic();
-  });
-  cases.forEach(function (example) {
-    var preload = new Image();
-    preload.src = example.image;
-  });
+  render(initial >= 0 ? initial : cases.findIndex((item) => item.id === "puffin-win"), false);
+  motion.addEventListener("change", automatic);
   automatic();
 })();
