@@ -13,7 +13,6 @@ nav_order: 2
 
 <header class="post-header">
   <h1 class="post-title" data-scramble>{{ page.title }}</h1>
-  {% include atelier/book.liquid %}
 </header>
 
 <div class="paper-archive">

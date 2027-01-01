@@ -671,9 +671,6 @@ article > p,
 /* The year sits in the margin of its own list. Only the archive uses this
  * layout. Selected papers on the homepage keep the compact bibliography. */
 body.publications-page .post-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   margin: clamp(2.5rem, 4.2vw, 3.5rem) 0 clamp(1.2rem, 1.9vw, 1.65rem);
   border: 0;
   padding: 0;
@@ -688,26 +685,6 @@ body.publications-page .post-title {
 
 body.publications-page .ascii-field {
   opacity: calc(0.68 - var(--ascii-scrolled, 0) * 0.38);
-}
-
-.paper-book {
-  flex: none;
-  width: clamp(10rem, 17vw, 15rem);
-  color: var(--atelier-bronze);
-  stroke-width: 0.95;
-  overflow: visible;
-}
-
-.paper-leaf {
-  transform: skewY(var(--angle));
-  transform-origin: 132px 93px;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .paper-book:hover .paper-leaf {
-    transform: skewY(calc(var(--angle) * 1.6));
-  }
 }
 
 .paper-archive [hidden] {
@@ -1070,11 +1047,6 @@ body.publications-page .ascii-field {
 
   body.publications-page .ascii-field {
     opacity: 0.33;
-  }
-
-  .paper-book {
-    width: 23vw;
-    stroke-width: 1.55;
   }
 
   .paper-index {
