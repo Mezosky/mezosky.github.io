@@ -46,12 +46,17 @@ def render(layers, meta):
             "  width: %d" % meta["plate_width"],
             "  height: %d" % meta["plate_height"],
         ]
-    lines.append("layers:")
+    lines.extend(layer_lines(layers))
+    return "\n".join(lines) + "\n"
+
+
+def layer_lines(layers):
+    lines = ["layers:"]
     for name, rows in layers:
         lines.append("  - id: %s" % name)
         lines.append("    art: |2")
         lines += _block(rows)
-    return "\n".join(lines) + "\n"
+    return lines
 
 
 def _scalar(value):

@@ -31,30 +31,27 @@ image ──► source ──► shading ──► depth ──► emit ──�
 pip install -r tools/ascii_art/requirements.txt
 ```
 
-## Regenerate the current artwork
+## Refine the current artwork
 
-The homepage field is built from a public-domain scan of the right panel of
-Hieronymus Bosch's _The Garden of Earthly Delights_. The scan is **not** committed:
-download it, then run the recipe recorded in `_data/ascii/bosch_field.yml`.
+Run from the repository root to reselect characters in place for one or all
+of the fields. The cropped WebP plates are already in the repository.
 
 ```bash
-curl -L -o /tmp/bosch.jpg \
-  "https://commons.wikimedia.org/wiki/Special:FilePath/The_Garden_of_Earthly_Delights_by_Bosch_High_Resolution_2.jpg?width=6000"
-
-python3 tools/ascii_art/build_field.py \
-  --image /tmp/bosch.jpg \
-  --crop 0.7656,0.2642,0.9964,0.5820 --cols 190 \
-  --floor 0.13 --gamma 1.18 \
-  --left-fade 0.40 --top-fade 0.30 --top-floor 0.30 \
-  --bands atmosphere:0:0.40,architecture:0.40:0.66,figures:0.66:1.01 \
-  --edge-quantile 0.76 \
-  --plate assets/img/ascii/bosch_plate.webp --plate-width 1100 --plate-quality 70 \
-  --out _data/ascii/bosch_field.yml \
-  --preview /tmp/field.png
+python3 tools/ascii_art/refine_field.py _data/ascii/bosch_field.yml
+python3 tools/ascii_art/refine_field.py _data/ascii/*_field.yml
+python3 -m unittest discover -s tools/ascii_art
 ```
 
-`--preview` is the fast way to iterate: it renders the layers at the site's colours
-so you can look at the result before rebuilding Jekyll.
+The existing spaces in each plane preserve the composition and the fade
+around the text. The refinement pass reads each cell as nine samples and
+matches them to the ink coverage and shape of 24 punctuation marks in
+JetBrains Mono. It increases local contrast within each depth band and limits
+the adjustment near silhouettes. Running it again preserves the result.
+
+For a new painting, run `build_field.py` with `--plate` and `--out` first.
+The original recipe records the crop from the source scan. The refinement
+step reads the finished crop directly. Use the site to judge the result at
+reading size, since `--preview` only renders the initial shading pass.
 
 ## The fields this site ships
 
@@ -114,7 +111,7 @@ Any image Pillow can read works. Only three knobs usually matter:
   space, lower it for a denser field. This is the main density control.
 - `--gamma` — above 1 pushes the midtones down, which suits dark paintings.
 
-Then check the glyph count printed at the end. The homepage field is around 5,000
+Then check the glyph count printed at the end. The homepage field is around 14,400
 glyphs across three layers; much beyond that and the markup starts to weigh on
 mobile for no visual gain.
 

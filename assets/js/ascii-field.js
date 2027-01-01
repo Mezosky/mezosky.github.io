@@ -1,15 +1,13 @@
 /**
  * The plate and the three planes keep their original depth and scroll fade.
- * A moving pointer twists a small patch of type. Only nearby, non-space
+ * A moving pointer spins letters in their own cells. Only nearby, non-space
  * characters get individual elements, and every row returns to plain text.
  */
 (function () {
   "use strict";
 
-  var POINTER_RANGE = 9;
   var SCROLL_RANGE = 26;
-  var TWIST = 1.55; // radians of orbital motion at the centre
-  var SPIN = 4.2; // radians of rotation about a glyph's own centre
+  var SPIN = Math.PI * 1.5;
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var smallOrTouch = window.matchMedia("(hover: none), (max-width: 47.9em)");
   var field, plate, grid, frame, lastFrame;
@@ -19,7 +17,6 @@
   var center = null;
   var energy = 0;
   var movedAt = 0;
-  var scrollShift = 0;
 
   // Use the rendered glyph advance and row step, including fractional pixels.
   // The plate's 0.6em approximation isn't exact for every fallback font.
@@ -41,7 +38,7 @@
     var dy = rows[1].node.getBoundingClientRect().top - first.top;
     if (step <= 0 || dy <= 0) return null;
     return {
-      left: first.left - layer.x,
+      left: first.left,
       top: first.top - layer.y,
       dx: step,
       dy: dy,
@@ -63,12 +60,17 @@
     row.letters = [];
     var fragment = document.createDocumentFragment();
     var cursor = 0;
+    // Quantize boundaries in 1/64px units to avoid accumulating rounding
+    // error across a row of independently rotated characters.
+    var step = grid.dx * 64;
     for (var i = row.start; i < row.end; i++) {
       if (row.text[i] === " ") continue;
       if (i > cursor) fragment.appendChild(document.createTextNode(row.text.slice(cursor, i)));
       var glyph = document.createElement("span");
       glyph.textContent = row.text[i];
       glyph.style.display = "inline-block";
+      glyph.style.width = (Math.round((i + 1) * step) - Math.round(i * step)) / 64 + "px";
+      glyph.style.transformOrigin = "50% 50%";
       fragment.appendChild(glyph);
       row.letters.push({ glyph: glyph, column: i, active: false });
       cursor = i + 1;
@@ -77,9 +79,9 @@
     row.node.replaceChildren(fragment);
   }
 
-  function twist(layer) {
+  function rotateGlyphs(layer) {
     var radius = grid.radius;
-    var cx = center.x - grid.left - layer.x;
+    var cx = center.x - grid.left;
     var cy = center.y - grid.top - layer.y;
     var depth = 0.8 + 0.2 * layer.lead;
     var first = Math.max(0, Math.floor((cy - radius) / grid.dy));
@@ -109,17 +111,10 @@
           continue;
         }
 
-        // Rotate positions on concentric arcs, with no shear at the rim.
-        // Turn each type character a little farther around its own centre.
+        // Distance controls only the angle. Each cell keeps its centre.
         var amount = falloff * falloff * falloff * energy * depth;
-        var angle = amount * TWIST;
-        var s = Math.sin(angle);
-        var c = Math.cos(angle) - 1;
-        var x = (c * dx - s * dy).toFixed(2);
-        var y = (s * dx + c * dy).toFixed(2);
         var rotation = (amount * SPIN).toFixed(3);
-        var scale = (1 + 0.1 * amount).toFixed(3);
-        letter.glyph.style.transform = "translate(" + x + "px," + y + "px) rotate(" + rotation + "rad) scale(" + scale + ")";
+        letter.glyph.style.transform = "rotate(" + rotation + "rad)";
         letter.active = true;
       }
     }
@@ -131,10 +126,6 @@
         if (row.letters) release(row);
       });
     });
-  }
-
-  function translate(x, y) {
-    return "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)";
   }
 
   function draw(now) {
@@ -158,16 +149,10 @@
       center = null;
       lastFrame = null;
     }
-    var px = aim ? (aim.x / window.innerWidth) * 2 - 1 : 0;
-    var py = aim ? (aim.y / window.innerHeight) * 2 - 1 : 0;
-    layers.forEach(function (layer) {
-      layer.x = px * POINTER_RANGE * layer.lead;
-      layer.y = (py * POINTER_RANGE + scrollShift * SCROLL_RANGE) * layer.lead;
-      layer.element.style.transform = translate(layer.x, layer.y);
-      if (energy) twist(layer);
-    });
-    if (plate) plate.style.transform = translate(0, scrollShift * SCROLL_RANGE * 0.35);
-    if (energy) schedule();
+    if (energy) {
+      layers.forEach(rotateGlyphs);
+      schedule();
+    }
   }
 
   function schedule() {
@@ -188,8 +173,13 @@
   }
 
   function onScroll() {
-    scrollShift = Math.max(0, Math.min(window.scrollY / Math.max(1, window.innerHeight), 1));
+    var scrollShift = Math.max(0, Math.min(window.scrollY / Math.max(1, window.innerHeight), 1));
     field.style.setProperty("--ascii-scrolled", scrollShift.toFixed(3));
+    layers.forEach(function (layer) {
+      layer.y = scrollShift * SCROLL_RANGE * layer.lead;
+      layer.element.style.transform = "translateY(" + layer.y.toFixed(2) + "px)";
+    });
+    if (plate) plate.style.transform = "translateY(" + (scrollShift * SCROLL_RANGE * 0.35).toFixed(2) + "px)";
     schedule();
   }
 
@@ -217,7 +207,7 @@
       energy = 0;
       clearType();
       layers.forEach(function (layer) {
-        layer.x = layer.y = 0;
+        layer.y = 0;
         layer.element.style.transform = "";
       });
       if (plate) plate.style.transform = "";
@@ -240,7 +230,6 @@
       return {
         element: el,
         lead: (parseFloat(el.getAttribute("data-depth")) || 1) / elements.length,
-        x: 0,
         y: 0,
         rows: Array.prototype.map.call(el.children, function (node) {
           return { node: node, text: node.textContent, letters: null };

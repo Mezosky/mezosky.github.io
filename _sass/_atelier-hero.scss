@@ -181,6 +181,11 @@ body.atelier-home .container[role="main"] {
   will-change: transform;
 }
 
+/* Keep punctuation pairs such as -> in separate cells, even at rest. */
+.ascii-field__layer {
+  font-variant-ligatures: none;
+}
+
 /* Only the three planes need compositor layers. Keep blank lines in the
  * grid while the pointer turns a small group of characters inside each row. */
 .ascii-field__layer > span {

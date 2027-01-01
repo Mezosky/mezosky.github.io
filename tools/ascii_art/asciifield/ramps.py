@@ -16,7 +16,8 @@ DEFAULT_RAMP = "bosch"
 
 # Stroke glyphs for cells that sit on a strong edge, indexed by the orientation
 # of the edge itself (not of the gradient): 0deg, 45deg, 90deg, 135deg.
-EDGE_GLYPHS = ("-", "/", "|", "\\")
+# Screen coordinates increase downwards, so a 45-degree stroke descends.
+EDGE_GLYPHS = ("-", "\\", "|", "/")
 
 
 def ramp(name):
