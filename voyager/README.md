@@ -1,6 +1,8 @@
 # Voyager project page
 
-Standalone, buildless project page for the existing `Mezosky/mezosky.github.io` Jekyll site. The intended published route is `/voyager/`. Jekyll copies this directory without a layout or front matter; the page does not load or modify the main site's theme. No npm dependencies, CDN scripts, analytics, or backend are required.
+Standalone, buildless project page for the existing `Mezosky/mezosky.github.io` Jekyll site. The intended published route is `/voyager/`. Jekyll copies this directory without a layout or front matter; the page does not load or modify the main site's theme. The figures run without a backend, CDN scripts or npm dependencies.
+
+The optional footer counts approximate visits to the published project page through [Abacus](https://v2.jasoncameron.dev/abacus/). It starts at deployment. A sessionStorage flag prevents repeat increments on refresh in the same tab. Visits are public counts, not unique people. No request runs on preview hosts or with Do Not Track or Global Privacy Control enabled. The counter sends no credentials, full page URL or visitor identifier. As with any external request, the service receives network metadata including the IP address and origin. It can miss blocked requests, and the public count can be inflated or expire after inactivity. If the service is unreachable, the footer omits the count.
 
 ## Preview and publication
 
@@ -79,7 +81,7 @@ The training-context section follows paper Section 5 and Algorithm C.1 through a
 
 ## Space identity
 
-The author-requested rocket emoji is Voyager’s brand symbol in the project page, demo header, router inset and favicon. A midnight-blue hero and footer use a small local SVG star field. The opening now centres five recorded examples inside an open arc ordered from layer 1 to layer 12. Highlighting shows router 1's actual selected subset; its equal treatment of selected nodes encodes membership, not score magnitude or confidence. The ensemble decision is labelled separately because the deployed model uses five routers. Image transitions replace the travelling rocket; the emoji remains the brand mark. Scientific method panels retain their light surfaces and original frozen/trainable icon meanings.
+The author-requested rocket emoji is Voyager’s brand symbol in the project page, demo header, router inset and favicon. A midnight-blue hero and footer use a small local SVG star field. The opening shows twelve CLIP layers around each of five recorded examples. Each lit arc counts one router that included the layer. Mint and peach indicate contributions toward OOD and ID respectively. The prediction is compared with the final layer and the reference label. Image transitions replace the travelling rocket; the emoji remains the brand mark. Scientific method panels retain their light surfaces and original frozen/trainable icon meanings.
 
 ## Bird send-off
 
@@ -107,7 +109,7 @@ The public demo serves only five precomputed model traces. Upload controls, live
 
 ## Image-led opening
 
-Refined with Claude Desktop visual critique. The hero uses metadata transcribed from `demo/examples/{routing-win,id-rescue,texture-win,bird-win,puffin-win}.json` and their existing benchmark crops. We selected five cases where Voyager corrects a final-layer error. For the SSB-Hard bird, router 1 selects layers 11 and 12. The arc is a depth-order layout, not a model-space trajectory or a claim that unselected layers are skipped. Images crossfade every 7.5 seconds until a visitor focuses or chooses a case. Native buttons are keyboard accessible, manual selection has a polite status message, and reduced-motion disables automatic changes and transitions. There is no live inference or service connection.
+The opening uses five cases where Voyager corrects a final-layer error. For each image the embedded `votes` and `parts` arrays come from `layers[].selected_by` and `layers[].margin_contribution` (in millionths, rounded to four decimals) in `demo/examples/{routing-win,id-rescue,texture-win,bird-win,puffin-win}.json`. The default focus is the largest absolute auxiliary contribution. All CLIP layers run. The arcs count selections, independently of contribution size. Choose a layer or use the arrow keys to display the signed blur map from the demo. Unused layers can be inspected but contribute zero to the ensemble. The circular crop is a preview. The demo shows the full square input. Tap the photo to toggle the overlay. The carousel starts on the puffins and advances every 7.5 seconds until interaction. Opening a specific example or requesting reduced motion disables automatic changes.
 
 ## Conference page
 
