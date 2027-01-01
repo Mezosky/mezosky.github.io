@@ -1,5 +1,5 @@
 (() => {
-  if (!window.HTMLDialogElement?.prototype.showModal) return;
+  if (!window.HTMLDialogElement || !window.HTMLDialogElement.prototype.showModal) return;
 
   const dialog = document.createElement("dialog");
   dialog.className = "wg-viewer";
@@ -33,7 +33,8 @@
     img.src = original.src;
     img.alt = original.alt;
     const source = original.closest("figure");
-    const caption = source?.querySelector("figcaption")?.cloneNode(true) || document.createElement("figcaption");
+    const credit = source && source.querySelector("figcaption");
+    const caption = credit ? credit.cloneNode(true) : document.createElement("figcaption");
     // Keep attribution links live without duplicating IDs used by the plot.
     caption.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
     if (!source) caption.textContent = original.alt;
@@ -49,7 +50,8 @@
       const metric = document.querySelector(".wc-pair-result").cloneNode(true);
       metric.className = "wg-similarity";
       metric.removeAttribute("role");
-      metric.querySelector("br")?.replaceWith("  ·  ");
+      const br = metric.querySelector("br");
+      if (br) br.replaceWith("  ·  ");
       stage.replaceChildren(...images.map(photo), metric);
       status.textContent = document.querySelector("#wc-pair-index").textContent;
     } else {

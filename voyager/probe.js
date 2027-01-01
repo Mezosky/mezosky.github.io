@@ -252,7 +252,7 @@
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
         canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: "ease-out" });
       }
-    } catch {
+    } catch (error) {
       if (token === version) $("#probe-error").hidden = false;
     } finally {
       if (token === version) {

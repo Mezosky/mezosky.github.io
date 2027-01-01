@@ -188,7 +188,7 @@
         other.setAttribute("aria-pressed", String(chosen));
       });
       const map = $("#route-map");
-      if (map?.dataset.ready) {
+      if (map && map.dataset.ready) {
         map.hidden = $(".route-help").hidden = key !== "routes";
         $(".evidence-frame").hidden = !map.hidden;
         if (!map.hidden) return;

@@ -28,7 +28,7 @@
   }
   let active;
   function select(row, col) {
-    if (active?.row === row && active.col === col) return;
+    if (active && active.row === row && active.col === col) return;
     for (const table of panels) {
       function update(y, x, on) {
         const tr = table.tBodies[0].rows[y];
