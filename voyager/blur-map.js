@@ -21,7 +21,7 @@
     if (!samples.every(Number.isFinite)) throw Error("Non-finite score");
     return { trace, samples, maps: new Map() };
   }
-  // The walkthrough and the demo can display the same example at the same time.
+  // The walkthrough and the opening figure share the recorded bird example.
   function load(id) {
     if (!cache.has(id)) {
       cache.set(

@@ -24,10 +24,7 @@
   header.addEventListener("focusout", (event) => {
     if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
   });
-  const sections = [...header.querySelectorAll('nav a[href^="#"], #demo-link')].map((link) => [
-    link,
-    $(link.id === "demo-link" ? "#demo" : link.hash),
-  ]);
+  const sections = [...header.querySelectorAll('nav a[href^="#"]')].map((link) => [link, $(link.hash)]);
   let pending = false;
   function updateHeader() {
     pending = false;

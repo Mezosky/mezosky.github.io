@@ -13,7 +13,16 @@
   const canvas = $("canvas");
   const hint = $("#orbit-hint");
   const status = $("#hero-example-announcement");
-  const trace = $("#trace-link");
+  // Old links to the expandable section now open the same photo in the figure.
+  function routeOldLink() {
+    if (location.hash !== "#demo") return;
+    const url = new URL(location.href);
+    url.hash = "examples";
+    if (!url.searchParams.has("example")) url.searchParams.set("example", "routing-win");
+    history.replaceState(history.state, "", url);
+    return true;
+  }
+  routeOldLink();
   const requested = new URLSearchParams(location.search).get("example");
   const initial = cases.findIndex((item) => item.id === requested);
   let index,
@@ -133,7 +142,11 @@
     }
     verdict("#hero-last", item.baseline);
     verdict("#hero-ensemble", item.decision);
-    trace.href = "demo/?example=" + item.id;
+    if (manual) {
+      const url = new URL(location.href);
+      url.searchParams.set("example", item.id);
+      history.replaceState(history.state, "", url);
+    }
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.heroExample === item.id)));
     if (!motion.matches && image.animate)
       image.animate(
@@ -183,7 +196,18 @@
   });
   $(".hero-example-picker").disabled = false;
   root.addEventListener("focusin", stop);
-  trace.addEventListener("pointerenter", stop);
+  window.addEventListener("hashchange", () => {
+    if (!routeOldLink()) return;
+    const id = new URLSearchParams(location.search).get("example");
+    select(
+      Math.max(
+        0,
+        cases.findIndex((item) => item.id === id)
+      ),
+      true
+    );
+    root.scrollIntoView({ block: "start" });
+  });
   function automatic() {
     clearInterval(timer);
     if (motion.matches || stopped) return;

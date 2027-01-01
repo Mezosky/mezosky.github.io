@@ -258,7 +258,6 @@
     button.addEventListener("click", () => {
       show(button.dataset.figure);
       const url = new URL(location.href);
-      url.searchParams.delete("example");
       url.hash = anchors[button.dataset.figure];
       history.replaceState(null, "", url);
     });
@@ -273,7 +272,7 @@
   // Loading the fonts and building the plots can shift an initial deep link.
   // Respect any input from the reader while the first layout settles.
   const initial = location.hash;
-  if (["#gallery", "#webcontex", "#webcontex-umap", "#routed-examples", "#sparse-experts", "#layer-use", "#demo"].includes(initial)) {
+  if (["#gallery", "#webcontex", "#webcontex-umap", "#routed-examples", "#sparse-experts", "#layer-use", "#examples"].includes(initial)) {
     const target = get(initial);
     // Avoid racing the browser's smooth fragment scroll to a stale position.
     document.documentElement.classList.add("landing-on-figure");

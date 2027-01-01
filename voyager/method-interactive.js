@@ -9,7 +9,7 @@
       title: "Which bird is familiar?",
       copy: "Imagine a detector that knows penguins. A puffin shares their coloring, but its species is outside the known classes. The router sees only features from the image.",
       equation: "Input image → frozen CLIP features",
-      note: "The two birds illustrate the task. The demo shows recorded predictions.",
+      note: "The birds illustrate the difference between known and unfamiliar classes.",
     },
     {
       key: "text",
@@ -25,7 +25,7 @@
       title: "Every depth contributes a representation",
       copy: "One frozen visual-encoder pass produces features at multiple depths. Earlier representations can retain cues that differ from the final semantic representation. Their mean-pooled features also supply the router’s input.",
       equation: "ϕ(x) = mean of frozen layer features",
-      note: "The drawing abbreviates the layers. The ViT-B/16 demo exposes all twelve.",
+      note: "The diagram shows three of the twelve layers in CLIP ViT-B/16.",
     },
     {
       key: "scores",

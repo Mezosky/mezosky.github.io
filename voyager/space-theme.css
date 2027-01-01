@@ -570,15 +570,6 @@ body.voyager-page {
   outline: 2px solid var(--flight);
   outline-offset: 3px;
 }
-.hero-recorded .hero-recorded-note {
-  margin: 12px 0 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: #b4c5da;
-}
-.hero-recorded-note a {
-  color: var(--flight);
-}
 .hero-sr-only {
   position: absolute;
   width: 1px;
