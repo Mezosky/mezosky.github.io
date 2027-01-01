@@ -181,13 +181,12 @@ body.atelier-home .container[role="main"] {
   will-change: transform;
 }
 
-/* Rows are individually positioned so the pointer can displace them; the
- * explicit height keeps blank rows occupying their line. */
+/* Only the three planes need compositor layers. Keep blank lines in the
+ * grid while the pointer turns a small group of characters inside each row. */
 .ascii-field__layer > span {
   display: block;
   height: 1.02em;
   white-space: pre;
-  will-change: transform;
 }
 
 /* The painting itself, barely there: enough to give the characters context
@@ -273,8 +272,7 @@ body.about-page .ascii-field__layer--figures {
   }
 
   .ascii-field__plate,
-  .ascii-field__layer,
-  .ascii-field__layer > span {
+  .ascii-field__layer {
     transform: none !important;
     will-change: auto;
   }
@@ -320,10 +318,6 @@ body.about-page .ascii-field__layer--figures {
   .ascii-field__plate,
   .ascii-field__layer {
     font-size: calc(var(--ascii-span) / (var(--ascii-columns, 104) * 0.6));
-  }
-
-  .ascii-field__layer > span {
-    will-change: auto;
   }
 
   .ascii-field__plate {
