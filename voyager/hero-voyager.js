@@ -15,6 +15,29 @@
   function $(selector) {
     return root.querySelector(selector);
   }
+  function showTrace(example) {
+    var route = root.querySelector(".hero-traces");
+    route.replaceChildren();
+    example.layers.forEach(function (n, index) {
+      var dot = root.querySelector('[data-hero-layer="' + n + '"] circle');
+      var x = Number(dot.getAttribute("cx")),
+        y = Number(dot.getAttribute("cy"));
+      var line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      line.setAttribute("d", "M" + x + "," + y + "L300 254");
+      line.setAttribute("pathLength", "1");
+      line.style.animationDelay = index * 55 + "ms";
+      route.appendChild(line);
+    });
+    $("#hero-reference").textContent = example.reference;
+    function showDecision(id, decision) {
+      $(id).textContent = decision;
+      $(id).dataset.correct = String(decision === example.reference + "-like");
+    }
+    showDecision("#hero-last", example.baseline);
+    showDecision("#hero-ensemble", example.decision);
+    $("#trace-link").href = "demo/?example=" + example.id;
+  }
+  showTrace(cases[0]);
   function stopAutomatic() {
     interacted = true;
     clearInterval(timer);
@@ -42,10 +65,7 @@
         );
       $("#hero-image-name").textContent = example.label + " · " + example.source;
       $("#hero-case-title").textContent = example.title;
-      $("#hero-reference").textContent = "Reference: " + example.reference;
-      $("#hero-route-readout").innerHTML =
-        "Router 1 of 5 selects " + (example.layers.length === 1 ? "layer " : "layers ") + "<b>" + example.layers.join(", ") + "</b>.";
-      $("#hero-ensemble").innerHTML = "Ensemble decision: <b>" + example.decision + "</b>";
+      showTrace(example);
       $("#hero-visual-title").textContent = example.alt + " and selected CLIP layers";
       $("#hero-visual-description").textContent =
         "Router 1 of 5 selects layers " + example.layers.join(", ") + ". Positions follow layer order; all CLIP layers are computed.";
@@ -63,6 +83,8 @@
           example.alt +
           ". Router 1 selects layers " +
           example.layers.join(", ") +
+          ". Last layer " +
+          example.baseline +
           ". Ensemble decision " +
           example.decision +
           ". Reference " +
@@ -81,6 +103,8 @@
     });
     button.addEventListener("focus", stopAutomatic);
   });
+  $("#trace-link").addEventListener("focus", stopAutomatic);
+  $("#trace-link").addEventListener("pointerenter", stopAutomatic);
   $(".hero-example-picker").disabled = false;
   function automatic() {
     clearInterval(timer);

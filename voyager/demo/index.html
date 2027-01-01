@@ -9,18 +9,18 @@
     />
     <title>Voyager | Explore the layer evidence</title>
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="demo.css?v=20261103-fixed" />
+    <link rel="stylesheet" href="demo.css?v=orlando-1" />
     <link rel="stylesheet" href="../space-theme.css" />
-    <script src="demo.js?v=20261103-fixed" defer></script>
+    <script src="demo.js?v=orlando-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#analysis">Skip to analysis</a>
     <header class="topbar">
-      <a class="brand" href="https://mezosky.github.io/voyager/"
+      <a class="brand" href="../"
         ><span class="voyager-rocket" aria-hidden="true">🚀<!-- taste-skill-ignore: brand --></span>Voyager</a
       ><!-- taste-skill-ignore: author-requested rocket identity -->
       <p>ImageNet-1K <span>· CLIP ViT-B/16 · five trained routers</span></p>
-      <a href="https://mezosky.github.io/voyager/">Project page ↗</a>
+      <a href="../">Project page ↗</a>
     </header>
     <div class="workspace">
       <aside class="image-panel" aria-labelledby="image-title">
@@ -28,11 +28,11 @@
         <img id="input-preview" src="examples/example-routing-win.webp" alt="Flowers from the iNaturalist benchmark" width="300" height="300" />
         <p id="image-name" class="image-name">iNaturalist · flowers</p>
         <fieldset class="examples">
-          <legend>Explore four selected cases</legend>
-          <button type="button" data-example="routing-win" class="selected" aria-pressed="true">OOD correction</button>
-          <button type="button" data-example="id-rescue" aria-pressed="false">ID recovery</button>
-          <button type="button" data-example="texture-win" aria-pressed="false">Texture shift</button>
-          <button type="button" data-example="failure" aria-pressed="false">OOD failure</button>
+          <legend>Compare recorded cases</legend>
+          <button type="button" data-example="routing-win" class="selected" aria-pressed="true">Flowers</button>
+          <button type="button" data-example="id-rescue" aria-pressed="false">Chair</button>
+          <button type="button" data-example="texture-win" aria-pressed="false">Honeycomb</button>
+          <button type="button" data-example="failure" aria-pressed="false">Lionfish</button>
         </fieldset>
         <p class="small selection-note">
           These four recorded cases illustrate different decisions. <a href="../#layer-evidence">See how layer 11 catches an unfamiliar bird.</a>
@@ -132,7 +132,7 @@
           <div class="details-grid">
             <section class="router-panel" aria-labelledby="routers-title">
               <div class="panel-heading">
-                <h2 id="routers-title">Five hard expert routes</h2>
+                <h2 id="routers-title">The five selected routes</h2>
                 <button type="button" id="download">Download trace</button>
               </div>
               <p class="small">Each router selects one subset. The final layer is always included; selected scores are averaged across routers.</p>
@@ -209,7 +209,7 @@
     <noscript
       ><p class="no-script">
         The recorded evidence explorer requires JavaScript.
-        <a href="https://mezosky.github.io/voyager/">Read the method and results on the project page.</a>
+        <a href="../">Read the method and results on the project page.</a>
       </p></noscript
     >
   </body>

@@ -90,3 +90,9 @@ The public demo serves only four precomputed model traces. Upload controls, live
 ## Image-led opening
 
 Refined with Claude Desktop visual critique. The hero uses metadata transcribed from `demo/examples/{routing-win,id-rescue,texture-win,failure}.json` and their existing benchmark crops. This includes the lionfish failure, where router 1 selects only layer 12. The arc is a depth-order layout, not a model-space trajectory or a claim that unselected layers are skipped. Images crossfade every 7.5 seconds until a visitor focuses or chooses a case. Native buttons are keyboard accessible, manual selection has a polite status message, and reduced-motion disables automatic changes and transitions. There is no live inference or service connection.
+
+## Conference page
+
+The WACV 2027 Orlando mark comes from the conference poster template. The Adelaide University and Australian Institute for Machine Learning lockup is the original institutional artwork from the poster. Both are embedded unchanged on white. The opening compares each stored final-layer GL-MCM decision against the five-router decision. Mint spokes show router 1's subset. The example link opens the matching precomputed trace in the demo.
+
+The four per-shift comparisons use the GL-MCM and Voyager rows of Table 2. Changing the shot count updates both the plot and table. The controls from Tables 1 and 7 are separate experiments and remain fixed.

@@ -12,14 +12,18 @@
     <meta property="og:description" content="Learning to select layers for reliable out-of-distribution detection with frozen CLIP." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta property="og:image" content="https://mezosky.github.io/voyager/assets/social.png" />
+    <meta property="og:image" content="https://mezosky.github.io/voyager/assets/social.png?v=orlando-1" />
+    <meta
+      property="og:image:alt"
+      content="Voyager at WACV 2027. An example from iNaturalist shows how the router combines early and late CLIP layers."
+    />
     <meta property="og:url" content="https://mezosky.github.io/voyager/" />
     <title>Voyager | Learning to Select Layers for OOD Detection</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="method-interactive.css" />
-    <script src="script.js?v=wacv27-1" defer></script>
-    <script src="method-interactive.js?v=20261103" defer></script>
+    <link rel="stylesheet" href="method-interactive.css?v=orlando-1" />
+    <script src="script.js?v=orlando-1" defer></script>
+    <script src="method-interactive.js?v=orlando-1" defer></script>
     <link rel="stylesheet" href="layer-lesson.css" />
     <script src="layer-lesson.js?v=20261103-paper" defer></script>
     <link rel="stylesheet" href="webcontex.css?v=rose-1" />
@@ -27,52 +31,69 @@
     <link rel="stylesheet" href="web-story.css?v=wacv27-1" />
     <link rel="stylesheet" href="wc-scale.css?v=wacv27-1" />
     <script src="wc-scale.js?v=wacv27-1" defer></script>
-    <link rel="stylesheet" href="layer-case.css?v=wacv27-2" />
+    <link rel="stylesheet" href="layer-case.css?v=orlando-1" />
     <script src="web-story.js?v=wacv27-1" defer></script>
     <script src="layer-case.js?v=wacv27-1" defer></script>
     <link rel="stylesheet" href="bird-finale.css?v=wacv27-1" />
     <link rel="stylesheet" href="starlight.css?v=20261103-stars" />
     <script src="starlight.js?v=20261103-stars" defer></script>
-    <script src="hero-voyager.js?v=20261103-images" defer></script>
+    <script src="hero-voyager.js?v=orlando-1" defer></script>
     <script src="bird-finale.js?v=wacv27-2" defer></script>
     <script src="webcontex.js?v=rose-1" defer></script>
+    <link rel="stylesheet" href="voyager.css?v=orlando-1" />
   </head>
   <body class="voyager-page">
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header wrap">
-      <a class="wordmark" href="#main" aria-label="Voyager, top of page"
-        ><span class="voyager-rocket" aria-hidden="true">🚀<!-- taste-skill-ignore: brand --></span>Voyager</a
-      ><!-- taste-skill-ignore: author-requested rocket identity -->
-      <nav aria-label="Main navigation">
+      <a class="wordmark" href="#main" aria-label="Voyager, top of page"><span class="voyager-rocket" aria-hidden="true">🚀</span>Voyager</a>
+      <div class="hero-venue">
+        <img width="740" height="274" src="assets/wacv-2027.png" alt="WACV 2027, Orlando, Florida" />
+        <img
+          width="1876"
+          height="752"
+          src="assets/adelaide-aiml.png"
+          alt="Adelaide University and the Australian Institute for Machine Learning (AIML)"
+        />
+      </div>
+      <button id="menu-toggle" hidden type="button" aria-expanded="false" aria-controls="project-nav" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
+      <nav id="project-nav" aria-label="Main navigation">
+        <a href="#layer-evidence">Interpretability</a>
         <a href="#method">Method</a>
-        <a class="nav-extra" href="#webcontex">WebContEX</a>
+        <a href="#webcontex">WebContEX</a>
         <a href="#results">Results</a>
-        <a class="nav-extra" href="#layer-evidence">Interpretability</a>
-        <a href="demo/">Demo</a>
-        <a href="#resources">Resources</a>
+        <a href="#resources">Paper &amp; citation</a>
+        <a href="demo/">Demo ↗</a>
       </nav>
-      <a class="home-link" href="https://mezosky.github.io/">Ignacio’s research <span aria-hidden="true">↗</span></a>
     </header>
 
     <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <a href="#bird-finale" class="hero-venue" aria-label="WACV 2027, see the penguin and puffin animation"
-            ><span class="hero-puffin" aria-hidden="true"></span>WACV 2027</a
-          >
-          <h1 id="hero-title">Not all layers<br />are equal.</h1>
-          <p class="lead">Learning to select layers for reliable out-of-distribution detection.</p>
-          <p>A new species can look familiar to CLIP’s last layer. Voyager learns which earlier layers to use for each image, keeping CLIP frozen.</p>
+          <h1 id="hero-title" aria-label="Not all layers are created equal.">
+            Not all layers<a href="#bird-finale" class="hero-bird-link" aria-label="Watch the puffin and penguin"
+              ><span class="hero-puffin" aria-hidden="true"></span></a
+            ><br />are created <em>equal.</em>
+          </h1>
+          <p class="lead">Learning to select layers for reliable <span class="keep-together">out-of-distribution</span> detection</p>
+          <p>
+            CLIP’s last layer can mistake an outlier (OOD) for a known image (ID). Voyager learns which earlier layers to consult for each image while
+            keeping CLIP frozen.
+          </p>
           <div class="hero-actions">
             <a class="button" href="assets/manuscript.pdf">Read the paper <span aria-hidden="true">↗</span></a
-            ><a class="text-link" href="#layer-evidence">Explore a decision <span aria-hidden="true">↓</span></a>
+            ><a class="text-link" href="#layer-evidence">See how it works <span aria-hidden="true">↓</span></a>
           </div>
           <div class="authors">
             <a href="https://mezosky.github.io/">Ignacio Meza de la Jara<sup>1,3</sup></a
             ><a href="https://openreview.net/profile?id=~Cristian_Rodriguez-Opazo1">Cristian Rodriguez-Opazo<sup>2</sup></a
             ><a href="https://openreview.net/profile?id=~Damith_Ranasinghe1">Damith Ranasinghe<sup>1,3</sup></a>
           </div>
-          <p class="affiliations"><sup>1</sup> Adelaide University · <sup>2</sup> Australian National University<br /><sup>3</sup> Crossing Lab</p>
+          <p class="affiliations">
+            <span><sup>1</sup> Adelaide University</span> <span><sup>2</sup> Australian National University</span>
+            <span><sup>3</sup> Crossing Lab</span>
+          </p>
         </div>
         <figure class="hero-art hero-recorded" data-ui aria-labelledby="hero-case-title">
           <svg class="orbital-layers" viewBox="0 0 600 480" role="img" aria-labelledby="hero-visual-title hero-visual-description">
@@ -84,6 +105,7 @@
               <clipPath id="hero-photo-clip"><rect x="180" y="134" width="240" height="240" rx="14" /></clipPath>
             </defs>
             <path class="orbit-ring hero-depth-arc" d="M145.85 404.15 A218 218 0 1 1 454.15 404.15" />
+            <g class="hero-traces" aria-hidden="true"></g>
             <g clip-path="url(#hero-photo-clip)">
               <image
                 id="hero-image-under"
@@ -154,17 +176,28 @@
               <circle cx="454.15" cy="404.15" r="10" />
               <text x="474.66" y="431.66" text-anchor="middle">12</text>
             </g>
-            <text x="300" y="464" class="hero-depth-label">Shallow to deep · layer 12 always included</text>
+            <text x="300" y="464" class="hero-depth-label">Layers selected by router 1 of 5</text>
           </svg>
           <figcaption>
             <div class="hero-case-heading">
-              <strong id="hero-case-title">Catch a missed shift</strong>
+              <strong id="hero-case-title">Voyager flags an unfamiliar flower</strong>
             </div>
-            <p class="hero-route-readout" id="hero-route-readout">Router 1 of 5 selects layers <b>1, 2, 7, 8, 12</b>.</p>
-            <p class="hero-ensemble" id="hero-ensemble">Ensemble decision: <b>OOD-like</b></p>
-            <p class="hero-reference" id="hero-reference">Reference: OOD</p>
+            <dl class="decisions">
+              <div>
+                <dt>Last layer</dt>
+                <dd id="hero-last" data-correct="false">ID-like</dd>
+              </div>
+              <div>
+                <dt>Voyager</dt>
+                <dd id="hero-ensemble" data-correct="true">OOD-like</dd>
+              </div>
+              <div>
+                <dt>Reference</dt>
+                <dd id="hero-reference">OOD</dd>
+              </div>
+            </dl>
             <fieldset class="hero-example-picker" disabled>
-              <legend>Choose a recorded example</legend>
+              <legend class="hero-sr-only">Choose a recorded example</legend>
               <div>
                 <button type="button" data-hero-example="routing-win" aria-pressed="true" aria-label="Show recorded flowers example" disabled>
                   <img src="demo/examples/example-routing-win.webp" alt="" width="64" height="64" /><span>Flowers</span>
@@ -173,17 +206,14 @@
                   <img src="demo/examples/example-id-rescue.webp" alt="" width="64" height="64" /><span>Chair</span>
                 </button>
                 <button type="button" data-hero-example="texture-win" aria-pressed="false" aria-label="Show recorded texture example" disabled>
-                  <img src="demo/examples/example-texture-win.webp" alt="" width="64" height="64" /><span>Texture</span>
+                  <img src="demo/examples/example-texture-win.webp" alt="" width="64" height="64" /><span>Honeycomb</span>
                 </button>
                 <button type="button" data-hero-example="failure" aria-pressed="false" aria-label="Show recorded lionfish example" disabled>
                   <img src="demo/examples/example-failure.webp" alt="" width="64" height="64" /><span>Lionfish</span>
                 </button>
               </div>
             </fieldset>
-            <p class="hero-recorded-note">
-              Recorded with frozen CLIP ViT-B/16. All layers run; highlighted scores form one expert. The ensemble averages five expert scores.
-              <a href="demo/">Inspect the full evidence ↗</a>
-            </p>
+            <a class="hero-recorded-note" id="trace-link" href="demo/">Inspect the recorded prediction ↗</a>
           </figcaption>
           <p id="hero-example-announcement" class="hero-sr-only" role="status"></p>
           <script type="application/json" id="hero-example-data">
@@ -193,44 +223,48 @@
                 "label": "Flowers",
                 "alt": "Flowers from the iNaturalist benchmark",
                 "image": "demo/examples/example-routing-win.webp",
-                "title": "Catch a missed shift",
+                "title": "Voyager flags an unfamiliar flower",
                 "source": "iNaturalist",
                 "reference": "OOD",
                 "decision": "OOD-like",
-                "layers": [1, 2, 7, 8, 12]
+                "layers": [1, 2, 7, 8, 12],
+                "baseline": "ID-like"
               },
               {
                 "id": "id-rescue",
                 "label": "Chair",
                 "alt": "Folding chair from ImageNet validation",
                 "image": "demo/examples/example-id-rescue.webp",
-                "title": "Recover an ID image",
+                "title": "Voyager accepts the familiar chair",
                 "source": "ImageNet",
                 "reference": "ID",
                 "decision": "ID-like",
-                "layers": [2, 5, 7, 8, 9, 10, 11, 12]
+                "layers": [2, 5, 7, 8, 9, 10, 11, 12],
+                "baseline": "OOD-like"
               },
               {
                 "id": "texture-win",
-                "label": "Texture",
+                "label": "Honeycomb",
                 "alt": "Honeycomb texture from DTD",
                 "image": "demo/examples/example-texture-win.webp",
-                "title": "Catch a texture shift",
+                "title": "Voyager flags an unfamiliar texture",
                 "source": "DTD",
                 "reference": "OOD",
                 "decision": "OOD-like",
-                "layers": [1, 6, 9, 10, 11, 12]
+                "layers": [1, 6, 9, 10, 11, 12],
+                "baseline": "ID-like"
               },
               {
                 "id": "failure",
                 "label": "Lionfish",
                 "alt": "Lionfish scene from Places",
                 "image": "demo/examples/example-failure.webp",
-                "title": "Inspect an OOD failure",
+                "title": "Both detectors miss this outlier",
                 "source": "Places",
                 "reference": "OOD",
                 "decision": "ID-like",
-                "layers": [12]
+                "layers": [12],
+                "baseline": "ID-like"
               }
             ]
           </script>
@@ -239,99 +273,143 @@
 
       <section class="result-band" aria-label="Headline results, ImageNet-1K with CLIP ViT-B/16, four ID shots per class, and weak web context">
         <div class="wrap band-inner">
-          <p>
+          <div class="metric-intro">
+            <b>ImageNet-1K</b><span>CLIP ViT-B/16 · Four OOD datasets<br />Voyager uses 4 shots + WebContEX</span>
+          </div>
+          <div title="Average FPR@95 for final-layer GL-MCM">
+            <strong>35.25<span>%</span></strong
+            >Last layer <span class="metric-name">FPR@95 ↓</span>
+          </div>
+          <div>
             <strong>18.86<span>%</span></strong
-            >Average FPR@95 <span class="metric-direction">↓ lower is better</span>
-          </p>
-          <p>
+            >Voyager <span class="metric-name">FPR@95 ↓</span>
+          </div>
+          <div>
             <strong>94.49<span>%</span></strong
-            >Average AUROC <span class="metric-direction">↑ higher is better</span>
-          </p>
-          <p class="band-comparison">
-            <strong>8.8 points</strong>lower average FPR@95<br />
-            than four-shot Local-Prompt (ID-derived context)
-          </p>
-          <p class="band-context">
-            ImageNet-1K<br />
-            CLIP ViT-B/16 · 4-shot ID + WebContEX
-          </p>
+            >Voyager <span class="metric-name">AUROC ↑</span>
+          </div>
+          <a href="#results">All results ↓</a>
         </div>
       </section>
-
-      <section class="section wrap motivation" aria-labelledby="question-title">
-        <div>
-          <h2 id="question-title">One fixed route<br />misses evidence.</h2>
-          <p class="lead">The final representation is only part of the story.</p>
-        </div>
-        <div class="reading">
+      <section id="layer-evidence" class="case-study wrap" aria-labelledby="case-title" data-ui>
+        <div class="case-heading">
+          <h2 id="case-title">What gives this bird away?</h2>
           <p>
-            Intermediate CLIP layers retain different visual cues. The useful combination changes with the input and the distribution shift, so
-            averaging the same layers for every image can leave useful evidence untapped.
-          </p>
-          <p>
-            Voyager keeps the representations and confidence scores frozen. It learns a smaller decision:
-            <strong>which sparse layer expert should supply this image’s score?</strong>
-          </p>
-          <p>
-            It builds on <a href="https://mezosky.github.io/mysteries-of-the-deep/">Mysteries of the Deep</a>, moving from fixed intermediate-layer
-            fusion to learned, input-conditioned selection.
+            This species falls outside ImageNet’s 1,000 classes. The last layer accepts the bird as familiar. Layer 11 contributes enough evidence for
+            Voyager to reject it.
           </p>
         </div>
-        <div class="sample-strip">
-          <figure>
-            <img src="assets/example-dtd.webp" alt="Textured leaves, a DTD example from the paper." width="300" height="300" loading="lazy" />
-            <figcaption>Textures · DTD</figcaption>
-          </figure>
-          <figure>
-            <img
-              src="assets/example-inaturalist.webp"
-              alt="A flowering plant, an iNaturalist example from the paper."
-              width="300"
-              height="300"
-              loading="lazy"
-            />
-            <figcaption>Nature · iNaturalist</figcaption>
-          </figure>
-          <figure>
-            <img
-              src="assets/example-places.webp"
-              alt="A coastal landscape, a Places example from the paper."
-              width="300"
-              height="300"
-              loading="lazy"
-            />
-            <figcaption>Places · Places365</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/example-sun.webp" alt="A wooded lake, a SUN example from the paper." width="300" height="300" loading="lazy" />
-            <figcaption>Scenes · SUN</figcaption>
-          </figure>
-          <p class="note">Four OOD shifts from the study. Images are excerpts from the paper’s recorded routing examples.</p>
+        <div class="case-compare">
+          <div class="case-images">
+            <figure>
+              <img src="assets/bird-input.webp" width="224" height="224" loading="lazy" alt="A small yellow and white bird on a mossy branch." />
+              <figcaption>Original · SSB-Hard</figcaption>
+            </figure>
+            <figure>
+              <div class="case-map">
+                <img
+                  src="assets/bird-12.webp"
+                  width="672"
+                  height="672"
+                  data-blur="12"
+                  loading="lazy"
+                  alt="Layer 12 is most sensitive to blur on the bird’s body."
+                  aria-hidden="true"
+                />
+                <img
+                  src="assets/bird-3.webp"
+                  width="672"
+                  height="672"
+                  data-blur="3"
+                  loading="lazy"
+                  alt="Layer 3 is most sensitive near the branch to the bird’s right."
+                  aria-hidden="true"
+                />
+                <img
+                  src="assets/bird-11.webp"
+                  width="672"
+                  height="672"
+                  data-blur="11"
+                  loading="lazy"
+                  alt="Layer 11 is most sensitive across the lower branches and foliage."
+                  aria-hidden="false"
+                />
+              </div>
+              <figcaption id="case-map-label">Layer 11 · Blur sensitivity</figcaption>
+            </figure>
+            <p class="case-region" aria-live="polite">
+              <strong>Layer 11</strong> responds most to blur across the lower branches and foliage. Its negative contribution outweighs both positive
+              ones.
+            </p>
+          </div>
+          <div class="case-scores">
+            <h3>Which layer changes the decision?</h3>
+            <p class="case-instruction">Select a layer to see where blurring the photo changes its score most.</p>
+            <div class="case-axis" aria-hidden="true"><span>Reject</span><span>Accept</span></div>
+            <div class="case-terms" role="group" aria-label="Weighted contributions to the Voyager margin, in millionths">
+              <button type="button" data-layer="12" aria-pressed="false">
+                <span>Layer 12</span><span class="case-track"><i style="--extent: 15.71%"></i></span><b>+1.79</b>
+              </button>
+              <button type="button" data-layer="3" aria-pressed="false">
+                <span>Layer 3</span><span class="case-track"><i style="--extent: 4.76%"></i></span><b>+0.54</b>
+              </button>
+              <button type="button" data-layer="11" aria-pressed="true">
+                <span>Layer 11</span><span class="case-track"><i style="--extent: 46.6%"></i></span><b>−5.31</b>
+              </button>
+            </div>
+            <div class="case-total" role="status"><span>Voyager</span><b>Rejected</b><strong>−2.98</strong></div>
+            <p class="case-unit">Weighted contributions and margin in units of 10⁻⁶.</p>
+            <button type="button" class="case-ablate" hidden>Remove layer 11</button>
+          </div>
         </div>
+        <details class="case-recipe">
+          <summary>How to read the maps and scores</summary>
+          <div>
+            <p>
+              <b>Location.</b> We blurred a 48 × 48 patch at 2,025 positions on the 224 × 224 input. Gold marks where the layer’s score changed most
+              in absolute terms, averaged over patches covering each pixel. Each map has its own scale. A bright patch alone cannot tell you which way
+              the decision went.
+            </p>
+            <p>
+              <b>Direction.</b> The bars show the contributions on the original photo. Five routers share one frozen CLIP ViT-B/16 pass. Each selected
+              layer contributes its weight times its score above or below Voyager’s threshold. A negative total means rejection.
+            </p>
+            <p>
+              <b>Last layer alone.</b> The standalone GL-MCM detector accepts the photo at its own 95% ID recall threshold (+19.01). It also accepts
+              at Voyager’s threshold (+3.16). The +1.79 in the chart is layer 12’s weighted share in Voyager.
+            </p>
+            <p>
+              <b>Removing layer 11.</b> This recalculates the recorded decision using only layers 12 and 3. Their original weights are rescaled to sum
+              to one. The threshold stays fixed and the routers are not run again. This example illustrates a single SSB-Hard decision.
+            </p>
+          </div>
+        </details>
       </section>
 
       <section class="method-field" id="method" aria-labelledby="method-title">
         <div class="wrap section">
           <div class="section-intro">
-            <h2 id="method-title">Same model.<br />A different route.</h2>
+            <h2 id="method-title">How Voyager selects layers</h2>
             <p>
-              Each expert averages a subset of layer scores. Every candidate includes the final layer as a semantic anchor; the router selects one
-              expert per image.
+              Each expert averages the scores of a different set of layers, always including the last one. Five routers each choose one expert for the
+              image. We average their scores after a single CLIP pass.
             </p>
           </div>
           <figure class="method-walkthrough" data-ui id="architecture" data-motion="off" aria-labelledby="architecture-title">
             <div class="method-walkthrough-heading">
               <div>
-                <h3 id="architecture-title">Follow the computation</h3>
-                <p>Select a component, flame, snowflake or distribution to see what it does.</p>
+                <h3 id="architecture-title">Inside the router</h3>
+                <p>Select any part of the diagram to follow the decision.</p>
               </div>
               <div class="method-playback" hidden>
+                <button type="button" id="method-zoom" aria-controls="diagram-canvas" aria-pressed="false">Zoom in</button>
                 <button type="button" id="method-play" aria-pressed="false">Play walkthrough</button>
               </div>
             </div>
-            <p class="method-pan-hint">Pan the diagram horizontally, or choose a part below.</p>
+            <p class="method-pan-hint">Tap a part to zoom in or choose it below.</p>
             <div
               class="method-diagram-scroll"
+              id="diagram-canvas"
               tabindex="0"
               role="region"
               aria-label="Interactive architecture diagram, scroll horizontally on smaller screens"
@@ -943,15 +1021,15 @@
             <div id="method-explanation" class="method-explanation" aria-live="polite" aria-atomic="true">
               <div>
                 <p class="method-part-count" id="method-part-count">Part 1 of 9 · Inference</p>
-                <h4 id="method-part-title">An image enters a fixed detector</h4>
+                <h4 id="method-part-title">Which bird is familiar?</h4>
               </div>
               <div>
                 <p id="method-part-copy">
-                  Penguin and puffin illustrate ID and OOD inputs in the figure. At inference, Voyager receives an image without an ID/OOD label. Its
-                  route is predicted from frozen visual features.
+                  Imagine a detector that knows penguins. A puffin shares their coloring, but its species is outside the known classes. The router
+                  sees only features from the image.
                 </p>
                 <p id="method-part-equation" class="method-part-equation">Input image → frozen CLIP features</p>
-                <p id="method-part-note" class="method-part-note">The birds and flows are a schematic, not an inference result.</p>
+                <p id="method-part-note" class="method-part-note">The two birds illustrate the task. The demo shows recorded predictions.</p>
                 <a id="method-trace-link" href="demo/">Inspect real model traces ↗</a>
               </div>
             </div>
@@ -963,15 +1041,15 @@
             </div>
             <noscript><p>The interactive tour requires JavaScript. The original architecture and method descriptions remain available.</p></noscript>
             <figcaption>
-              Interactive reproduction of the paper architecture. Snowflakes indicate frozen weights; flames identify router learning. Moving curves
-              and signals are conceptual illustrations, not measurements.<br /><a href="assets/method.webp">Open the original figure ↗</a>
+              Snowflakes mark frozen weights. Flames mark the trainable router. The animated signals illustrate the method.
+              <a href="assets/method.webp">Open the original figure ↗</a>
             </figcaption>
           </figure>
           <section class="layer-lesson" data-ui id="layer-lesson" data-view="dynamic" aria-labelledby="lesson-title">
             <div class="lesson-heading">
               <div>
-                <h3 id="lesson-title">Same backbone. Different wiring.</h3>
-                <p>Change the image. See which connections can change.</p>
+                <h3 id="lesson-title">Which connections change?</h3>
+                <p>Switch between a penguin and a puffin to compare three ways of combining layer scores.</p>
               </div>
               <button type="button" id="lesson-replay" hidden>Trace the paths</button>
             </div>
@@ -1502,21 +1580,54 @@
               ><p>The three structures show the penguin example. Switching the example and tracing connections require JavaScript.</p></noscript
             >
           </section>
-          <section data-ui id="webcontex" class="ctx-section" aria-labelledby="ctx-title">
-            <div class="ctx-heading">
-              <h3 id="ctx-title">How WebContEX finds outliers</h3>
-              <a href="assets/manuscript.pdf#page=13">Read the method ↗</a>
-            </div>
+          <div class="method-details">
+            <details>
+              <summary>What stays frozen?</summary>
+              <p>
+                CLIP image features, text prototypes, and layer-wise OOD scores stay unchanged. An expert is an unweighted mean over a
+                final-layer-anchored subset.
+              </p>
+            </details>
+            <details>
+              <summary>What does Voyager learn?</summary>
+              <p>
+                A small MLP router learns from few-shot in-distribution examples and WebContEX: weak web-retrieved context constructed from the ID
+                label set. Training uses no target-OOD images or labels. The deployed context comes from Wikimedia Commons; concepts are filtered to
+                be at least two WordNet hops from the ID taxonomy. This semantic filter is not a guarantee of complete image-level disjointness; the
+                paper details the construction and deduplication scope.
+              </p>
+            </details>
+            <details>
+              <summary>How fast is inference?</summary>
+              <p>
+                Each router chooses one expert. The deployed five-router ensemble averages their outputs while sharing one frozen CLIP forward pass.
+                WebContEX is needed only during training. The paper reports 4.18 ms per image for the deployed model versus 4.08 ms for fixed 12-layer
+                GL-MCM and 3.21 ms for MCM on its measured single-GPU setup; these are hardware-specific timings.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="webcontex" class="web-field" aria-labelledby="ctx-title">
+        <div class="wrap section">
+          <div class="section-intro">
+            <h2 id="ctx-title">How WebContEX finds outliers</h2>
+            <p>
+              To teach the router what lies outside the known classes, we start with their names and search the web. The target test images and labels
+              stay out of training.
+            </p>
+          </div>
+          <div class="ctx-section" data-ui>
             <div class="ctx-example">
               <figure class="ctx-daisy">
                 <img src="assets/pairs/0-id.webp" width="360" height="242" alt="A yellow daisy from the ImageNet validation set." loading="lazy" />
                 <figcaption>ImageNet <span>Known class · Daisy</span></figcaption>
               </figure>
               <div class="ctx-wordnet">
-                <h4>Why search for a rose?</h4>
+                <h3>Why search for a rose?</h3>
                 <p>
-                  ImageNet includes <b>daisy</b>. To find examples outside its 1,000 classes, we use WordNet to rule out familiar concepts and their
-                  close relatives.
+                  ImageNet knows the <b>daisy</b>. WordNet helps us exclude names that describe the same flower, a broader group or a more specific
+                  type.
                 </p>
                 <dl>
                   <div>
@@ -1546,10 +1657,10 @@
               </div>
             </div>
             <section aria-labelledby="rose-title" class="rose-study">
-              <h4 id="rose-title">One search for “rose photo”</h4>
+              <h3 id="rose-title">One search, three kinds of rose</h3>
               <p>
-                Wikimedia Commons returned three very different subjects. We use each photo as a weak outlier example to train the router. The search
-                term never becomes a class label.
+                Searching Wikimedia Commons for “rose photo” returned a flower, a window and a bird. All three provide weak outlier supervision. The
+                router never learns a class called “rose”.
               </p>
               <div class="rose-images">
                 <figure>
@@ -1590,9 +1701,9 @@
               </div>
             </section>
             <section class="wc-space" id="webcontex-umap" aria-labelledby="wc-space-title">
-              <h4 id="wc-space-title">What does WebContEX add?</h4>
+              <h3 id="wc-space-title">Where do the new images land?</h3>
               <p class="wc-space-intro">
-                The orange points extend beyond the blue clusters. Tap any plot to compare a retrieved image with its closest ImageNet match.
+                The orange points extend beyond the blue clusters. Select a plot to see one of 22 web images alongside its closest ImageNet match.
               </p>
               <div class="wc-space-plots" hidden>
                 <figure>
@@ -1606,7 +1717,7 @@
                   <figcaption>On average, the 12,007 web images match ImageNet less closely than the 50,000 known images do.</figcaption>
                 </figure>
                 <figure class="wc-space-compare">
-                  <h5>One UMAP, with and without WebContEX</h5>
+                  <h5>One UMAP with and without web images</h5>
                   <div class="wc-pair">
                     <div>
                       <b>ImageNet (ID)</b>
@@ -1641,7 +1752,7 @@
               <section class="wc-examples" hidden aria-labelledby="wc-pair-title">
                 <div class="wc-pair-copy">
                   <h5 id="wc-pair-title">Which images are close in CLIP?</h5>
-                  <p>Tap a plot to see the nearest marked example. Each pair shows a web image and its closest match among 50,000 ImageNet images.</p>
+                  <p>Each marked pair links a web image to its closest match among 50,000 ImageNet images.</p>
                   <div class="wc-pair-nav">
                     <button type="button" aria-label="Previous image pair" id="wc-previous">←</button>
                     <span id="wc-pair-index">Pair 1 of 22</span>
@@ -1670,7 +1781,7 @@
             <section class="wc-scale" aria-labelledby="wc-scale-title">
               <div class="wc-scale-layout">
                 <div class="wc-scale-copy">
-                  <h4 id="wc-scale-title">Do more web images help?</h4>
+                  <h3 id="wc-scale-title">More web images reduce false positives</h3>
                   <p>
                     In a separate experiment, we kept CLIP fixed and trained Voyager’s routers with 250 to 5,078 web images. ImageNet-1K FPR@95 fell
                     from <strong>24.4% to 18.9%</strong>.
@@ -1763,6 +1874,7 @@
             </section>
             <details class="ctx-details">
               <summary>How we clean the images and train the router</summary>
+              <p><a href="assets/manuscript.pdf#page=13">Read the retrieval protocol ↗</a></p>
               <div>
                 <p>
                   <strong>Balanced retrieval.</strong> We try up to five searches per concept and aim for 20 photos, limiting the number from any one
@@ -1807,53 +1919,37 @@
               </div>
             </details>
             <noscript><p>The interactive plots require JavaScript. The paper includes the full results.</p></noscript>
-          </section>
-          <div class="method-details">
-            <details open>
-              <summary>Frozen evidence</summary>
-              <p>
-                CLIP image features, text prototypes, and layer-wise OOD scores stay unchanged. An expert is an unweighted mean over a
-                final-layer-anchored subset.
-              </p>
-            </details>
-            <details>
-              <summary>Lightweight learning</summary>
-              <p>
-                A small MLP router learns from few-shot in-distribution examples and WebContEX: weak web-retrieved context constructed from the ID
-                label set. Training uses no target-OOD images or labels. The deployed context comes from Wikimedia Commons; concepts are filtered to
-                be at least two WordNet hops from the ID taxonomy. This semantic filter is not a guarantee of complete image-level disjointness; the
-                paper details the construction and deduplication scope.
-              </p>
-            </details>
-            <details>
-              <summary>Simple inference</summary>
-              <p>
-                Each router chooses one expert. The deployed five-router ensemble averages their outputs while sharing one frozen CLIP forward pass.
-                WebContEX is needed only during training. The paper reports 4.18 ms per image for the deployed model versus 4.08 ms for fixed 12-layer
-                GL-MCM and 3.21 ms for MCM on its measured single-GPU setup; these are hardware-specific timings.
-              </p>
-            </details>
           </div>
         </div>
       </section>
 
       <section class="section wrap results" id="results" aria-labelledby="results-title">
         <div class="section-intro">
-          <h2 id="results-title">Results, in context.</h2>
+          <h2 id="results-title">How often do outliers slip through?</h2>
           <p>
-            ImageNet-1K as the in-distribution dataset, CLIP ViT-B/16, and four OOD shifts. FPR@95 measures the OOD fraction accepted when ID recall
-            is 95%.
+            At 95% recall on ImageNet, Voyager accepts fewer outliers than the last layer across all four datasets. FPR@95 is the share that slips
+            through.
           </p>
         </div>
         <div class="results-toolbar">
           <label for="shots"
-            >Training examples per ID class
+            >Shots per ImageNet class
             <select id="shots">
               <option value="4">4 shots</option>
               <option value="1">1 shot</option>
             </select></label
-          ><label for="dataset" class="mobile-dataset"
-            >OOD shift
+          >
+          <p>CLIP ViT-B/16 · Voyager uses WebContEX</p>
+        </div>
+        <figure id="shift-comparison" hidden>
+          <figcaption><span class="legend-last">Last layer (GL-MCM)</span><span class="legend-route">Voyager</span></figcaption>
+          <div class="shift-map"></div>
+          <div class="shift-scale" aria-hidden="true"><span>0%</span><span>15%</span><span>30%</span><span>45%</span><span>60%</span></div>
+        </figure>
+        <div class="table-heading">
+          <h3>FPR@95 by method</h3>
+          <label for="dataset" class="mobile-dataset"
+            >Shift
             <select id="dataset">
               <option value="5">Average</option>
               <option value="1">iNaturalist</option>
@@ -1862,12 +1958,11 @@
               <option value="4">DTD</option>
             </select></label
           >
-          <p>FPR@95 (%) ↓ · lower is better</p>
         </div>
         <div class="table-wrap" data-ui tabindex="0" role="region" aria-label="ImageNet-1K FPR at 95 percent recall results">
           <table>
             <caption id="results-caption">
-              Four-shot results; MCM, GL-MCM and MoD are training-free references.
+              Bold marks the lowest four-shot FPR@95 in each column. The first three methods require no training.
             </caption>
             <thead>
               <tr>
@@ -1947,130 +2042,39 @@
             </tbody>
           </table>
         </div>
-        <p class="note" id="table-note" aria-live="polite">
-          Bold marks the lowest FPR@95 among methods with the selected shot count. Training-free references are shown for context. Baselines follow
-          the paper’s reported comparisons; one-shot Local-Prompt is the authors’ rerun. Voyager additionally uses WebContEX, while Local-Prompt uses
-          ID-derived local context. Voyager has the lowest average here; Local-Prompt is lower on SUN and ID-Like on DTD.
-        </p>
-        <div class="results-reading">
-          <p class="lead">The gain comes from both the training context and the routing decision.</p>
-          <div>
-            <p>
-              With the router recipe held fixed, replacing WebContEX with ID-derived context increases average FPR@95 from
-              <strong>18.86 to 26.71</strong>. With WebContEX and expert scores fixed, learned routing improves on the strongest score-based selector
-              by <strong>10.1 points</strong>.
-            </p>
-            <p>
-              These controls measure different contributions. The headline comparison is to a four-shot baseline; Voyager additionally uses weak
-              web-retrieved context.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="layer-evidence" class="case-study wrap" aria-labelledby="case-title" data-ui>
-        <div class="case-heading">
-          <h2 id="case-title">The last layer misses this outlier.</h2>
+        <p class="note" id="table-note" aria-live="polite">Voyager has the lowest four-shot average. Local-Prompt leads on SUN and ID-Like on DTD.</p>
+        <details class="results-context">
+          <summary>How the methods compare</summary>
           <p>
-            This bird belongs to a species outside ImageNet’s 1,000 classes. Layer 12 alone accepts it as familiar. With the same photo, Voyager
-            correctly flags it as unfamiliar.
+            Voyager uses web images for training. Local-Prompt uses context from known images. We reran Local-Prompt for the one-shot setting. The
+            example photographs come from the routing figure in the paper.
           </p>
-        </div>
-        <div class="case-compare">
-          <div class="case-images">
-            <figure>
-              <img src="assets/bird-input.webp" width="224" height="224" loading="lazy" alt="A small yellow and white bird on a mossy branch." />
-              <figcaption>Original · SSB-Hard</figcaption>
-            </figure>
-            <figure>
-              <div class="case-map">
-                <img
-                  src="assets/bird-12.webp"
-                  width="672"
-                  height="672"
-                  data-blur="12"
-                  loading="lazy"
-                  alt="Layer 12 is most sensitive to blur on the bird’s body."
-                  aria-hidden="true"
-                />
-                <img
-                  src="assets/bird-3.webp"
-                  width="672"
-                  height="672"
-                  data-blur="3"
-                  loading="lazy"
-                  alt="Layer 3 is most sensitive near the branch to the bird’s right."
-                  aria-hidden="true"
-                />
-                <img
-                  src="assets/bird-11.webp"
-                  width="672"
-                  height="672"
-                  data-blur="11"
-                  loading="lazy"
-                  alt="Layer 11 is most sensitive across the lower branches and foliage."
-                  aria-hidden="false"
-                />
-              </div>
-              <figcaption id="case-map-label">Layer 11 · Blur sensitivity</figcaption>
-            </figure>
-            <p class="case-region" aria-live="polite">
-              <strong>Layer 11</strong> responds most to blur across the lower branches and foliage. Its negative contribution outweighs both positive
-              ones.
-            </p>
-          </div>
-          <div class="case-scores">
-            <h3>Which layer changes the decision?</h3>
-            <p class="case-instruction">Select a layer to see where blurring the photo changes its score most.</p>
-            <div class="case-axis" aria-hidden="true"><span>Reject</span><span>Accept</span></div>
-            <div class="case-terms" role="group" aria-label="Weighted contributions to the Voyager margin, in millionths">
-              <button type="button" data-layer="12" aria-pressed="false">
-                <span>Layer 12</span><span class="case-track"><i style="--extent: 15.71%"></i></span><b>+1.79</b>
-              </button>
-              <button type="button" data-layer="3" aria-pressed="false">
-                <span>Layer 3</span><span class="case-track"><i style="--extent: 4.76%"></i></span><b>+0.54</b>
-              </button>
-              <button type="button" data-layer="11" aria-pressed="true">
-                <span>Layer 11</span><span class="case-track"><i style="--extent: 46.6%"></i></span><b>−5.31</b>
-              </button>
-            </div>
-            <div class="case-total" role="status"><span>Voyager</span><b>Rejected</b><strong>−2.98</strong></div>
-            <p class="case-unit">Weighted contributions and margin in units of 10⁻⁶.</p>
-            <button type="button" class="case-ablate" hidden>Remove layer 11</button>
-          </div>
-        </div>
-        <details class="case-recipe">
-          <summary>How to read the maps and scores</summary>
-          <div>
-            <p>
-              <b>Location.</b> We blurred a 48 × 48 patch at 2,025 positions on the 224 × 224 input. Gold marks where the layer’s score changed most
-              in absolute terms, averaged over patches covering each pixel. Each map has its own scale. A bright patch alone cannot tell you which way
-              the decision went.
-            </p>
-            <p>
-              <b>Direction.</b> The bars show the contributions on the original photo. Five routers share one frozen CLIP ViT-B/16 pass. Each selected
-              layer contributes its weight times its score above or below Voyager’s threshold. A negative total means rejection.
-            </p>
-            <p>
-              <b>Last layer alone.</b> The standalone GL-MCM detector accepts the photo at its own 95% ID recall threshold (+19.01). It also accepts
-              at Voyager’s threshold (+3.16). The +1.79 in the chart is layer 12’s weighted share in Voyager.
-            </p>
-            <p>
-              <b>Removing layer 11.</b> This recalculates the recorded decision using only layers 12 and 3. Their original weights are rescaled to sum
-              to one. The threshold stays fixed and the routers are not run again. This example illustrates a single SSB-Hard decision.
-            </p>
-          </div>
+          <p>
+            Our earlier work, <a href="https://mezosky.github.io/mysteries-of-the-deep/">Mysteries of the Deep</a>, combines the same layers for every
+            input. Voyager learns which combination to use for each image.
+          </p>
         </details>
+        <div class="results-reading">
+          <h3>What drives the improvement?</h3>
+          <div>
+            <p><b>Training data</b> · Table 1</p>
+            <strong>26.71% → 18.86%</strong>
+            <p>We kept the router recipe fixed and replaced crops of known images with WebContEX.</p>
+          </div>
+          <div>
+            <p><b>Layer selection</b> · Table 7</p>
+            <strong>28.93% → 18.75%</strong>
+            <p>With the same experts and web data, the learned router beat the rule that picks the highest score.</p>
+          </div>
+          <p>These are separate controlled experiments on ImageNet-1K. Both report average FPR@95.</p>
+        </div>
       </section>
 
-      <section class="evidence-field" aria-labelledby="evidence-title">
+      <section id="figures" class="evidence-field" aria-labelledby="evidence-title">
         <div class="wrap section">
           <div class="section-intro">
-            <h2 id="evidence-title">Look inside the routes.</h2>
-            <p>
-              How often does Voyager choose each layer across datasets? Compare layer selection, sparse routing and individual examples from the
-              paper.
-            </p>
+            <h2 id="evidence-title">Which layers does Voyager choose?</h2>
+            <p>Explore the layers Voyager selects across datasets, then compare the routes it uses for individual images.</p>
           </div>
           <div class="evidence-layout">
             <div class="evidence-index" aria-label="Research figure selector">
@@ -2111,11 +2115,11 @@
             </div></noscript
           >
           <div class="scope">
-            <h3>Where the evidence stops.</h3>
+            <h3>Scope and limitations</h3>
             <div>
               <p>
-                Voyager requires a few-shot ID set and a weak web-retrieved training context. Results vary across datasets and backbones; the lowest
-                average does not mean the lowest FPR on every shift.
+                Voyager needs a few labeled examples of each known class and web images for training. Its results vary across datasets and CLIP
+                backbones.
               </p>
               <p>
                 The wider study includes Pascal-VOC, ImageNet-100, near-OOD subsets, and additional backbones. See the paper for their protocols, full
@@ -2128,19 +2132,16 @@
 
       <section class="section wrap resources" id="resources" aria-labelledby="resources-title">
         <div class="resource-copy">
-          <h2 id="resources-title">Take a closer look.</h2>
+          <h2 id="resources-title">Paper and citation</h2>
           <p class="paper-title">Not All Layers Are Created Equal: Learning to Select Layers for Reliable Out-of-Distribution Detection</p>
-          <p>The paper, implementation, and the work that motivated input-conditioned layer selection.</p>
+
           <div class="resource-links">
             <a href="assets/manuscript.pdf">Read the paper <span aria-hidden="true">↗</span></a>
             <a href="demo/">Explore recorded Voyager examples <span aria-hidden="true">↗</span></a>
-            <p class="repository-status">Code: DynAMO repository · public release pending</p>
+
             <a href="https://mezosky.github.io/mysteries-of-the-deep/">Read Mysteries of the Deep <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="note">
-            Camera-ready paper, updated 2 November 2026. Voyager is implemented in DynAMO. The repository is currently private; a public code release
-            is pending. MIT code licence · <a href="mailto:ignacio.mezadelajara@adelaide.edu.au">Contact</a>.
-          </p>
+          <p class="note">The DynAMO repository is currently private. <a href="mailto:ignacio.mezadelajara@adelaide.edu.au">Contact</a>.</p>
         </div>
         <div class="citation">
           <div class="citation-heading">
@@ -2158,7 +2159,7 @@
   note = {WACV 2027, camera-ready paper},
   url = {https://mezosky.github.io/voyager/}
 }</code></pre>
-          <p class="note">Camera-ready citation, updated 2 November 2026. Final proceedings metadata will be added when available.</p>
+          <p class="note">Camera-ready citation. Final proceedings details are pending.</p>
           <p id="copy-status" role="status"></p>
         </div>
       </section>

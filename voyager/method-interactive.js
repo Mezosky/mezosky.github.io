@@ -6,10 +6,10 @@
     {
       key: "inputs",
       scope: "Inference",
-      title: "An image enters a fixed detector",
-      copy: "Penguin and puffin illustrate ID and OOD inputs in the figure. At inference, Voyager receives an image without an ID/OOD label. Its route is predicted from frozen visual features.",
+      title: "Which bird is familiar?",
+      copy: "Imagine a detector that knows penguins. A puffin shares their coloring, but its species is outside the known classes. The router sees only features from the image.",
       equation: "Input image → frozen CLIP features",
-      note: "The birds and flows are a schematic, not an inference result.",
+      note: "The two birds illustrate the task. The demo shows recorded predictions.",
     },
     {
       key: "text",
@@ -47,9 +47,9 @@
       key: "router",
       scope: "Inference",
       title: "Learn which expert to trust for this image",
-      copy: "A lightweight MLP takes the mean-pooled frozen visual features and predicts a distribution over the expert bank. At inference, its largest output selects one hard expert. The dashed guide magnifies the blue Voyager block: its inside is this router and expert-selection step. The flame identifies the trainable router; the encoder stays frozen.",
+      copy: "The dashed outline magnifies the blue Voyager block. Inside, a small network reads the mean visual features and selects the expert with the highest predicted probability.",
       equation: "Selected expert = arg maxᵢ Gθ(ϕ(x))ᵢ",
-      note: "The zoom guide is not a data-flow arrow. The solid feature arrow inside the inset is the expanded view of the router input. Five independently seeded routers share one CLIP forward pass.",
+      note: "The flame marks the trainable router. Five independently trained routers share one frozen CLIP pass.",
     },
     {
       key: "output",
@@ -92,6 +92,31 @@
     $("#method-play").textContent = value ? "Stop walkthrough" : "Play walkthrough";
     $("#method-play").setAttribute("aria-pressed", String(value));
   }
+  const frame = $(".method-diagram-scroll");
+  const zoom = $("#method-zoom");
+  const narrow = matchMedia("(max-width: 1210px)");
+  function setZoom(value) {
+    const expand = narrow.matches && value;
+    root.classList.toggle("is-enlarged", expand);
+    zoom.textContent = expand ? "Show full diagram" : "Zoom in";
+    zoom.setAttribute("aria-pressed", String(expand));
+    $(".method-pan-hint").textContent = expand ? "Swipe across the diagram or choose a part below." : "Tap a part to zoom in or choose it below.";
+  }
+  function centerPart(part, smooth) {
+    const hotspot = $(".method-svg-part[data-method-part='" + part.key + "']");
+    const box = (part.key === "router" ? hotspot.querySelector(".method-router-detail-frame") || hotspot : hotspot).getBBox();
+    frame.scrollTo({
+      left: ((box.x + box.width / 2) * $(".method-diagram").clientWidth) / 1440 - frame.clientWidth / 2,
+      behavior: motion && smooth ? "smooth" : "instant",
+    });
+  }
+  zoom.addEventListener("click", () => {
+    const expand = !root.classList.contains("is-enlarged");
+    if (!expand) setPlaying(false);
+    setZoom(expand);
+    if (expand) centerPart(parts[current], false);
+  });
+  narrow.addEventListener("change", () => setZoom(false));
   function selectPart(index, pan) {
     current = (index + parts.length) % parts.length;
     var part = parts[current];
@@ -110,12 +135,9 @@
     $("#method-part-equation").textContent = part.equation;
     $("#method-part-note").textContent = part.note;
     if (pan) {
-      var hotspot = $(".method-svg-part[data-method-part='" + part.key + "']");
-      var frame = $(".method-diagram-scroll");
-      frame.scrollTo({
-        left: ((hotspot.getBBox().x + hotspot.getBBox().width / 2) * $(".method-diagram").clientWidth) / 1440 - frame.clientWidth / 2,
-        behavior: motion ? "smooth" : "auto",
-      });
+      const wasExpanded = root.classList.contains("is-enlarged");
+      setZoom(true);
+      centerPart(part, wasExpanded || !narrow.matches);
     }
   }
   root.querySelectorAll(".method-playback,.method-part-buttons,.method-part-select,.method-step-controls").forEach(function (el) {
@@ -132,7 +154,8 @@
             return part.key;
           })
           .indexOf(key),
-        !button.classList.contains("method-svg-part") && !button.classList.contains("method-svg-icon")
+        (narrow.matches && !root.classList.contains("is-enlarged")) ||
+          (!button.classList.contains("method-svg-part") && !button.classList.contains("method-svg-icon"))
       );
     });
   });
@@ -149,7 +172,7 @@
               return part.key;
             })
             .indexOf(key),
-          false
+          narrow.matches && !root.classList.contains("is-enlarged")
         );
       }
     });
@@ -176,6 +199,7 @@
   });
   $("#method-play").addEventListener("click", function () {
     setPlaying(!playing);
+    if (playing && narrow.matches) selectPart(current, true);
   });
   setInterval(function () {
     if (playing && inView && !document.hidden) selectPart(current + 1, true);

@@ -243,6 +243,9 @@
   $("#overlay").addEventListener("input", drawMap);
   document.querySelectorAll("[data-example]").forEach(function (button) {
     button.addEventListener("click", function () {
+      var url = new URL(location.href);
+      url.searchParams.set("example", button.dataset.example);
+      history.replaceState(null, "", url);
       loadExample(button.dataset.example);
     });
   });
@@ -258,5 +261,6 @@
       URL.revokeObjectURL(url);
     }, 1000);
   });
-  loadExample("routing-win");
+  var requested = new URLSearchParams(location.search).get("example");
+  loadExample(Object.prototype.hasOwnProperty.call(exampleNames, requested) ? requested : "routing-win");
 })();
