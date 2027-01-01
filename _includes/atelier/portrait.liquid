@@ -1,22 +1,9 @@
-{% assign portrait_path = include.path | default: 'assets/img/profile/ignacio-meza-portrait.jpg' %}
 <figure class="atelier-portrait">
-  <div class="portrait-print">
-    {%
-      include figure.liquid
-      loading="eager"
-      path=portrait_path
-      sizes="(min-width: 68em) 480px, (min-width: 48em) 41vw, 320px"
-      width=560
-      height=560
-      class="atelier-portrait__image"
-      alt=page.display_name
-    %}
-    <canvas aria-hidden="true" width="1080" height="1080"></canvas>
-  </div>
-  <button class="portrait-switch" type="button" hidden>
-    <svg width="18" height="15" viewBox="0 0 18 15" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-      <path d="M1 12V2h16v10H1Zm0-1 4-4 3 3 4-5 5 5"/><circle cx="6" cy="5" r="1"/>
-    </svg>
-    <span>View photograph</span>
-  </button>
+  <img
+    src="{{ '/assets/img/profile/ignacio-meza-scholar.jpg' | relative_url | bust_file_cache }}"
+    alt="{{ page.display_name | escape }}"
+    width="146"
+    height="256"
+    loading="eager"
+  >
 </figure>

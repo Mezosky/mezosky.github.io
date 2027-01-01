@@ -303,7 +303,7 @@
   border-color: var(--atelier-bronze);
 }
 
-/* Profile spread. A photographic core, with the city printed in type. */
+/* Profile spread. The small, full-colour photograph keeps its own proportions. */
 body.about-page .container[role="main"] {
   margin-top: 0 !important;
 }
@@ -312,7 +312,7 @@ body.about-page .ascii-field {
 }
 .atelier-about {
   display: grid;
-  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.33fr) minmax(0, 1fr);
   column-gap: clamp(1.25rem, 4vw, 4rem);
   align-content: center;
   grid-template-rows: auto auto;
@@ -347,8 +347,7 @@ body.about-page .ascii-field {
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
 }
-.about-place svg[hidden],
-.portrait-switch[hidden] {
+.about-place svg[hidden] {
   display: none;
 }
 .about-copy {
@@ -400,75 +399,26 @@ body.about-page .ascii-field {
 .atelier-portrait {
   grid-area: 1 / 2 / 3 / 3;
   align-self: center;
-  width: 100%;
-  max-width: 32rem;
   justify-self: center;
   margin: 0;
-  text-align: center;
+  width: clamp(9.125rem, 14vw, 11.25rem);
+  transform: rotate(3deg);
 }
-.portrait-print {
-  position: relative;
-  aspect-ratio: 1;
-  isolation: isolate;
-}
-.portrait-print figure {
-  margin: 0;
-}
-.portrait-print img,
-.portrait-print canvas {
+.atelier-portrait img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 0;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 23%;
+  border-radius: 2px;
 }
-.portrait-print canvas {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-.portrait-print img {
-  filter: grayscale(1) sepia(0.34) contrast(1.08) brightness(0.92);
-}
-.is-printed:not(.is-photo) .portrait-print img {
-  mask-image: radial-gradient(ellipse 48% 56% at 47% 48%, black 0 31%, #000e 42%, #0003 70%, transparent 86%);
-}
-.is-printed .portrait-print::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: var(--photo) center / cover;
-  filter: grayscale(1) sepia(0.34) contrast(1.08) brightness(0.92);
-  opacity: 0;
-  mask-image: radial-gradient(circle at var(--px, -100%) var(--py, -100%), black 0 9%, transparent 27%);
-}
-.is-photo .portrait-print canvas {
-  opacity: 0;
-}
-.portrait-switch {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  background: transparent;
-  color: #c8bb9f;
-  font: 0.76rem var(--atelier-mono);
-  border: 0;
-  padding: 0.5rem 1rem;
-  min-height: 44px;
-  margin-top: 0.63rem;
-  cursor: pointer;
-}
-.portrait-switch:hover,
-.portrait-switch:focus-visible {
-  color: var(--atelier-bronze-bright);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .is-printed:not(.is-photo) .portrait-print:hover::after {
-    opacity: 0.95;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .atelier-portrait {
+    transition: transform 0.38s ease;
   }
-  .portrait-print::after {
-    transition: opacity 0.32s ease;
+  .atelier-portrait:hover {
+    transform: rotate(0deg);
   }
 }
 .about-credit {
@@ -533,12 +483,8 @@ body.about-page .ascii-field {
   }
   .atelier-portrait {
     grid-area: auto;
-    width: min(71vw, 35svh, 19rem);
-    min-width: 12rem;
-    margin-bottom: 1.05rem;
-  }
-  .portrait-switch {
-    margin-top: 0;
+    width: clamp(7.2rem, 17svh, 9.125rem);
+    margin-bottom: 1.8rem;
   }
   .about-heading {
     text-align: center;
