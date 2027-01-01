@@ -148,6 +148,20 @@
   height: auto;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .depth-field.is-turnable {
+    z-index: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 54%, 74% 100%, 26% 100%, 0 54%);
+    pointer-events: auto;
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-y pinch-zoom;
+  }
+  .depth-field.is-turnable:active {
+    cursor: grabbing;
+  }
+}
+
 @media (max-width: 63.99em) {
   .depth-index {
     width: 58%;
