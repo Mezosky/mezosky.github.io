@@ -1,16 +1,23 @@
-{% comment %}
-  Research themes as a sparse indexed list, from _data/research.yml.
-{% endcomment %}
-
-<ol class="atelier-index" aria-labelledby="research-title">
+<ol class="depth-index" aria-labelledby="research-title">
   {% for theme in site.data.research %}
-    <li class="atelier-index__row" data-scramble>
-      <span class="atelier-index__number" aria-hidden="true">{{ theme.index }}</span>
-      <span class="atelier-index__dash" aria-hidden="true">&mdash;</span>
-      <span class="atelier-index__body">
-        <span class="atelier-index__title">{{ theme.title }}</span>
-        <span class="atelier-index__summary">{{ theme.summary }}</span>
-      </span>
+    <li class="depth-row">
+      <span class="depth-number" aria-hidden="true">{{ theme.index }}</span>
+      <div>
+        <h3>
+          {% if theme.paper %}
+            <a href="{{ '/publications/' | relative_url }}#{{ theme.paper }}">
+              {{- theme.title -}}
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M4 16 16 4M5 4h11v11"/>
+              </svg>
+            </a>
+          {% else %}
+            {{ theme.title }}
+          {% endif %}
+        </h3>
+        <p>{{ theme.summary }}</p>
+      </div>
     </li>
   {% endfor %}
 </ol>
+<canvas class="depth-field" width="1120" height="1040" aria-hidden="true"></canvas>

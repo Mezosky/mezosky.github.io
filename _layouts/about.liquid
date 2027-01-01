@@ -10,14 +10,8 @@ layout: default
 <div class="atelier-home">
   {% include atelier/hero.liquid %}
 
-  <section class="atelier-section" id="research" aria-labelledby="research-title">
-    {%
-      include atelier/section.liquid
-      id="research"
-      index="01"
-      title="Research"
-      note="Four questions, one thread: what a model's internal states reveal that its output does not."
-    %}
+  <section class="atelier-section descent" id="research" aria-labelledby="research-title">
+    {% include atelier/section.liquid id="research" index="01" title="Research" %}
     {% include atelier/research_index.liquid %}
   </section>
 

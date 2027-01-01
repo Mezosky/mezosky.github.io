@@ -1,15 +1,16 @@
-# Research themes, rendered as an indexed list by
-# _includes/atelier/research_index.liquid. Add or reorder entries here; nothing
-# else needs to change.
-- index: "01"
+# The optional paper key is a BibTeX id in the publications archive.
+- index: "I"
   title: Representation Trajectories
-  summary: How internal representations evolve across model depth.
-- index: "02"
+  summary: What information survives from one layer to the next?
+  paper: De_la_Jara_2026_arXiv_Representation_Trajectories
+- index: "II"
   title: Out-of-Distribution Detection
-  summary: How models recognize unfamiliar inputs and deployment shifts.
-- index: "03"
+  summary: Can earlier layers spot unfamiliar images the last one misses?
+  paper: De_la_Jara_2027_WACV_Voyager
+- index: "III"
   title: Segmentation and Latent Selection
-  summary: How frozen models conceal useful predictions among their outputs.
-- index: "04"
+  summary: How can we choose the best mask from a frozen model?
+- index: "IV"
   title: Language Model Reasoning
-  summary: How truthfulness and behavior evolve across tokens and layers.
+  summary: When does a language model first stray from the truth?
+  paper: De_la_Jara_2026_ACL
