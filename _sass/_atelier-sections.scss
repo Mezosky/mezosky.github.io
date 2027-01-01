@@ -667,198 +667,541 @@ article > p,
   color: var(--atelier-bronze);
 }
 
-/* --- Publications page: gallery of cards ---------------------------------- */
-/**
- * The publications page presents the full archive as a card grid, while the
- * homepage keeps the same entries as a sparse index. Both render from the one
- * bib template; only the presentation differs, so nothing is duplicated.
- */
-
+/* --- Publications archive ------------------------------------------------ */
+/* The year sits in the margin of its own list. Only the archive uses this
+ * layout. Selected papers on the homepage keep the compact bibliography. */
 body.publications-page .post-header {
-  border-bottom: none;
-  padding-bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: clamp(2.5rem, 4.2vw, 3.5rem) 0 clamp(1.2rem, 1.9vw, 1.65rem);
+  border: 0;
+  padding: 0;
 }
 
 body.publications-page .post-title {
-  font-size: clamp(1.5rem, 3.4vw, 2.5rem);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
+  font-size: clamp(2.25rem, 5.4vw, 4.5rem);
+  font-weight: 300;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
 }
 
-body.publications-page .post-title::after {
+body.publications-page .ascii-field {
+  opacity: calc(0.68 - var(--ascii-scrolled, 0) * 0.38);
+}
+
+.paper-book {
+  flex: none;
+  width: clamp(10rem, 17vw, 15rem);
+  color: var(--atelier-bronze);
+  stroke-width: 0.95;
+  overflow: visible;
+}
+
+.paper-leaf {
+  transform: skewY(var(--angle));
+  transform-origin: 132px 93px;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .paper-book:hover .paper-leaf {
+    transform: skewY(calc(var(--angle) * 1.6));
+  }
+}
+
+.paper-archive [hidden] {
+  display: none !important;
+}
+
+.paper-archive {
+  --paper-text: #bdb4a5;
+  --paper-gap: clamp(1.5rem, 3.25vw, 3rem);
+  --paper-gutter: clamp(7rem, 11vw, 10rem);
+}
+
+.paper-archive button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.paper-tools,
+.paper-filter,
+.paper-actions,
+.paper-venue {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.paper-tools {
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--paper-text);
+  border-bottom: 1px solid var(--atelier-line-strong);
+}
+
+.paper-filter {
+  gap: clamp(1rem, 3vw, 2.75rem);
+}
+
+.paper-filter button {
+  padding: 0.6rem 0 1rem;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.paper-filter button::after {
   content: "";
-  display: block;
-  width: 3rem;
-  height: 1px;
-  margin-top: clamp(0.9rem, 2vw, 1.4rem);
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
   background: var(--atelier-bronze);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
 }
 
-/* The page description is already carried by the lede paragraph. */
-body.publications-page .post-description {
-  display: none;
+.paper-filter button[aria-pressed="true"]::after {
+  transform: scaleX(1);
 }
 
-body.publications-page .atelier-lede {
-  max-width: 42ch;
+.paper-filter button[aria-pressed="true"],
+.paper-filter button:hover {
+  color: var(--atelier-ivory);
 }
 
-/* Year marker as a chip rather than a bare label. */
-body.publications-page .atelier-publications h2.bibliography {
-  display: inline-block;
-  margin: clamp(2.5rem, 6vh, 4rem) 0 clamp(1.25rem, 3vh, 2rem);
-  padding: 0.35rem 0.85rem;
-  border: 1px solid var(--atelier-line-strong);
-  border-radius: 2px;
-  color: var(--atelier-ash);
-  letter-spacing: 0.18em;
+.paper-filter span {
+  vertical-align: super;
+  color: var(--atelier-bronze-bright);
+  margin-left: 0.45em;
+  font-size: 0.72em;
 }
 
-body.publications-page .atelier-publications h2.bibliography:first-child {
-  margin-top: clamp(1.5rem, 4vh, 2.5rem);
+.paper-scholar {
+  display: inline-flex;
+  gap: 0.55em;
+  align-items: center;
+  color: var(--paper-text);
+  font-size: 0.8125rem;
+  padding-bottom: 0.35rem;
 }
 
-body.publications-page .atelier-publications ol.bibliography {
+.paper-index {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
-  gap: clamp(1rem, 1.6vw, 1.5rem);
+  grid-template-columns: var(--paper-gutter) minmax(0, 1fr);
+}
+
+.paper-index h2.bibliography,
+.paper-index ol.bibliography {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--atelier-line-strong);
+}
+
+.paper-index h2.bibliography:first-child,
+.paper-index h2.bibliography:first-child + ol,
+.paper-index ol[hidden] + h2.bibliography,
+.paper-index ol[hidden] + h2.bibliography + ol {
   border-top: none;
 }
 
-body.publications-page .atelier-publications ol.bibliography > li {
+.paper-index h2.bibliography {
+  font: 300 clamp(1.8rem, 3vw, 2.6rem) / 1.1 var(--atelier-mono);
+  padding-top: var(--paper-gap);
+  color: var(--atelier-bronze);
+  letter-spacing: -0.055em;
+}
+
+.paper-index ol.bibliography {
+  list-style: none;
+}
+
+.paper-index li {
+  margin: 0;
+  padding: var(--paper-gap) 0;
+  border-bottom: 1px solid var(--atelier-line);
+}
+
+.paper-index li:last-child,
+.paper-index li:not(:has(~ li:not([hidden]))) {
+  border-bottom: none;
+}
+
+.paper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(7rem, 11vw, 9rem);
+  gap: 0 var(--paper-gap);
+  padding-right: 0.85rem;
+  scroll-margin-top: calc(var(--atelier-navbar-height) + 3.25rem);
+}
+
+.paper-heading,
+.paper-info,
+.paper-panel {
+  grid-column: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.paper-venue {
+  font-size: 0.875rem;
+  gap: 0.25rem 0.95rem;
+  color: var(--atelier-bronze-bright);
+  line-height: 1.45;
+}
+
+.paper-venue a {
+  color: inherit;
+}
+
+.paper-venue a:hover {
+  text-decoration: underline;
+}
+
+.paper-venue span {
+  color: var(--paper-text);
+  font-size: 0.78rem;
+}
+
+.paper-heading h3 {
+  margin: 0.6rem 0 0;
+  font: 400 clamp(1.65rem, 2.35vw, 2.15rem) / 1.14 var(--atelier-serif);
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+
+.paper-info .paper-authors {
+  font-size: 0.85rem;
+  margin: 0.8rem 0 0;
+  color: var(--paper-text);
+  line-height: 1.65;
+}
+
+.paper-authors em {
+  color: var(--atelier-ivory);
+  font-style: normal;
+  text-decoration: underline;
+  text-underline-offset: 0.26em;
+  text-decoration-color: var(--atelier-bronze);
+}
+
+.paper-info .paper-summary {
+  font: 400 1.1875rem/1.38 var(--atelier-serif);
+  max-width: 72ch;
+  color: var(--paper-text);
+  margin: 0.8rem 0 0;
+}
+
+.paper-cover {
   position: relative;
-  display: flex;
-  /* Extra room at the top for the venue tag, so it sits on its own line above
-     the plate and the title rather than colliding with either. */
-  padding: clamp(2.6rem, 3.4vw, 3.1rem) clamp(1.25rem, 2vw, 1.75rem) clamp(1.25rem, 2vw, 1.75rem);
-  border: 1px solid var(--atelier-line);
-  border-radius: 2px;
-  background: rgba(236, 229, 216, 0.015);
-  transition: border-color 0.25s ease;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: start;
+  margin: 0.42rem 0.35rem 0 0;
+  isolation: isolate;
 }
 
-body.publications-page .atelier-publications ol.bibliography > li:hover {
-  border-color: var(--atelier-line-strong);
-}
-
-body.publications-page .atelier-publications ol.bibliography > li > .row {
-  flex: 1;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: clamp(0.7rem, 1vw, 0.95rem);
-  align-content: start;
-}
-
-/* The entry column becomes a flex column so the actions sink to the card floor
- * and every card in a row ends on the same line. */
-body.publications-page .atelier-publications ol.bibliography > li > .row > [class*="col-sm-8"],
-body.publications-page .atelier-publications ol.bibliography > li > .row > [class*="col-sm-10"] {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Bootstrap makes every .col position:relative, which would anchor the tag to
-   the plate column instead of the card. */
-body.publications-page .atelier-publications ol.bibliography > li > .row > .abbr {
-  position: static;
-}
-
-/* Venue tag to the card's top corner, bracketed in the site's notation. */
-body.publications-page .atelier-publications .abbr abbr,
-body.publications-page .atelier-publications .abbr .badge {
+/* A pair of page edges behind the actual first page. Keep transforms off
+ * the image so medium-zoom can lift it out of the stack. */
+.paper-cover::before,
+.paper-cover::after {
+  content: "";
   position: absolute;
-  top: clamp(1.1rem, 1.8vw, 1.5rem);
-  right: clamp(1.25rem, 2vw, 1.75rem);
-  /* Bootstrap's w-100 would stretch the tag across the whole card and strand its
-     text at the left edge. */
-  width: auto !important;
+  z-index: -1;
+  inset: 0;
+  transform: rotate(5deg);
+  background: #6e614e;
+  border: 1px solid var(--atelier-void);
+  transition: transform 0.32s ease;
+}
+
+.paper-cover::after {
+  transform: rotate(2.5deg);
+  background: #a59c8e;
+}
+
+.paper-cover figure,
+.paper-cover picture {
+  display: block;
+  margin: 0;
+}
+
+.paper-cover .paper-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--atelier-void);
+  background: var(--atelier-ivory);
+  opacity: 0.88;
+  filter: sepia(0.27) grayscale(0.45) contrast(0.86);
+  transition:
+    filter 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.paper-cover button {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: auto 0 0 auto;
+  background: var(--atelier-deep);
+  color: var(--atelier-ivory);
+  width: 2rem;
+  height: 2rem;
+  cursor: zoom-in;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.paper-cover:hover button,
+.paper-cover:focus-within button,
+.paper-cover:focus-within .paper-preview,
+.paper-cover:hover .paper-preview {
+  opacity: 1;
+  filter: none;
+}
+
+.paper-cover:hover::before,
+.paper-cover:focus-within::before {
+  transform: translateX(4%) rotate(9deg);
+}
+
+.paper-cover:hover::after,
+.paper-cover:focus-within::after {
+  transform: translateX(2%) rotate(4deg);
+}
+
+.paper-actions {
+  margin: 0.85rem 0 -0.6rem;
+  gap: 0 clamp(1rem, 2.2vw, 2rem);
+}
+
+.paper-actions a,
+.paper-actions button,
+.paper-citation button {
+  font: 400 0.875rem/1.4 var(--atelier-mono);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  padding: 0.6rem 0;
+  min-height: 2.6rem;
+  color: var(--paper-text);
+  transition: color 0.2s ease;
+}
+
+.paper-actions a,
+.paper-citation button,
+.paper-actions button[aria-expanded="true"] {
+  color: var(--atelier-bronze-bright);
+}
+
+.paper-actions a:hover,
+.paper-actions button:hover,
+.paper-citation button:hover {
+  color: var(--atelier-ivory);
+}
+
+.paper-actions svg,
+.paper-scholar svg {
+  transition: transform 0.22s ease;
+}
+
+.paper-actions a:hover svg,
+.paper-scholar:hover svg {
+  transform: translateY(-2px);
+}
+
+.paper-actions button[aria-expanded="true"] svg {
+  transform: rotate(45deg);
+}
+
+.paper-panel {
+  margin-top: 1.6rem;
+  padding-left: clamp(1rem, 2.1vw, 1.6rem);
+  border-left: 1px solid var(--atelier-bronze);
+  scroll-margin-top: 7rem;
+}
+
+.paper-abstract p {
+  font: 400 1.2rem/1.5 var(--atelier-serif);
+  margin: 0;
+}
+
+.paper-citation pre {
   margin: 0;
   padding: 0;
-  border: none;
-  color: var(--atelier-dim);
-}
-
-/* A venue with a colour but no URL renders its label inside a <div>, which is
-   block-level and would stack the brackets above and below it. */
-body.publications-page .atelier-publications .abbr abbr {
-  white-space: nowrap;
-}
-
-body.publications-page .atelier-publications .abbr abbr div,
-body.publications-page .atelier-publications .abbr abbr a {
-  display: inline;
-}
-
-body.publications-page .atelier-publications .abbr abbr::before {
-  content: "[";
-}
-
-body.publications-page .atelier-publications .abbr abbr::after {
-  content: "]";
-}
-
-body.publications-page .atelier-publications .preview {
-  max-width: 4.25rem;
-}
-
-body.publications-page .atelier-publications ol.bibliography li .title {
-  font-weight: 400;
-  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
-  line-height: 1.45;
-  margin-bottom: 0.6rem;
-}
-
-/* Mono throughout the card: at this width a serif line beside monospaced
- * metadata reads as two competing voices. */
-body.publications-page .atelier-publications ol.bibliography li .summary {
-  font-family: var(--atelier-mono);
-  font-size: 0.8125rem;
-  line-height: 1.65;
-  margin-top: 0.8rem;
-}
-
-body.publications-page .atelier-publications ol.bibliography li .links {
-  margin-top: auto;
-  padding-top: 1rem;
-  border-top: 1px solid var(--atelier-line);
-}
-
-body.publications-page .atelier-publications ol.bibliography li .links a.btn,
-html[data-theme="dark"] body.publications-page .atelier-publications ol.bibliography li .links a.btn {
-  padding: 0;
-  border: none;
-  border-bottom: 1px solid transparent;
-  color: var(--atelier-ash);
-}
-
-body.publications-page .atelier-publications ol.bibliography li .links a.btn:hover {
+  border: 0;
+  font: 400 0.82rem/1.6 var(--atelier-mono);
   color: var(--atelier-ivory);
-  border-bottom-color: var(--atelier-bronze);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: none;
 }
 
-/* Separators hang off the preceding link, so a wrapped row never opens with a
-   stray rule. */
-body.publications-page .atelier-publications ol.bibliography li .links a.btn:not(:last-child)::after {
-  content: "|";
-  margin-left: 0.7rem;
-  color: var(--atelier-line-strong);
+.paper-citation button {
+  margin: -0.5rem 0 0.4rem;
 }
 
-body.publications-page .atelier-publications ol.bibliography li .links {
-  gap: 0.35rem 0.7rem;
-}
+@media (max-width: 61.99em) {
+  .paper-archive {
+    --paper-gutter: 6.25rem;
+  }
 
-/* Panels open inside a narrow card, so they must not push it sideways. */
-body.publications-page .atelier-publications .bibtex.hidden,
-body.publications-page .atelier-publications .abstract.hidden {
-  overflow-x: auto;
+  .paper {
+    grid-template-columns: minmax(0, 1fr) 6.5rem;
+  }
+
+  .paper-actions {
+    column-gap: 1rem;
+  }
 }
 
 @media (max-width: 47.9em) {
-  body.publications-page .atelier-publications ol.bibliography > li > .row {
-    grid-template-columns: auto minmax(0, 1fr);
+  body.publications-page .post-title {
+    font-size: clamp(1.8rem, 9vw, 3.5rem);
   }
 
-  body.publications-page .atelier-publications .title {
-    padding-right: 3rem;
+  body.publications-page .ascii-field {
+    opacity: 0.33;
+  }
+
+  .paper-book {
+    width: 23vw;
+    stroke-width: 1.55;
+  }
+
+  .paper-index {
+    display: block;
+  }
+
+  .paper-index h2.bibliography {
+    padding-top: 1.65rem;
+    font-size: 1.7rem;
+  }
+
+  .paper-index ol.bibliography {
+    border-top: none;
+  }
+
+  .paper-index li {
+    padding: 1.75rem 0;
+  }
+
+  .paper-index li:first-child,
+  .paper-index li[hidden] + li {
+    padding-top: 1.2rem;
+  }
+
+  .paper {
+    padding: 0;
+    gap: 0 1rem;
+    grid-template-columns: minmax(0, 1fr) clamp(3.6rem, 16vw, 5rem);
+  }
+
+  .paper-cover {
+    grid-row: 1;
+    margin: 0.2rem 0.6rem 0 0;
+  }
+
+  .paper-heading h3 {
+    font-size: clamp(1.4rem, 4.9vw, 1.6rem);
+    line-height: 1.14;
+  }
+
+  .paper-venue {
+    font-size: 0.78rem;
+    column-gap: 0.6rem;
+  }
+
+  .paper-venue span {
+    font-size: 0.7rem;
+  }
+
+  .paper-info,
+  .paper-panel {
+    grid-column: 1 / -1;
+  }
+
+  .paper-info .paper-authors {
+    font-size: 0.8rem;
+  }
+
+  .paper-info .paper-summary,
+  .paper-abstract p {
+    font-size: 1.1rem;
+  }
+
+  .paper-filter {
+    gap: clamp(0.75rem, 5vw, 1.8rem);
+  }
+
+  .paper-tools {
+    font-size: clamp(0.75rem, 3.45vw, 0.875rem);
+  }
+
+  .paper-actions a,
+  .paper-actions button {
+    font-size: 0.8rem;
+    min-height: 2.75rem;
+  }
+
+  .paper-actions {
+    gap: 0 clamp(0.8rem, 4vw, 1.25rem);
+  }
+}
+
+@media (max-width: 35em) {
+  .paper-archive {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .paper-tools {
+    display: contents;
+  }
+
+  .paper-filter {
+    border-bottom: 1px solid var(--atelier-line-strong);
+  }
+
+  .paper-scholar {
+    order: 1;
+    align-self: flex-start;
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 22em) {
+  body.publications-page .navbar .navbar-brand {
+    font-size: 0.85rem;
+  }
+
+  .paper-actions {
+    gap: 0 0.75rem;
+  }
+
+  .paper-actions a,
+  .paper-actions button {
+    gap: 0.2em;
+    font-size: 0.75rem;
+  }
+
+  .paper-actions svg {
+    width: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-archive *,
+  .paper-archive *::before,
+  .paper-archive *::after {
+    transition: none;
   }
 }

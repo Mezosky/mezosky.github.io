@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: default
 permalink: /publications/
 title: Publications
 description: Research papers and academic work by Ignacio M. De la Jara.
@@ -11,18 +11,25 @@ nav: true
 nav_order: 2
 ---
 
-<!-- _pages/publications.md -->
+<header class="post-header">
+  <h1 class="post-title" data-scramble>{{ page.title }}</h1>
+  {% include atelier/book.liquid %}
+</header>
 
-<p class="atelier-lede" data-scramble>
-  Research papers and academic work by Ignacio M. De la Jara. Grouped by year, newest first.
-  <strong>Abs</strong> opens the abstract, <strong>Cite</strong> opens ready-to-copy BibTeX, and
-  hosted PDF backups are linked where they exist.
-</p>
-
-<div class="publications atelier-publications">
-
-{% bibliography %}
-
+<div class="paper-archive">
+  <div class="paper-tools">
+    <div class="paper-filter" role="group" aria-label="Filter publications" hidden>
+      <button type="button" data-kind="all" aria-pressed="true">All<span></span></button>
+      <button type="button" data-kind="conference" aria-pressed="false">Conferences<span></span></button>
+      <button type="button" data-kind="preprint" aria-pressed="false">Preprints<span></span></button>
+    </div>
+    {% if site.scholar_userid %}
+      <a class="paper-scholar" href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar {% include atelier/paper-icon.liquid icon="external" %}</a>
+    {% endif %}
+  </div>
+  <div class="paper-index">
+    {% bibliography --template paper %}
+  </div>
 </div>
 
 {% include atelier/ornament.liquid %}

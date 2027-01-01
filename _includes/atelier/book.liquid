@@ -1,0 +1,20 @@
+{% comment %}Each page pivots along the fold at x=132. Mirror the left half at the spine.{% endcomment %}
+<svg class="paper-book" viewBox="0 0 264 112" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+  <defs>
+    <g id="folio">
+      <path d="M132 99 Q124 89 112 96 L6 76 L35 39 L132 58" stroke-width="1.5"/>
+      <path d="M132 97 Q124 87 112 93 L10 74 L38 39"/>
+      {% for leaf in (0..7) %}
+        <g class="paper-leaf" style="--angle: {{ leaf | times: 2.2 }}deg">
+          <path d="M132 93 C108 72 87 92 14 69 L42 33 C96 53 106 31 132 53Z" fill="var(--atelier-deep)"/>
+          {% if forloop.last %}
+            <path d="M48 44 Q79 54 102 49 M44 49 Q82 61 115 55 M40 54 Q81 67 111 61 M36 59 Q71 71 103 67 M32 64 Q54 72 81 73" opacity=".5" stroke-width=".8"/>
+          {% endif %}
+        </g>
+      {% endfor %}
+    </g>
+  </defs>
+  <use href="#folio"/>
+  <use href="#folio" transform="translate(264 0) scale(-1 1)"/>
+  <path d="M122 95 Q132 105 142 95 M124 92 Q132 99 140 92"/>
+</svg>

@@ -1,0 +1,125 @@
+---
+---
+{% comment %}Archive presentation of a Jekyll Scholar entry. Home uses the compact bib template.{% endcomment %}
+{% assign kind = entry.type %}
+{% if entry.abbr == 'arXiv' %}
+  {% assign kind = 'preprint' %}
+{% elsif entry.type == 'inproceedings' %}
+  {% assign kind = 'conference' %}
+{% endif %}
+{% assign pdf = entry.pdf %}
+{% if pdf %}
+  {% unless pdf contains '://' %}
+    {% assign pdf = entry.pdf | prepend: '/assets/pdf/' | relative_url %}
+  {% endunless %}
+{% endif %}
+{% assign preprint = null %}
+{% if entry.arxiv %}
+  {% assign preprint = entry.arxiv | prepend: 'https://arxiv.org/abs/' %}
+{% endif %}
+{% assign paper_url = pdf | default: preprint | default: entry.url | default: entry.website %}
+{% assign venue = site.data.venues[entry.abbr] %}
+<section class="paper" id="{{ entry.key }}" data-paper="{{ kind }}" aria-labelledby="{{ entry.key }}-title">
+  <div class="paper-heading">
+    <div class="paper-venue">
+      {% if venue.url %}
+        <a href="{{ venue.url }}" title="{{ entry.booktitle | escape }}">{{ entry.abbr }}</a>
+      {% elsif kind == 'preprint' %}
+        arXiv preprint
+      {% else %}
+        {{ entry.abbr | default: entry.journal | default: entry.booktitle }}
+      {% endif %}
+      {% if entry.note -%}
+        <span>{{ entry.note }}</span>
+      {%- endif %}
+    </div>
+    <h3 id="{{ entry.key }}-title">
+      {% if paper_url %}
+        <a href="{{ paper_url }}">{{ entry.title }}</a>
+      {% else %}
+        {{ entry.title }}
+      {% endif %}
+    </h3>
+  </div>
+  {% if entry.preview %}
+    {% assign image_path = entry.preview %}
+    {% unless entry.preview contains '://' %}
+      {% assign image_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
+    {% endunless %}
+    <div class="paper-cover">
+      {% include figure.liquid path=image_path sizes="(max-width: 47.9em) 74px, 136px" class="paper-preview" zoomable=true alt=entry.title %}
+      <button type="button" aria-label="Enlarge first page of {{ entry.title | escape }}">{% include atelier/paper-icon.liquid icon="zoom" %}</button>
+    </div>
+  {% endif %}
+  <div class="paper-info">
+    <p class="paper-authors">
+      {% for author in entry.author_array %}
+        {%- assign surname = author.prefix | append: ' ' | append: author.last | strip -%}
+        {%- assign surname_key = surname | downcase | remove_accents -%}
+        {%- assign coauthor_url = null -%}
+        {%- for coauthor in site.data.coauthors[surname_key] -%}
+          {%- if coauthor.firstname contains author.first -%}
+            {%- assign coauthor_url = coauthor.url -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- unless forloop.first %}, {% endunless -%}
+        {%- if site.scholar.last_name contains surname and site.scholar.first_name contains author.first -%}
+          <em>
+            {{- author.first }}
+            {{ surname -}}
+          </em>
+        {%- elsif coauthor_url -%}
+          <a href="{{ coauthor_url }}">
+            {{- author.first }}
+            {{ surname -}}
+          </a>
+        {%- else -%}
+          {{- author.first }}
+          {{ surname -}}
+        {%- endif -%}
+      {% endfor %}
+    </p>
+    {% if entry.summary %}
+      <p class="paper-summary">{{ entry.summary }}</p>
+    {% endif %}
+    <div class="paper-actions">
+      {% if pdf %}
+        <a href="{{ pdf }}">{% include atelier/paper-icon.liquid icon="paper" %}PDF</a>
+      {% endif %}
+      {% if preprint %}
+        <a href="{{ preprint }}">arXiv {% include atelier/paper-icon.liquid icon="external" %}</a>
+      {% endif %}
+      {% if entry.website %}
+        <a href="{{ entry.website }}" data-no-page-transition>Project {% include atelier/paper-icon.liquid icon="external" %}</a>
+      {% endif %}
+      {% if entry.code %}
+        <a href="{{ entry.code }}">{% include atelier/paper-icon.liquid icon="code" %}Code</a>
+      {% endif %}
+      {% if entry.abstract %}
+        <button type="button" aria-expanded="false" aria-controls="{{ entry.key }}-abstract">
+          Abstract {% include atelier/paper-icon.liquid icon="plus" %}
+        </button>
+      {% endif %}
+      {% if entry.bibtex_show %}
+        <button type="button" aria-expanded="false" aria-controls="{{ entry.key }}-cite">
+          Cite {% include atelier/paper-icon.liquid icon="plus" %}
+        </button>
+      {% endif %}
+    </div>
+  </div>
+  {% if entry.abstract %}
+    <div class="paper-panel paper-abstract" id="{{ entry.key }}-abstract" hidden>
+      <p>{{ entry.abstract }}</p>
+    </div>
+  {% endif %}
+  {% if entry.bibtex_show %}
+    <div class="paper-panel paper-citation" id="{{ entry.key }}-cite" hidden>
+      <button type="button" data-copy-bib>
+        {% include atelier/paper-icon.liquid icon="copy" -%}
+        <span aria-live="polite">Copy BibTeX</span>
+      </button>
+      <pre>{{ entry.bibtex | hideCustomBibtex | strip | escape }}</pre>
+    </div>
+  {% endif %}
+</section>

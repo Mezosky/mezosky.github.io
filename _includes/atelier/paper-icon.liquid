@@ -1,0 +1,28 @@
+<svg
+  aria-hidden="true"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {% case include.icon %}
+    {% when 'paper' %}
+      <path d="M14 2.5H5v19h14V8z M14 2.5V8h5 M8.5 12h7 M8.5 16h5"/>
+    {% when 'external' %}
+      <path d="M5 19 19 5M6.5 5H19v12.5"/>
+    {% when 'code' %}
+      <path d="m7 6-5.5 6L7 18m10-12 5.5 6-5.5 6m-3-15-4 18"/>
+    {% when 'plus' %}
+      <path d="M4 12h16M12 4v16"/>
+    {% when 'copy' %}
+      <rect x="8" y="8" width="12" height="13" rx="1.5"/>
+      <path d="M15.5 5V3H4v12h1.5"/>
+    {% when 'zoom' %}
+      <circle cx="10.5" cy="10.5" r="7"/>
+      <path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/>
+  {% endcase %}
+</svg>
