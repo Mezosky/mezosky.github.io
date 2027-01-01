@@ -399,7 +399,7 @@
   }
 }
 
-/* Shared by the quick demo and the Figure Q.1 layer viewer. */
+/* Signed map legend in the Figure Q.1 layer viewer. */
 .direction-key span:first-child {
   color: #76ead3;
 }

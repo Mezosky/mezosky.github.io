@@ -210,13 +210,6 @@ body > #header .header-bar {
   transition: 200ms ease;
 }
 
-.dropdown-menu .divider {
-  height: 1px;
-  margin: 0px 0px;
-  overflow: hidden;
-  background-color: rgba(93, 92, 82, 0.5);
-}
-
 .dropdown-menu > .disabled > a,
 .dropdown-menu > .disabled > a:hover,
 .dropdown-menu > .disabled > a:focus {
@@ -380,14 +373,6 @@ div.panel,
   margin-bottom: 14px;
   border: 0;
   box-shadow: none;
-}
-
-div.panel > .panel-heading {
-  font-size: 14pt;
-  color: #f8f8f0;
-  background: #2f2f2f;
-  background-color: #2f2f2f;
-  border: 0;
 }
 
 .modal .modal-dialog {
