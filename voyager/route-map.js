@@ -128,7 +128,7 @@
     });
   });
   select(1, 0);
-  map.dataset.ready = "true";
+  document.querySelector(".figure-guide").hidden = false;
   map.hidden = document.querySelector(".route-help").hidden = false;
   if ("IntersectionObserver" in window) {
     const reveal = new IntersectionObserver(

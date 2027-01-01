@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="wc-scale.css?v=wacv27-1" />
     <script src="wc-scale.js?v=wacv27-1" defer></script>
     <link rel="stylesheet" href="layer-case.css?v=plots-1" />
-    <script src="web-story.js?v=wacv27-1" defer></script>
+    <script src="web-story.js?v=contact-2" defer></script>
     <script src="blur-map.js?v=plots-1" defer></script>
     <script src="layer-case.js?v=plots-1" defer></script>
     <link rel="stylesheet" href="bird-finale.css?v=wacv27-1" />
@@ -44,10 +44,10 @@
     <script src="webcontex.js?v=rose-1" defer></script>
     <link rel="stylesheet" href="voyager.css?v=plots-1" />
     <link rel="stylesheet" href="route-map.css?v=profiles-1" />
-    <link rel="stylesheet" href="gallery.css?v=profiles-1" />
-    <link rel="stylesheet" href="research-plots.css?v=plots-1" />
-    <script src="research-plots.js?v=plots-1" defer></script>
-    <script src="gallery.js?v=plots-1" defer></script>
+    <link rel="stylesheet" href="gallery.css?v=contact-2" />
+    <link rel="stylesheet" href="research-plots.css?v=contact-2" />
+    <script src="research-plots.js?v=contact-2" defer></script>
+    <script src="gallery.js?v=contact-2" defer></script>
     <link rel="stylesheet" href="probe.css?v=plots-1" />
     <script src="probe.js?v=plots-1" defer></script>
   </head>
@@ -477,6 +477,7 @@
             </p>
           </div>
         </details>
+        <a class="route-jump" href="#routed-examples">Explore 12 more photos by layer ↓</a>
       </section>
 
       <section class="method-field" id="method" aria-labelledby="method-title">
@@ -1712,16 +1713,9 @@
           </div>
           <div class="ctx-section" data-ui>
             <div class="ctx-example">
-              <figure class="ctx-daisy">
-                <img src="assets/pairs/0-id.webp" width="360" height="242" alt="A yellow daisy from the ImageNet validation set." loading="lazy" />
-                <figcaption>ImageNet <span>Known class · Daisy</span></figcaption>
-              </figure>
               <div class="ctx-wordnet">
                 <h3>Why search for a rose?</h3>
-                <p>
-                  ImageNet knows the <b>daisy</b>. WordNet helps us exclude names that describe the same flower, a broader group or a more specific
-                  type.
-                </p>
+                <p>ImageNet includes the <b>daisy</b>. We use WordNet to exclude its synonyms, broader groups and more specific types.</p>
                 <dl>
                   <div>
                     <dt>Flower</dt>
@@ -1748,55 +1742,79 @@
                   </p>
                 </details>
               </div>
+              <section aria-labelledby="rose-title" class="rose-study" id="gallery">
+                <h3 id="rose-title">One search, three results</h3>
+                <p>“Rose photo” returned a rose, a rose window and a rose-ringed parakeet. All three serve as proxy outliers.</p>
+                <div class="retrieval-strip">
+                  <div class="retrieval-source">
+                    <strong>ImageNet</strong>
+                    <figure class="ctx-daisy">
+                      <img
+                        src="assets/pairs/0-id.webp"
+                        width="360"
+                        height="242"
+                        alt="A yellow daisy from the ImageNet validation set."
+                        loading="lazy"
+                      />
+                      <figcaption>Daisy<small>ImageNet · Known class</small></figcaption>
+                    </figure>
+                  </div>
+                  <div class="retrieval-results">
+                    <strong>WebContEX</strong>
+                    <div class="rose-images">
+                      <figure>
+                        <img loading="lazy" width="540" height="336" src="assets/rose0.webp" alt="A close-up of a red rose." />
+                        <figcaption>
+                          Rose<small
+                            ><a href="https://commons.wikimedia.org/wiki/File:Rose_Photo_By_Ashuti_Pandey.jpg">Ashuti Pandey</a> ·
+                            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped</small
+                          >
+                        </figcaption>
+                      </figure>
+                      <figure>
+                        <img
+                          loading="lazy"
+                          width="540"
+                          height="336"
+                          src="assets/rose1.webp"
+                          alt="Stained glass in the south rose window of Chartres Cathedral."
+                        />
+                        <figcaption>
+                          Window<small
+                            ><a href="https://commons.wikimedia.org/wiki/File:South_rose_window_of_Chartres_Cathedral.jpg"
+                              >Ludwig Schneider / Wikimedia</a
+                            >
+                            · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · cropped</small
+                          >
+                        </figcaption>
+                      </figure>
+                      <figure>
+                        <img
+                          loading="lazy"
+                          width="540"
+                          height="336"
+                          src="assets/rose2.webp"
+                          alt="A green rose-ringed parakeet perched on a branch."
+                        />
+                        <figcaption>
+                          Parakeet<small
+                            ><a
+                              href="https://commons.wikimedia.org/wiki/File:036_Rose-ringed_parakeet_in_Keoladeo_National_Park_Photo_by_Giles_Laurent.jpg"
+                              >Giles Laurent</a
+                            >
+                            · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped</small
+                          >
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </div>
+              </section>
             </div>
-            <section aria-labelledby="rose-title" class="rose-study" id="gallery">
-              <h3 id="rose-title">One search, three kinds of rose</h3>
-              <p>
-                Searching Wikimedia Commons for “rose photo” returned a flower, a window and a bird. All three provide weak outlier supervision. The
-                router never learns a class called “rose”.
-              </p>
-              <div class="rose-images">
-                <figure>
-                  <img loading="lazy" width="540" height="336" src="assets/rose0.webp" alt="A close-up of a red rose." />
-                  <figcaption>
-                    A red rose<small
-                      ><a href="https://commons.wikimedia.org/wiki/File:Rose_Photo_By_Ashuti_Pandey.jpg">Ashuti Pandey</a> ·
-                      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped</small
-                    >
-                  </figcaption>
-                </figure>
-                <figure>
-                  <img
-                    loading="lazy"
-                    width="540"
-                    height="336"
-                    src="assets/rose1.webp"
-                    alt="Stained glass in the south rose window of Chartres Cathedral."
-                  />
-                  <figcaption>
-                    A rose window<small
-                      ><a href="https://commons.wikimedia.org/wiki/File:South_rose_window_of_Chartres_Cathedral.jpg">Ludwig Schneider / Wikimedia</a>
-                      · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · cropped</small
-                    >
-                  </figcaption>
-                </figure>
-                <figure>
-                  <img loading="lazy" width="540" height="336" src="assets/rose2.webp" alt="A green rose-ringed parakeet perched on a branch." />
-                  <figcaption>
-                    A rose-ringed parakeet<small
-                      ><a href="https://commons.wikimedia.org/wiki/File:036_Rose-ringed_parakeet_in_Keoladeo_National_Park_Photo_by_Giles_Laurent.jpg"
-                        >Giles Laurent</a
-                      >
-                      · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped</small
-                    >
-                  </figcaption>
-                </figure>
-              </div>
-            </section>
             <section class="wc-space" id="webcontex-umap" aria-labelledby="wc-space-title">
               <h3 id="wc-space-title">Where do the new images land?</h3>
               <p class="wc-space-intro">
-                The orange points extend beyond the blue clusters. Select a plot to see one of 22 web images alongside its closest ImageNet match.
+                Select a point to compare a retrieved image with its closest ImageNet match. The orange points extend beyond the blue clusters.
               </p>
               <div class="wc-space-plots" hidden>
                 <figure>
@@ -1844,8 +1862,8 @@
               </div>
               <section class="wc-examples" hidden aria-labelledby="wc-pair-title">
                 <div class="wc-pair-copy">
-                  <h5 id="wc-pair-title">Which images are close in CLIP?</h5>
-                  <p>Each marked pair links a web image to its closest match among 50,000 ImageNet images.</p>
+                  <h5 id="wc-pair-title">Closest matches in CLIP</h5>
+
                   <div class="wc-pair-nav">
                     <button type="button" aria-label="Previous image pair" id="wc-previous">←</button>
                     <span id="wc-pair-index">Pair 1 of 22</span>
@@ -1860,7 +1878,7 @@
                     <figcaption><b id="wc-id-label">Daisy</b><small id="wc-id-source"></small></figcaption>
                   </figure>
                   <figure>
-                    <strong>WebContEX · Proxy OOD</strong>
+                    <strong>WebContEX · OOD</strong>
                     <div><img id="wc-web-image" loading="lazy" src="assets/pairs/0-web.webp" alt="Red rose" width="340" height="220" /></div>
                     <figcaption><b id="wc-web-label">Red rose</b><small id="wc-credit"></small></figcaption>
                   </figure>
@@ -1992,8 +2010,8 @@
                 image-level disjointness from every evaluation dataset.
               </p>
               <div class="ctx-gallery-heading">
-                <h4>Retrieved context from the paper</h4>
-                <p>Examples from Figure C.1, used for router supervision.</p>
+                <h4>More retrievals</h4>
+                <p>Figure C.1</p>
               </div>
               <div class="ctx-gallery">
                 <img
@@ -2169,22 +2187,18 @@
             <h2 id="evidence-title">Which layers does Voyager choose?</h2>
             <p>
               All five routers favor layers 3–7 for ImageNet and 1–3 for DTD textures. For iNaturalist, they combine early layers with layers 8 and
-              10.
+              10. <a class="route-jump" href="#routed-examples">Compare routes across 12 photos ↓</a>
             </p>
           </div>
-          <div id="routed-examples"></div>
           <div id="sparse-experts"></div>
           <div class="evidence-layout" id="layer-use">
-            <div class="figure-guide">
+            <div class="figure-guide" hidden>
               <div class="evidence-index" role="group" aria-label="Research figure selector">
                 <button type="button" class="chosen" data-figure="routes" aria-controls="route-map" aria-pressed="true">
                   Layer use<span>Compare five datasets</span>
                 </button>
                 <button type="button" data-figure="sparsity" aria-controls="sparse-plot" aria-pressed="false">
                   Sparse experts<span>How many layers help?</span>
-                </button>
-                <button type="button" data-figure="evidence" aria-controls="photo-routes" aria-pressed="false">
-                  Routed examples<span>Follow individual images</span>
                 </button>
               </div>
               <div class="route-help" data-guide="routes" hidden>
@@ -2196,15 +2210,6 @@
                 </p>
                 <p>To see how much a layer contributes to a single decision, <a class="route-try" href="demo/">try the demo</a>.</p>
                 <a href="assets/manuscript.pdf#page=8">See the figure in the paper ↗</a>
-              </div>
-              <div class="route-help" data-guide="evidence" hidden>
-                <h3>From dataset to photo</h3>
-                <p>Bars show how often the five routers select each layer across the dataset. Orange outlines mark the three most selected layers.</p>
-                <p>
-                  Each curve shows how many routers select each layer for one photo. We drew three photos at random per dataset. Layer 12 always
-                  participates, so we omit it.
-                </p>
-                <a href="assets/manuscript.pdf#page=26">Figure Q.1 in the paper ↗</a>
               </div>
               <div class="route-help" data-guide="sparsity" hidden>
                 <h3>What if we pick at random?</h3>
@@ -2279,94 +2284,6 @@
                 }
               </script>
             </figure>
-            <figure class="research-plot" id="photo-routes" hidden aria-label="Layer selection for the full dataset and three individual photos">
-              <div class="plot-sets" role="group" aria-label="Choose an out-of-distribution dataset"></div>
-              <div class="scan-area">
-                <div class="scan-row scan-axis">
-                  <strong>Layer <span></span></strong>
-                  <div class="scan-keys" role="group" aria-label="Inspect auxiliary layer"></div>
-                </div>
-                <div class="scan-row scan-all">
-                  <div class="scan-label"><span>All photos</span><strong></strong></div>
-                  <div class="scan-graph"></div>
-                </div>
-                <div class="scan-row scan-photo">
-                  <div class="scan-label">
-                    <figure>
-                      <img loading="lazy" width="145" height="145" alt="Veined leaves" src="assets/routes/dtd-1.png" />
-                      <figcaption>Veined leaves</figcaption>
-                    </figure>
-                    <strong></strong>
-                  </div>
-                  <div class="scan-graph"></div>
-                </div>
-                <div class="scan-row scan-photo">
-                  <div class="scan-label">
-                    <figure>
-                      <img loading="lazy" width="145" height="145" alt="Iridescent crystals" src="assets/routes/dtd-2.png" />
-                      <figcaption>Iridescent crystals</figcaption>
-                    </figure>
-                    <strong></strong>
-                  </div>
-                  <div class="scan-graph"></div>
-                </div>
-                <div class="scan-row scan-photo">
-                  <div class="scan-label">
-                    <figure>
-                      <img loading="lazy" width="145" height="145" alt="Sheer curtains" src="assets/routes/dtd-3.png" />
-                      <figcaption>Sheer curtains</figcaption>
-                    </figure>
-                    <strong></strong>
-                  </div>
-                  <div class="scan-graph"></div>
-                </div>
-              </div>
-              <figcaption><strong></strong><span>Select a layer to compare router counts. Tap any photo to enlarge it.</span></figcaption>
-              <script type="application/json" id="photo-routes-data">
-                [
-                  {
-                    "name": "DTD",
-                    "n": 5640,
-                    "photos": [
-                      { "name": "Veined leaves", "counts": [4, 4, 0, 0, 0, 0, 0, 0, 1, 0, 3] },
-                      { "name": "Iridescent crystals", "counts": [3, 3, 2, 1, 0, 0, 1, 1, 1, 1, 3] },
-                      { "name": "Sheer curtains", "counts": [1, 1, 2, 0, 0, 1, 1, 0, 1, 2, 4] }
-                    ],
-                    "insight": "Four routers pick layer 1 for the leaves. Only one picks it for the curtains."
-                  },
-                  {
-                    "name": "iNaturalist",
-                    "n": 10000,
-                    "photos": [
-                      { "name": "Purple wildflower", "counts": [3, 5, 3, 0, 1, 0, 0, 0, 3, 4, 2] },
-                      { "name": "Red berries", "counts": [4, 0, 2, 0, 0, 3, 0, 2, 5, 4, 0] },
-                      { "name": "Flowering shrubs", "counts": [3, 0, 4, 0, 0, 0, 0, 3, 4, 5, 1] }
-                    ],
-                    "insight": "All five routers pick layer 2 for the wildflower. None pick it for the berries or shrubs."
-                  },
-                  {
-                    "name": "Places",
-                    "n": 10000,
-                    "photos": [
-                      { "name": "Canyon", "counts": [5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] },
-                      { "name": "Red badlands", "counts": [1, 2, 4, 0, 0, 0, 0, 0, 0, 0, 2] },
-                      { "name": "Bird over the shore", "counts": [5, 1, 0, 0, 0, 2, 0, 0, 3, 3, 3] }
-                    ],
-                    "insight": "Layer 1 appears in all five routes for the canyon and shore, but only one for the badlands."
-                  },
-                  {
-                    "name": "SUN",
-                    "n": 10000,
-                    "photos": [
-                      { "name": "Woodland pond", "counts": [2, 0, 0, 0, 0, 0, 0, 1, 2, 1, 2] },
-                      { "name": "Rocky stream", "counts": [1, 0, 0, 0, 0, 0, 0, 1, 2, 3, 3] },
-                      { "name": "Ski slope", "counts": [4, 0, 1, 2, 2, 2, 2, 2, 1, 1, 0] }
-                    ],
-                    "insight": "Four routers pick layer 1 for the ski slope. The stream draws more votes at layers 10 and 11."
-                  }
-                ]
-              </script>
-            </figure>
             <figure class="research-plot" id="sparse-plot" hidden aria-label="Random selection compared with the last layer on CLIP ViT-B/32">
               <h3>Random layer selection</h3>
               <div class="sparse-legend"><span>Random subset</span><span>Last layer alone</span></div>
@@ -2405,47 +2322,438 @@
               </script>
             </figure>
             <noscript
-              ><figure class="evidence-frame">
-                <a id="figure-link" href="assets/routes.webp" aria-label="Open the selected research figure at full resolution"
-                  ><img
-                    id="evidence-image"
-                    src="assets/routes.webp"
-                    width="1900"
-                    height="1000"
-                    alt="Paper figure showing Voyager’s distribution of selected layers."
-                    loading="lazy"
-                /></a>
-                <figcaption id="evidence-caption" aria-live="polite">
-                  Voyager favors middle layers for ImageNet and earlier layers for textures. The lower panel compares each layer with the average for
-                  that dataset and router, so choosing more layers does not inflate the comparison.
-                </figcaption>
-              </figure></noscript
+              ><div class="route-tables">
+                <div class="route-table-wrap">
+                  <table>
+                    <caption>
+                      Layer selection (%)
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Dataset</th>
+                        <th scope="col">1</th>
+                        <th scope="col">2</th>
+                        <th scope="col">3</th>
+                        <th scope="col">4</th>
+                        <th scope="col">5</th>
+                        <th scope="col">6</th>
+                        <th scope="col">7</th>
+                        <th scope="col">8</th>
+                        <th scope="col">9</th>
+                        <th scope="col">10</th>
+                        <th scope="col">11</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">ImageNet-1K ID</th>
+                        <td>44.56</td>
+                        <td>50.41</td>
+                        <td>59.41</td>
+                        <td>56.74</td>
+                        <td>54.12</td>
+                        <td>50.61</td>
+                        <td>52.01</td>
+                        <td>41.0</td>
+                        <td>26.13</td>
+                        <td>24.44</td>
+                        <td>20.25</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">iNaturalist</th>
+                        <td>65.93</td>
+                        <td>51.72</td>
+                        <td>50.41</td>
+                        <td>6.97</td>
+                        <td>10.2</td>
+                        <td>7.56</td>
+                        <td>14.69</td>
+                        <td>58.41</td>
+                        <td>42.34</td>
+                        <td>57.66</td>
+                        <td>16.03</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Places</th>
+                        <td>57.56</td>
+                        <td>23.73</td>
+                        <td>26.74</td>
+                        <td>12.61</td>
+                        <td>18.45</td>
+                        <td>35.53</td>
+                        <td>24.03</td>
+                        <td>18.68</td>
+                        <td>27.75</td>
+                        <td>31.74</td>
+                        <td>38.95</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">SUN</th>
+                        <td>51.44</td>
+                        <td>31.86</td>
+                        <td>31.02</td>
+                        <td>23.37</td>
+                        <td>25.31</td>
+                        <td>33.67</td>
+                        <td>28.55</td>
+                        <td>24.79</td>
+                        <td>33.83</td>
+                        <td>37.8</td>
+                        <td>38.54</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">DTD</th>
+                        <td>50.11</td>
+                        <td>42.26</td>
+                        <td>32.43</td>
+                        <td>11.13</td>
+                        <td>12.28</td>
+                        <td>14.72</td>
+                        <td>14.84</td>
+                        <td>13.49</td>
+                        <td>10.91</td>
+                        <td>23.34</td>
+                        <td>32.16</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="route-table-wrap">
+                  <table>
+                    <caption>
+                      Difference from the dataset mean (percentage points)
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Dataset</th>
+                        <th scope="col">1</th>
+                        <th scope="col">2</th>
+                        <th scope="col">3</th>
+                        <th scope="col">4</th>
+                        <th scope="col">5</th>
+                        <th scope="col">6</th>
+                        <th scope="col">7</th>
+                        <th scope="col">8</th>
+                        <th scope="col">9</th>
+                        <th scope="col">10</th>
+                        <th scope="col">11</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">ImageNet-1K ID</th>
+                        <td>0.95</td>
+                        <td>6.8</td>
+                        <td>15.8</td>
+                        <td>13.13</td>
+                        <td>10.52</td>
+                        <td>7.0</td>
+                        <td>8.41</td>
+                        <td>-2.61</td>
+                        <td>-17.48</td>
+                        <td>-19.16</td>
+                        <td>-23.36</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">iNaturalist</th>
+                        <td>31.21</td>
+                        <td>17.0</td>
+                        <td>15.69</td>
+                        <td>-27.75</td>
+                        <td>-24.52</td>
+                        <td>-27.16</td>
+                        <td>-20.03</td>
+                        <td>23.69</td>
+                        <td>7.62</td>
+                        <td>22.94</td>
+                        <td>-18.69</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Places</th>
+                        <td>28.85</td>
+                        <td>-4.97</td>
+                        <td>-1.97</td>
+                        <td>-16.1</td>
+                        <td>-10.25</td>
+                        <td>6.83</td>
+                        <td>-4.67</td>
+                        <td>-10.03</td>
+                        <td>-0.96</td>
+                        <td>3.04</td>
+                        <td>10.24</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">SUN</th>
+                        <td>18.69</td>
+                        <td>-0.88</td>
+                        <td>-1.73</td>
+                        <td>-9.37</td>
+                        <td>-7.44</td>
+                        <td>0.92</td>
+                        <td>-4.19</td>
+                        <td>-7.96</td>
+                        <td>1.09</td>
+                        <td>5.06</td>
+                        <td>5.8</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">DTD</th>
+                        <td>26.69</td>
+                        <td>18.83</td>
+                        <td>9.01</td>
+                        <td>-12.3</td>
+                        <td>-11.14</td>
+                        <td>-8.7</td>
+                        <td>-8.58</td>
+                        <td>-9.94</td>
+                        <td>-12.51</td>
+                        <td>-0.08</td>
+                        <td>8.73</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="route-table-wrap">
+                  <table>
+                    <caption>
+                      Random subsets · CLIP ViT-B/32, mean ± standard deviation
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Layer limit</th>
+                        <th scope="col">AUROC (%)</th>
+                        <th scope="col">FPR@95 (%)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">1</th>
+                        <td>89.87 ± 0.00</td>
+                        <td>45.61 ± 0.00</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">2</th>
+                        <td>90.23 ± 0.03</td>
+                        <td>42.36 ± 0.07</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">3</th>
+                        <td>90.78 ± 0.02</td>
+                        <td>39.93 ± 0.22</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">4</th>
+                        <td>91.26 ± 0.06</td>
+                        <td>37.77 ± 0.12</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">5</th>
+                        <td>91.55 ± 0.02</td>
+                        <td>36.33 ± 0.16</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">6</th>
+                        <td>91.75 ± 0.02</td>
+                        <td>35.16 ± 0.16</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">7</th>
+                        <td>91.84 ± 0.02</td>
+                        <td>34.48 ± 0.09</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">8</th>
+                        <td>91.84 ± 0.03</td>
+                        <td>34.27 ± 0.29</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">9</th>
+                        <td>91.85 ± 0.04</td>
+                        <td>33.89 ± 0.15</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">10</th>
+                        <td>91.82 ± 0.05</td>
+                        <td>33.97 ± 0.12</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">11</th>
+                        <td>91.85 ± 0.04</td>
+                        <td>33.95 ± 0.11</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div></noscript
             >
           </div>
-          <noscript
-            ><div class="fallback-figures">
-              <figure>
-                <img
-                  src="assets/sparsity.webp"
-                  width="1900"
-                  height="1000"
-                  alt="Random layer selection on CLIP ViT-B/32 reduces FPR@95 from 45.61% to 33.89% at a limit of nine layers."
-                  loading="lazy"
-                />
-                <figcaption>Random selection versus the last layer, averaged over five runs.</figcaption>
-              </figure>
-              <figure>
-                <img
-                  src="assets/evidence.webp"
-                  width="1900"
-                  height="1000"
-                  alt="Four OOD datasets with layer selection rates and three randomly sampled photos each."
-                  loading="lazy"
-                />
-                <figcaption>Each curve shows the fraction of routers selecting each layer for one photo.</figcaption>
-              </figure>
-            </div></noscript
-          >
+          <section id="routed-examples" aria-labelledby="photo-routes-title">
+            <header class="route-lead">
+              <div>
+                <h3 id="photo-routes-title">How routes vary by photo</h3>
+                <p>Each dataset shows three randomly chosen photos.</p>
+              </div>
+              <div class="route-scrub" hidden>
+                <label for="route-depth">Layer <output for="route-depth" id="route-number">1</output></label>
+                <div class="route-track">
+                  <button type="button" aria-label="Previous layer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7" /></svg>
+                  </button>
+                  <input
+                    id="route-depth"
+                    aria-label="Auxiliary layer"
+                    type="range"
+                    min="1"
+                    max="11"
+                    value="1"
+                    step="1"
+                    aria-describedby="route-legend"
+                  />
+                  <button type="button" aria-label="Next layer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l7 7-7 7" /></svg>
+                  </button>
+                </div>
+              </div>
+            </header>
+            <div id="photo-routes" class="research-plot">
+              <div class="plot-sets" role="group" aria-label="Choose a dataset" hidden></div>
+              <div class="route-grid">
+                <section class="route-set" aria-label="DTD">
+                  <h4>DTD</h4>
+                  <div class="route-mean"><span>5,640 photos</span><strong></strong></div>
+                  <div class="scan-all">
+                    <div class="scan-graph"></div>
+                    <div class="route-ticks" aria-hidden="true"></div>
+                  </div>
+                  <div class="scan-photo">
+                    <figure>
+                      <img src="assets/routes/dtd-1.png" width="145" height="145" alt="Veined leaves" loading="lazy" />
+                      <figcaption>Veined leaves</figcaption>
+                    </figure>
+                    <div class="scan-graph"><span class="route-counts">4 4 0 0 0 0 0 0 1 0 3</span></div>
+                    <strong></strong>
+                  </div>
+                  <div class="scan-photo">
+                    <figure>
+                      <img src="assets/routes/dtd-2.png" width="145" height="145" alt="Iridescent crystals" loading="lazy" />
+                      <figcaption>Iridescent crystals</figcaption>
+                    </figure>
+                    <div class="scan-graph"><span class="route-counts">3 3 2 1 0 0 1 1 1 1 3</span></div>
+                    <strong></strong>
+                  </div>
+                  <div class="scan-photo">
+                    <figure>
+                      <img src="assets/routes/dtd-3.png" width="145" height="145" alt="Sheer curtains" loading="lazy" />
+                      <figcaption>Sheer curtains</figcaption>
+                    </figure>
+                    <div class="scan-graph"><span class="route-counts">1 1 2 0 0 1 1 0 1 2 4</span></div>
+                    <strong></strong>
+                  </div>
+                </section>
+                <section class="route-set" aria-label="iNaturalist">
+                  <h4>iNaturalist</h4>
+                  <div class="route-mean"><span>10,000 photos</span><strong></strong></div>
+                  <div class="scan-all">
+                    <div class="scan-graph"></div>
+                    <div class="route-ticks" aria-hidden="true"></div>
+                  </div>
+                  <div class="scan-photo">
+                    <figure>
+                      <img src="assets/routes/inaturalist-1.png" width="145" height="145" alt="Purple wildflower" loading="lazy" />
+                      <figcaption>Purple wildflower</figcaption>
+                    </figure>
+                    <div class="scan-graph"><span class="route-counts">3 5 3 0 1 0 0 0 3 4 2</span></div>
+                    <strong></strong>
+                  </div>
+                  <div class="scan-photo">
+                    <figure>
+                      <img src="assets/routes/inaturalist-2.png" width="145" height="145" alt="Red berries" loading="lazy" />
+                      <figcaption>Red berries</figcaption>
+                    </figure>
+                    <div class="scan-graph"><span class="route-counts">4 0 2 0 0 3 0 2 5 4 0</span></div>
+                    <strong></strong>
+                  </div>
+                  <div class="scan-photo">
+                    <figure>
+                      <img src="assets/routes/inaturalist-3.png" width="145" height="145" alt="Flowering shrubs" loading="lazy" />
+                      <figcaption>Flowering shrubs</figcaption>
+                    </figure>
+                    <div class="scan-graph"><span class="route-counts">3 0 4 0 0 0 0 3 4 5 1</span></div>
+                    <strong></strong>
+                  </div>
+                </section>
+                <section class="route-set" aria-label="Places">
+                  <h4>Places</h4>
+                  <div class="route-mean"><span>10,000 photos</span><strong></strong></div>
+                  <div class="scan-all">
+                    <div class="scan-graph"></div>
+                    <div class="route-ticks" aria-hidden="true"></div>
+                  </div>
+                  <div class="scan-photo">
+                    <figure>
+                      <img src="assets/routes/places-1.png" width="145" height="145" alt="Canyon" loading="lazy" />
+                      <figcaption>Canyon</figcaption>
+                    </figure>
+                    <div class="scan-graph"><span class="route-counts">5 0 0 0 0 1 0 0 0 0 1</span></div>
+                    <strong></strong>
+                  </div>
+                  <div class="scan-photo">
+                    <figure>
+                      <img src="assets/routes/places-2.png" width="145" height="145" alt="Red badlands" loading="lazy" />
+                      <figcaption>Red badlands</figcaption>
+                    </figure>
+                    <div class="scan-graph"><span class="route-counts">1 2 4 0 0 0 0 0 0 0 2</span></div>
+                    <strong></strong>
+                  </div>
+                  <div class="scan-photo">
+                    <figure>
+                      <img src="assets/routes/places-3.png" width="145" height="145" alt="Bird over the shore" loading="lazy" />
+                      <figcaption>Bird over the shore</figcaption>
+                    </figure>
+                    <div class="scan-graph"><span class="route-counts">5 1 0 0 0 2 0 0 3 3 3</span></div>
+                    <strong></strong>
+                  </div>
+                </section>
+                <section class="route-set" aria-label="SUN">
+                  <h4>SUN</h4>
+                  <div class="route-mean"><span>10,000 photos</span><strong></strong></div>
+                  <div class="scan-all">
+                    <div class="scan-graph"></div>
+                    <div class="route-ticks" aria-hidden="true"></div>
+                  </div>
+                  <div class="scan-photo">
+                    <figure>
+                      <img src="assets/routes/sun-1.png" width="145" height="145" alt="Woodland pond" loading="lazy" />
+                      <figcaption>Woodland pond</figcaption>
+                    </figure>
+                    <div class="scan-graph"><span class="route-counts">2 0 0 0 0 0 0 1 2 1 2</span></div>
+                    <strong></strong>
+                  </div>
+                  <div class="scan-photo">
+                    <figure>
+                      <img src="assets/routes/sun-2.png" width="145" height="145" alt="Rocky stream" loading="lazy" />
+                      <figcaption>Rocky stream</figcaption>
+                    </figure>
+                    <div class="scan-graph"><span class="route-counts">1 0 0 0 0 0 0 1 2 3 3</span></div>
+                    <strong></strong>
+                  </div>
+                  <div class="scan-photo">
+                    <figure>
+                      <img src="assets/routes/sun-3.png" width="145" height="145" alt="Ski slope" loading="lazy" />
+                      <figcaption>Ski slope</figcaption>
+                    </figure>
+                    <div class="scan-graph"><span class="route-counts">4 0 1 2 2 2 2 2 1 1 0</span></div>
+                    <strong></strong>
+                  </div>
+                </section>
+              </div>
+            </div>
+            <p id="route-legend" hidden>
+              <span>Bars show how often the five routers select a layer across the dataset. Orange outlines mark the top three.</span>
+              <span>Curves show how many routers picked each layer for a photo. Every route includes layer 12, so we omit it.</span>
+            </p>
+            <noscript>Each row lists router counts out of five for layers 1 through 11.</noscript>
+          </section>
           <div class="scope">
             <h3>Scope and limitations</h3>
             <div>

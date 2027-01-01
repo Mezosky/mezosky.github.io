@@ -38,6 +38,9 @@
     // Keep attribution links live without duplicating IDs used by the plot.
     caption.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
     if (!source) caption.textContent = original.alt;
+    if (original.closest(".retrieval-strip")) caption.firstChild.textContent = original.alt;
+    const set = original.closest(".route-set");
+    if (set) caption.prepend(set.querySelector("h4").textContent + " · ");
     if (current.pair) figure.append(source.querySelector("strong").cloneNode(true));
     figure.append(img, caption);
     return figure;
@@ -50,8 +53,6 @@
       const metric = document.querySelector(".wc-pair-result").cloneNode(true);
       metric.className = "wg-similarity";
       metric.removeAttribute("role");
-      const br = metric.querySelector("br");
-      if (br) br.replaceWith("  ·  ");
       stage.replaceChildren(...images.map(photo), metric);
       status.textContent = document.querySelector("#wc-pair-index").textContent;
     } else {
@@ -92,7 +93,7 @@
   });
 
   for (const [selector, title, pair] of [
-    [".rose-images", "One search, three kinds of rose", false],
+    [".retrieval-strip", "From ImageNet to WebContEX", false],
     [".ctx-gallery", "WebContEX · Figure C.1", false],
     ["#photo-routes", "Routed examples · Figure Q.1", false],
     [".wc-samples", "ImageNet and WebContEX", true],
@@ -112,7 +113,7 @@
       button.onclick = () => {
         opener = button;
         current = { images, index, pair };
-        dialog.classList.toggle("wg-context", selector === ".ctx-gallery");
+        dialog.classList.toggle("wg-context", selector === ".ctx-gallery" || selector === "#photo-routes");
         dialog.querySelector("#wg-title").textContent = title;
         render();
         dialog.showModal();

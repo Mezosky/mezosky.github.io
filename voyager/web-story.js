@@ -190,7 +190,7 @@
     credit.replaceChildren(link(item.src, item.credit), " · ", item.licenseUrl ? link(item.licenseUrl, item.lic) : item.lic);
     const metric = document.createElement("strong");
     metric.textContent = item.sim.toFixed(3);
-    root.querySelector(".wc-pair-result").replaceChildren("Query “" + item.query + "”", document.createElement("br"), "Cosine similarity ", metric);
+    root.querySelector(".wc-pair-result").replaceChildren("Query “" + item.query + "”", " · Cosine similarity ", metric);
     highlight();
     if (focus && examples.getBoundingClientRect().bottom > innerHeight - 8) {
       examples.scrollIntoView({ block: "nearest", behavior: motion.matches ? "instant" : "smooth" });

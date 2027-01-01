@@ -189,7 +189,7 @@
     );
     document
       .querySelectorAll(
-        ".section h2,.section-intro>p,.case-heading h2,.case-heading p,.result-band .band-inner,.method-details details,.paper-figure,.results-toolbar,.results-reading>*,.evidence-index button,.evidence-frame,.scope>*,.resource-links a,.citation"
+        ".section h2,.section-intro>p,.case-heading h2,.case-heading p,.result-band .band-inner,.method-details details,.paper-figure,.results-toolbar,.results-reading>*,.evidence-index button,.scope>*,.resource-links a,.citation"
       )
       .forEach((el, i) => {
         el.style.setProperty("--delay", `${(i % 3) * 70}ms`);

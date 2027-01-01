@@ -3,7 +3,6 @@
   const get = (selector) => document.querySelector(selector);
   const data = (id) => JSON.parse(get(id).textContent);
   const rates = data("#route-data");
-  const samples = data("#photo-routes-data");
   const limits = data("#sparse-data");
   const photos = get("#photo-routes");
   const sparse = get("#sparse-plot");
@@ -91,16 +90,7 @@
       }
       inspect(index);
     }
-    function point(e) {
-      const rect = e.currentTarget.getBoundingClientRect();
-      select(Math.min(buttons.length - 1, Math.max(0, Math.floor(((e.clientX - rect.left) * buttons.length) / rect.width))));
-    }
-    for (const graph of area.querySelectorAll(".scan-graph")) {
-      graph.addEventListener("pointermove", (e) => {
-        if (e.pointerType !== "touch" || e.buttons) point(e);
-      });
-      graph.addEventListener("click", point);
-    }
+    bindGraphs(area, select);
     return (label, index) => {
       last = -1;
       buttons.forEach((b, i) => b.setAttribute("aria-label", label(i)));
@@ -108,53 +98,115 @@
     };
   }
 
-  const rows = [...photos.querySelectorAll(".scan-photo")];
-  const all = photos.querySelector(".scan-all");
-  let dataset, inclusion;
-  const setPhotoCursor = cursor(photos, (i) => {
-    all.querySelector("strong").textContent = percent(inclusion[i]);
-    rows.forEach((row, k) => (row.querySelector("strong").textContent = dataset.photos[k].counts[i] + " / 5"));
-  });
-  const setButtons = samples.map((sample, i) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.innerHTML = sample.name + "<span>" + sample.n.toLocaleString("en-US") + " photos</span>";
-    button.addEventListener("click", () => switchDataset(i));
-    photos.querySelector(".plot-sets").append(button);
-    return button;
-  });
-  function switchDataset(index) {
-    dataset = samples[index];
-    inclusion = rates.inclusion[rates.rows.indexOf(dataset.name)];
+  function bindGraphs(container, select) {
+    function point(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const index = Math.floor(((e.clientX - rect.left) * rates.blocks.length) / rect.width);
+      select(Math.min(rates.blocks.length - 1, Math.max(0, index)));
+    }
+    for (const graph of container.querySelectorAll(".scan-graph")) {
+      graph.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "touch" || e.buttons) point(e);
+      });
+      graph.addEventListener("click", point);
+    }
+  }
+
+  // The photo rows are the source of truth, including in the text-only view.
+  const scrub = get(".route-scrub");
+  const depth = get("#route-depth");
+  const [previous, next] = scrub.querySelectorAll("button");
+  const choicesBySet = photos.querySelector(".plot-sets");
+  const sets = [...photos.querySelectorAll(".route-set")].map((element, index) => {
+    const name = element.querySelector("h4").textContent;
+    const inclusion = rates.inclusion[rates.rows.indexOf(name)];
     const top = rates.blocks
       .slice()
       .sort((a, b) => inclusion[b - 1] - inclusion[a - 1])
       .slice(0, 3);
-    setButtons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === index)));
-    plot(all.querySelector(".scan-graph"), inclusion, 0, 100, [0, 50, 100], { top });
-    rows.forEach((row, k) => {
-      const item = dataset.photos[k];
-      const img = row.querySelector("img");
-      img.alt = item.name;
-      img.src = "assets/routes/" + dataset.name.toLowerCase() + "-" + (k + 1) + ".png";
-      row.querySelector("figcaption").textContent = item.name;
-      plot(row.querySelector(".scan-graph"), item.counts, 0, 5, [0, 5], {});
+    const selector = document.createElement("button");
+    selector.type = "button";
+    selector.textContent = name;
+    selector.addEventListener("click", () => chooseSet(index));
+    choicesBySet.append(selector);
+    plot(element.querySelector(".scan-all .scan-graph"), inclusion, 0, 100, [0, 50, 100], { top });
+    const ticks = element.querySelector(".route-ticks");
+    for (const layer of rates.blocks) {
+      const tick = document.createElement("span");
+      tick.textContent = layer;
+      ticks.append(tick);
+    }
+    const rows = [...element.querySelectorAll(".scan-photo")].map((row) => {
+      const counts = row.querySelector(".route-counts").textContent.trim().split(/\s+/).map(Number);
+      plot(row.querySelector(".scan-graph"), counts, 0, 5, [], {});
+      return { counts, value: row.querySelector("strong"), alt: row.querySelector("img").alt };
     });
-    photos.querySelector("figcaption strong").textContent = dataset.insight;
-    setPhotoCursor(
-      (i) =>
-        "Layer " +
-        (i + 1) +
-        ". " +
-        dataset.name +
-        " selection rate " +
-        percent(inclusion[i]) +
-        ". " +
-        dataset.photos.map((photo) => photo.name + ", " + photo.counts[i] + " of 5 routers").join(". "),
-      index === 1 ? 1 : 0
-    );
+    return { name, selector, element, inclusion, rows, ticks: ticks.children, rate: element.querySelector(".route-mean strong") };
+  });
+  let selected = -1;
+  const smallScreen = matchMedia("(max-width: 699px)");
+  function chooseSet(index) {
+    sets.forEach(({ element, selector }, i) => {
+      selector.setAttribute("aria-pressed", String(i === index));
+      element.classList.toggle("is-current", i === index);
+    });
+    describeLayer();
   }
-  switchDataset(0);
+  function describeLayer() {
+    if (selected < 0) return;
+    const visible = sets.filter((s) => !smallScreen.matches || s.element.classList.contains("is-current"));
+    const details = visible.map(
+      ({ name, rate, rows }) =>
+        name + " " + rate.textContent + ". " + rows.map((row) => row.alt + ", " + row.counts[selected] + " of five").join(". ")
+    );
+    depth.setAttribute("aria-valuetext", "Layer " + (selected + 1) + ". " + details.join(". "));
+  }
+  function selectLayer(index) {
+    if (index === selected) return;
+    const last = selected;
+    selected = index;
+    get("#route-number").textContent = depth.value = String(index + 1);
+    depth.style.setProperty("--filled", (index / (rates.blocks.length - 1)) * 100 + "%");
+    photos.style.setProperty("--cursor", ((index + 0.5) * 100) / rates.blocks.length + "%");
+    previous.disabled = index === 0;
+    next.disabled = index === rates.blocks.length - 1;
+    for (const { element, rows, inclusion, rate, ticks } of sets) {
+      rate.textContent = percent(inclusion[index]);
+      if (last >= 0) ticks[last].classList.remove("selected");
+      ticks[index].classList.add("selected");
+      for (const graph of element.querySelectorAll(".scan-graph")) {
+        const marks = graph.querySelectorAll("i");
+        if (last >= 0) marks[last].classList.remove("scan-picked");
+        marks[index].classList.add("scan-picked");
+      }
+      for (const row of rows) row.value.textContent = row.counts[index] + " / 5";
+    }
+    describeLayer();
+  }
+  chooseSet(0);
+  smallScreen.addEventListener("change", describeLayer);
+  bindGraphs(photos, selectLayer);
+  previous.addEventListener("click", () => selectLayer(Math.max(0, selected - 1)));
+  next.addEventListener("click", () => selectLayer(Math.min(rates.blocks.length - 1, selected + 1)));
+  depth.addEventListener("input", () => selectLayer(Number(depth.value) - 1));
+  selectLayer(Number(depth.value) - 1);
+  photos.classList.add("ready");
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          photos.classList.add("started");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(photos);
+  }
+  choicesBySet.hidden = false;
+  scrub.hidden = false;
+  get("#route-legend").hidden = false;
+  get(".route-lead p").textContent = "Slide across layers to compare three random photos per dataset.";
 
   const metrics = [
     { name: "AUROC", key: "auroc", ticks: [90, 91, 92], lo: 89.5, hi: 92.15 },
@@ -190,7 +242,7 @@
     8
   );
 
-  const anchors = { routes: "#layer-use", evidence: "#routed-examples", sparsity: "#sparse-experts" };
+  const anchors = { routes: "#layer-use", sparsity: "#sparse-experts" };
   const choices = document.querySelectorAll("[data-figure]");
   function show(key) {
     for (const button of choices) {
