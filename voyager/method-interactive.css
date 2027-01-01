@@ -437,3 +437,32 @@
 .method-vector .method-inset-brand {
   fill: #1e7186;
 }
+
+#method-zoom {
+  display: none;
+}
+@media (max-width: 1210px) {
+  .method-walkthrough:not(.is-enlarged) .method-diagram {
+    min-width: 0;
+  }
+  .method-pan-hint {
+    display: block;
+  }
+  #method-zoom {
+    display: block;
+  }
+  .method-playback {
+    gap: 9px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 500px) {
+  .method-playback button {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .method-walkthrough.is-enlarged .method-diagram {
+    min-width: 960px;
+  }
+}

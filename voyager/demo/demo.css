@@ -11,16 +11,16 @@
   font-display: swap;
 }
 :root {
-  --ground: #f1f5f2;
+  --ground: #edf3f6;
   --surface: #fff;
-  --text: #152927;
-  --muted: #53645e;
-  --accent: #08685f;
-  --positive: #08685f;
+  --text: #13203a;
+  --muted: #475974;
+  --accent: #116b5b;
+  --positive: #116b5b;
   --negative: #a33e2c;
-  --border: #e4ebe6;
-  --active: #edf2ee;
-  --control: #c8d5cd;
+  --border: #d9e2e9;
+  --active: #e4f4ef;
+  --control: #c0ccda;
   --gap: 20px;
   --pad: 24px;
 }
@@ -100,8 +100,8 @@ button:active {
 }
 button:disabled {
   cursor: default;
-  color: #53645e;
-  background: #e4ebe6;
+  color: #475974;
+  background: #d9e2e9;
 }
 a:focus-visible,
 button:focus-visible,
@@ -167,7 +167,7 @@ dd,
   width: 100%;
   aspect-ratio: 1;
   object-fit: contain;
-  background: #e3ebe5;
+  background: #dfe7f0;
   border-radius: 8px;
 }
 .image-name {
@@ -193,15 +193,17 @@ dd,
   font-size: 13px;
 }
 .examples button.selected {
-  background: #e1e9e3;
-  border-color: #a8b9ad;
+  color: #a3ebd0;
+  font-weight: 600;
+  background: #1b2a48;
+  border-color: #1b2a48;
 }
 .sheet {
-  margin: 0 8px 8px 0;
+  margin: 0;
   padding: var(--pad);
   background: white;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 0;
   min-width: 0;
   min-height: calc(100vh - 64px);
 }
@@ -386,7 +388,7 @@ select {
   outline: 1px solid #a9b9af;
 }
 .layer-row.selected {
-  background: #edf2ee;
+  background: #e4f4ef;
   outline: 1px solid #a9b9af;
 }
 .layer-row .num {
@@ -440,7 +442,7 @@ select {
 }
 .crop-frame {
   position: relative;
-  background: #f0f3ef;
+  background: #eef2f6;
   border-radius: 6px;
   overflow: hidden;
   width: min(100%, 300px);
@@ -490,7 +492,7 @@ canvas {
 }
 .scale-track i {
   flex: 1;
-  background: #08685f;
+  background: #116b5b;
 }
 .scale-track i:nth-child(1) {
   opacity: 0.12;
@@ -1110,5 +1112,43 @@ td:first-child {
   }
   .image-name {
     font-size: 13px;
+  }
+}
+
+.case-context {
+  font-size: 15px;
+  line-height: 1.56;
+  color: var(--text);
+  max-width: 88ch;
+}
+.workspace .sheet .title-row h1 {
+  font-size: clamp(24px, 2.1vw, 34px);
+  letter-spacing: -0.04em;
+}
+.workspace .image-panel .image-name {
+  font-weight: 600;
+}
+.workspace .image-panel .examples button {
+  border-radius: 3px;
+  font-size: 13px;
+  padding-inline: 5px;
+  min-height: 42px;
+}
+.workspace .sheet .panel-heading h2 {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 700px) {
+  .workspace .image-panel .examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workspace .image-panel .examples button {
+    font-size: 14px;
+  }
+  .workspace .sheet .panel-heading h2 {
+    font-size: 16px;
+  }
+  .case-context {
+    font-size: 14px;
   }
 }
