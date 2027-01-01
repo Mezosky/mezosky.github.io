@@ -362,10 +362,10 @@ html:has(.voyager-page) {
 }
 .hero-example-picker {
   margin: 19px 0 0;
-  width: min(384px, 100%);
+  width: min(420px, 100%);
 }
 .hero-example-picker > div {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: 1fr 1fr 1.42fr 1fr 1fr;
   gap: 4px;
 }
 .hero-example-picker button {
@@ -545,6 +545,10 @@ html:has(.voyager-page) {
   }
   .hero .hero-actions a {
     font-size: 13px;
+  }
+  .hero-example-picker button img {
+    width: 42px;
+    height: 42px;
   }
   .hero-example-picker button span {
     font-size: 11px;

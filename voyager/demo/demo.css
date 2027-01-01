@@ -197,6 +197,9 @@ dd,
 .examples button {
   font-size: 13px;
 }
+.examples button:last-child:nth-of-type(odd) {
+  grid-column: 1 / -1;
+}
 .examples button.selected {
   color: #a3ebd0;
   font-weight: 600;

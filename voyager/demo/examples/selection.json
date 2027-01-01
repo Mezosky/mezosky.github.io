@@ -30,5 +30,13 @@
     "decision": "OOD-like",
     "baseline_decision": "ID-like",
     "selection_note": "Selected because Voyager corrected a final-layer error at fixed thresholds. See the full benchmark for aggregate performance."
+  },
+  {
+    "name": "puffin-win",
+    "dataset": "SSB-Hard",
+    "reference_label": "OOD",
+    "decision": "OOD-like",
+    "baseline_decision": "ID-like",
+    "selection_note": "Selected crop from SSB-Hard to illustrate a corrected last-layer error at fixed thresholds. It does not estimate benchmark performance."
   }
 ]

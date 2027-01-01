@@ -138,6 +138,7 @@
     }
     const rows = [...element.querySelectorAll(".scan-photo")].map((row) => {
       const counts = row.querySelector(".route-counts").textContent.trim().split(/\s+/).map(Number);
+      row.querySelector("img").dataset.votes = counts.join(" ");
       plot(row.querySelector(".scan-graph"), counts, 0, 5, [], {});
       return { counts, value: row.querySelector("strong"), alt: row.querySelector("img").alt };
     });
@@ -206,7 +207,7 @@
   choicesBySet.hidden = false;
   scrub.hidden = false;
   get("#route-legend").hidden = false;
-  get(".route-lead p").textContent = "Slide across layers to compare three random photos per dataset.";
+  get(".route-lead p").textContent = "Slide across layers or open a photo to see where each layer responds.";
 
   const metrics = [
     { name: "AUROC", key: "auroc", ticks: [90, 91, 92], lo: 89.5, hi: 92.15 },

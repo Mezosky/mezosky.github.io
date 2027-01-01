@@ -8,6 +8,7 @@
     "id-rescue": "ImageNet · folding chair",
     "texture-win": "DTD · honeycomb texture",
     "bird-win": "SSB-Hard · yellow bird",
+    "puffin-win": "SSB-Hard · puffins (selected crop)",
   };
   var $ = function (s) {
     return document.querySelector(s);

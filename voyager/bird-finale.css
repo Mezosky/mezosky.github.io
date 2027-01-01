@@ -56,3 +56,30 @@
     margin-top: 10px;
   }
 }
+/* Keep the portrait fixed while the puffin makes a small inquisitive tilt. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-puffin .puffin-head {
+    transform-origin: 0 -101px;
+    animation: puffin-look 6.8s ease-in-out infinite;
+  }
+}
+@keyframes puffin-look {
+  0%,
+  14%,
+  47%,
+  72%,
+  100% {
+    transform: rotate(0deg);
+  }
+  24%,
+  32% {
+    transform: rotate(-9deg);
+  }
+  40% {
+    transform: rotate(2deg);
+  }
+  82%,
+  86% {
+    transform: rotate(6deg);
+  }
+}

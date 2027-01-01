@@ -13,6 +13,7 @@
     "routing-win": "The last layer accepts the flowers. Layers 8–10 help push Voyager’s score below the rejection threshold.",
     "id-rescue": "This folding chair is an ImageNet class. The last layer rejects the photo, but layers 7–10 help Voyager recognize it as familiar.",
     "texture-win": "The last layer accepts this honeycomb. Layers 9–11 tip the decision toward rejection.",
+    "puffin-win": "The last layer accepts this crop. Three of five routers select layer 11, which pulls the score below the rejection threshold.",
     "bird-win": "The last layer accepts the bird. Three routers also select layer 11, whose negative contribution outweighs layers 3 and 12.",
   };
   let chosen,
@@ -30,10 +31,10 @@
 
   function setMap(layer, contribution = false) {
     const { trace } = current;
-    const { overlay, flips } = window.VoyagerBlurMap.measure(current, layer);
+    const { overlay, flips } = window.VoyagerBlurMap.measure(current, layer, true);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(overlay, 0, 0, canvas.width, canvas.height);
-    $("#probe-map-name").textContent = (contribution ? "Layer " + layer : nameFor(layer)) + " · Blur sensitivity";
+    $("#probe-map-name").textContent = (contribution ? "Layer " + layer : nameFor(layer)) + " · Regional evidence";
     root
       .querySelectorAll("[data-probe]")
       .forEach((el) =>
@@ -89,7 +90,7 @@
   function position() {
     const v = Number(split.value);
     wipe.style.setProperty("--cut", v + "%");
-    split.setAttribute("aria-valuetext", v + "% original, " + (100 - v) + "% sensitivity map");
+    split.setAttribute("aria-valuetext", v + "% original, " + (100 - v) + "% regional evidence");
   }
   position();
   split.addEventListener("input", position);
@@ -97,7 +98,7 @@
   function expand(open) {
     panel.hidden = !open;
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.querySelector("small").textContent = open ? "Four cases where Voyager fixes an error" : "Choose a photo to reveal the evidence.";
+    toggle.querySelector("small").textContent = open ? "Five errors Voyager corrects" : "Choose a photo to reveal the evidence.";
   }
   function updateUrl() {
     const url = new URL(location.href);
@@ -141,14 +142,15 @@
           (b.dataset.probe === "0" ? "Voyager" : "Last layer alone") +
             (ref.decision === "ID-like" ? " accepts" : " rejects") +
             (correct ? ". Correct." : ". Incorrect.") +
-            " Show its blur sensitivity map."
+            " Show which regions favor OOD or ID."
         );
         b.querySelector("strong").textContent = ref.decision === "ID-like" ? "Accept" : "Reject";
         b.dataset.correct = String(correct);
       }
       showBars(trace);
       setMap(0);
-      split.value = item.id === "bird-win" ? 61 : 42;
+      // Keep the divider between the two puffins when their photo opens.
+      split.value = item.id === "bird-win" ? 61 : item.id === "puffin-win" ? 57 : 42;
       position();
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
         canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: "ease-out" });

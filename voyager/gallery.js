@@ -47,7 +47,8 @@
   }
 
   function render() {
-    const { images, index, pair } = current;
+    const { images, index, pair, routes } = current;
+    dialog.classList.toggle("wg-routes", routes);
     dialog.classList.toggle("wg-pair", pair);
     if (pair) {
       const metric = document.querySelector(".wc-pair-result").cloneNode(true);
@@ -56,7 +57,12 @@
       stage.replaceChildren(...images.map(photo), metric);
       status.textContent = document.querySelector("#wc-pair-index").textContent;
     } else {
-      stage.replaceChildren(photo(images[index]));
+      if (routes) {
+        const image = images[index];
+        const group = image.closest(".route-set").querySelector("h4").textContent;
+        dialog.querySelector("#wg-title").textContent = group + " · " + image.alt;
+        window.VoyagerRoutes.show(stage, image, current);
+      } else stage.replaceChildren(photo(images[index]));
       status.textContent = `${index + 1} of ${images.length}`;
     }
   }
@@ -76,7 +82,7 @@
   previous.onclick = () => move(-1);
   next.onclick = () => move(1);
   dialog.addEventListener("keydown", (event) => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches("input")) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
       move(event.key === "ArrowRight" ? 1 : -1);
@@ -101,19 +107,21 @@
     const group = document.querySelector(selector);
     if (!group) continue;
     const images = [...group.querySelectorAll("img")];
+    const routes = selector === "#photo-routes" && Boolean(window.VoyagerRoutes);
     images.forEach((image, index) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "wg-thumb";
       button.setAttribute("aria-haspopup", "dialog");
-      button.innerHTML = `<span>${pair ? "Enlarge image pair" : "Enlarge image"} </span>
+      button.innerHTML = `<span>${routes ? "Explore layers for" : pair ? "Enlarge image pair" : "Enlarge image"} </span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg>`;
       image.before(button);
       button.append(image);
       button.onclick = () => {
         opener = button;
-        current = { images, index, pair };
-        dialog.classList.toggle("wg-context", selector === ".ctx-gallery" || selector === "#photo-routes");
+        current = { images, index, pair, routes };
+        if (routes) current.layer = Number(document.querySelector("#route-depth").value);
+        dialog.classList.toggle("wg-context", selector === ".ctx-gallery" || (selector === "#photo-routes" && !routes));
         dialog.querySelector("#wg-title").textContent = title;
         render();
         dialog.showModal();
