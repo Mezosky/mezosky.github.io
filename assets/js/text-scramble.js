@@ -197,6 +197,11 @@
 
   bind();
   document.addEventListener("atelier:navigated", bind);
+  document.addEventListener("atelier:language", function () {
+    // Translation replaces text nodes. Settle detached ones, then reveal the new copy.
+    observer.disconnect();
+    bind();
+  });
 
   // Dispatched when the invitation closes: whatever is on screen resolves then,
   // which is what makes the name settle as the reader arrives.

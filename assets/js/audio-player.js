@@ -148,17 +148,25 @@
     if (!animation) draw(false);
   }
 
+  function text(key, fallback) {
+    return window.atelierText ? window.atelierText("music." + key, fallback) : fallback;
+  }
+
+  function trackTitle(track) {
+    return track.title.replace(/^Track (\d+)$/, text("track", "Track") + " $1");
+  }
+
   function render() {
     var on = !audio.paused && !audio.ended;
-    var title = tracks[index].title;
+    var title = trackTitle(tracks[index]);
     player.classList.toggle("is-playing", on);
     number.textContent = (index < 9 ? "0" : "") + (index + 1);
     number.title = title;
-    toggle.title = (on ? "Pause " : "Play ") + title;
+    toggle.title = (on ? text("pause", "Pause") : text("play", "Play")) + " " + title;
     toggle.setAttribute("aria-label", toggle.title);
-    seek.setAttribute("aria-label", "Seek in " + title);
+    seek.setAttribute("aria-label", text("seek", "Seek in") + " " + title);
     if (next) {
-      next.title = "Next track · " + tracks[(index + 1) % tracks.length].title;
+      next.title = text("next", "Next track") + " · " + trackTitle(tracks[(index + 1) % tracks.length]);
       next.setAttribute("aria-label", next.title);
     }
     syncMeter();
@@ -216,9 +224,9 @@
     }
   }
 
-  // Two controls in the dialog, so keeping focus inside is a matter of wrapping.
+  // Include the language selector in the invitation’s focus cycle.
   function trapFocus(event) {
-    var focusable = entry.querySelectorAll("button");
+    var focusable = entry.querySelectorAll("button, select");
     if (!focusable.length) {
       return;
     }
@@ -233,6 +241,7 @@
     }
   }
 
+  document.addEventListener("atelier:language", render);
   document.addEventListener("visibilitychange", syncMeter);
   reduced.addEventListener("change", syncMeter);
   audio.addEventListener("play", render);

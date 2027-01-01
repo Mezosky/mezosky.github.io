@@ -18,7 +18,7 @@ layout: default
   {% if page.selected_papers %}
     <section class="atelier-section" id="publications" aria-labelledby="publications-title">
       {% include atelier/record-shelf.liquid selected=true %}
-      <a class="atelier-more" href="{{ '/publications/' | relative_url }}#list">[ All publications ]</a>
+      <a class="atelier-more" data-i18n="hero.publications" href="{{ '/publications/' | relative_url }}#list">[ All publications ]</a>
     </section>
   {% endif %}
 

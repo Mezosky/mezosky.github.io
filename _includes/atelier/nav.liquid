@@ -21,7 +21,7 @@
         {% endif %}
       >
         <span class="atelier-nav__index" aria-hidden="true">[{{ item.index }}]</span>
-        <span class="atelier-nav__label">{{ item.label }}</span>
+        <span class="atelier-nav__label" data-i18n="nav.{{ item.label | downcase }}">{{ item.label }}</span>
       </a>
     </li>
   {% endfor %}

@@ -32,6 +32,9 @@
   ></script>
 {% endif %}
 
+<div id="atelier-translations" hidden data-messages="{{ site.data.translations | jsonify | escape }}"></div>
+<script defer src="{{ '/assets/js/language.js' | relative_url | bust_file_cache }}"></script>
+
 <!-- Load Common JS -->
 <script src="{{ '/assets/js/no_defer.js' | relative_url | bust_file_cache }}"></script>
 <script defer src="{{ '/assets/js/common.js' | relative_url | bust_file_cache }}"></script>

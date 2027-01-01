@@ -3,28 +3,176 @@
 (function () {
   "use strict";
 
+  var t = window.atelierText;
+
   function copyCitation(button) {
     var code = button.parentNode.querySelector("pre");
     var label = button.querySelector("span");
     function selectText() {
       var selection = window.getSelection();
       selection.selectAllChildren(code);
-      label.textContent = "Selected for copying";
+      label.textContent = t("papers.selected", "Selected for copying");
     }
     if (!navigator.clipboard) {
       selectText();
       return;
     }
     navigator.clipboard.writeText(code.textContent.trim()).then(function () {
-      label.textContent = "Copied";
+      label.textContent = t("papers.copied", "Copied");
       window.setTimeout(function () {
-        label.textContent = "Copy BibTeX";
+        label.textContent = t("papers.copy", "Copy BibTeX");
       }, 2200);
     }, selectText);
   }
 
+  // One player for the entire shelf. Only attach the MP3 on a visitor's first play.
+  function abstractPlayer(flow) {
+    var reader = flow.querySelector(".abstract-reader");
+    var voice = reader.querySelector("audio");
+    var music = document.querySelector("[data-player-audio]");
+    var toggle = reader.querySelector(".abstract-toggle");
+    var label = toggle.querySelector("span");
+    var seek = reader.querySelector(".abstract-seek");
+    var time = reader.querySelector(".abstract-time");
+    var error = reader.querySelector(".abstract-error");
+    var languages = reader.querySelectorAll(".abstract-languages button");
+    var language = document.documentElement.lang;
+    var paper, track, interrupted;
+
+    function clock(seconds) {
+      return Math.floor(seconds / 60) + ":" + ("0" + (seconds % 60)).slice(-2);
+    }
+
+    function render() {
+      if (!track) return;
+      var playing = !voice.paused && !voice.ended;
+      var duration = Math.round(Number.isFinite(voice.duration) ? voice.duration : Number(track.dataset.seconds));
+      var current = voice.ended ? 0 : Math.floor(voice.currentTime);
+      reader.classList.toggle("is-reading", playing);
+      label.textContent = playing ? t("reader.pause", "Pause") : current ? t("reader.resume", "Resume") : t("reader.listen", "Listen");
+      toggle.setAttribute(
+        "aria-label",
+        label.textContent + " · " + t("papers.abstract", "Abstract") + " · " + reader.querySelector('[aria-pressed="true"]').title
+      );
+      seek.disabled = !voice.readyState || !!voice.error;
+      seek.max = duration;
+      seek.value = current;
+      seek.setAttribute("aria-valuetext", clock(current) + " / " + clock(duration));
+      seek.style.setProperty("--read", (100 * current) / duration + "%");
+      time.textContent = clock(duration - current);
+    }
+
+    function restoreMusic() {
+      if (interrupted && music.src === interrupted && music.paused) {
+        // A browser may require another gesture before it resumes the music.
+        var attempt = music.play();
+        if (attempt) attempt.catch(function () {});
+      }
+      interrupted = null;
+    }
+
+    function musicStarted() {
+      if (!music.paused) {
+        interrupted = null;
+        voice.pause();
+      }
+    }
+
+    function failed() {
+      if (!voice.hasAttribute("src")) return;
+      error.hidden = false;
+      render();
+      restoreMusic();
+    }
+
+    function play() {
+      error.hidden = true;
+      if (music && !music.paused) {
+        interrupted = music.src;
+        music.pause();
+      }
+      if (!voice.hasAttribute("src") || voice.error) voice.src = track.dataset.track;
+      var attempt = voice.play();
+      if (attempt)
+        attempt.catch(function (reason) {
+          if (reason.name !== "AbortError") failed();
+        });
+    }
+
+    function unload() {
+      if (voice.hasAttribute("src")) {
+        voice.pause();
+        voice.removeAttribute("src");
+        voice.load();
+      }
+      error.hidden = true;
+    }
+
+    function selectTrack() {
+      track = paper && paper.querySelector('.paper-abstract [data-track][lang="' + language + '"]');
+      reader.hidden = !track;
+      if (!track) return;
+      paper.querySelectorAll(".paper-abstract [data-track]").forEach(function (text) {
+        text.hidden = text !== track;
+      });
+      render();
+    }
+
+    function changeLanguage(next) {
+      var playing = !voice.paused;
+      if (language !== next) unload();
+      language = next;
+      languages.forEach(function (button) {
+        button.setAttribute("aria-pressed", button.lang === language ? "true" : "false");
+      });
+      selectTrack();
+      if (playing && track && voice.paused) play();
+    }
+    languages.forEach(function (button) {
+      button.addEventListener("click", function () {
+        changeLanguage(button.lang);
+      });
+    });
+    changeLanguage(language);
+    toggle.addEventListener("click", function () {
+      if (voice.paused || voice.error) play();
+      else voice.pause();
+    });
+    seek.addEventListener("input", function () {
+      voice.currentTime = Number(seek.value);
+      render();
+    });
+    ["play", "pause", "timeupdate", "loadedmetadata", "ended"].forEach(function (event) {
+      voice.addEventListener(event, render);
+    });
+    voice.addEventListener("error", failed);
+    voice.addEventListener("ended", restoreMusic);
+    if (music) music.addEventListener("play", musicStarted);
+
+    return {
+      language: changeLanguage,
+      show: function (next) {
+        if (next === paper) return;
+        unload();
+        restoreMusic();
+        if (paper)
+          paper.querySelectorAll(".paper-abstract [data-track]").forEach(function (text) {
+            text.hidden = text.lang !== document.documentElement.lang;
+          });
+        paper = next;
+        selectTrack();
+      },
+      destroy: function () {
+        if (music) music.removeEventListener("play", musicStarted);
+        unload();
+        restoreMusic();
+      },
+    };
+  }
+
   function shelf(archive, items) {
     var flow = archive.querySelector(".paper-flow");
+    var player = abstractPlayer(flow);
     var stage = flow.querySelector(".sleeve-stage");
     var steps = flow.querySelector(".sleeve-steps");
     var views = archive.querySelector(".paper-views");
@@ -41,7 +189,7 @@
       var text = title.textContent.trim();
       cover.className = "sleeve";
       cover.draggable = false;
-      cover.setAttribute("aria-label", "Open " + text);
+
       if (link) {
         cover.href = link.href;
         cover.target = link.target;
@@ -64,7 +212,7 @@
         cover.appendChild(reflection);
       } else cover.textContent = text;
       step.type = "button";
-      step.setAttribute("aria-label", "Show " + text);
+
       stage.appendChild(cover);
       steps.appendChild(step);
       return { item: item, paper: paper, cover: cover, step: step, title: text, image: img };
@@ -80,6 +228,22 @@
     var drag,
       suppress = false;
     var wheelTime = -Infinity;
+
+    function localize() {
+      var language = document.documentElement.lang;
+      albums.forEach(function (album) {
+        album.cover.setAttribute("aria-label", t("papers.open", "Open") + " " + album.title);
+        album.step.setAttribute("aria-label", t("papers.show", "Show") + " " + album.title);
+        var zoom = album.paper.querySelector(".paper-cover button");
+        if (zoom) zoom.setAttribute("aria-label", t("papers.zoom", "Enlarge first page of") + " " + album.title);
+        album.paper.querySelectorAll(".paper-abstract [data-track]").forEach(function (text) {
+          text.hidden = text.lang !== language;
+        });
+      });
+      player.language(language);
+    }
+    localize();
+    document.addEventListener("atelier:language", localize);
 
     function wrap(n) {
       return ((n % pool.length) + pool.length) % pool.length;
@@ -155,9 +319,10 @@
         var year = list.previousElementSibling;
         if (year && year.tagName === "H2") year.hidden = covers || list.hidden;
       });
+      player.show(covers ? active.paper : null);
       if (!covers) return;
 
-      status.textContent = selected + 1 + " of " + pool.length + ". " + active.title;
+      status.textContent = selected + 1 + " / " + pool.length + ". " + active.title;
       if (instant || reduced.matches) {
         cancelAnimationFrame(frame);
         last = frame = 0;
@@ -248,8 +413,18 @@
         }
       });
     });
-    flow.addEventListener("keydown", function (event) {
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
+    function onArrow(event) {
+      if (!covers || pool.length < 2 || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      if (event.target.isContentEditable || event.target.closest("input, textarea, select, [role=slider], dialog")) return;
+      if (!flow.contains(event.target)) {
+        // Allow left/right without a first click, but only while the covers are in view.
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        if (event.target !== document.body && !archive.contains(event.target) && !event.target.closest('a[href$="#publications"]')) return;
+      }
+      if (document.querySelector(".has-entry-open, dialog[open], .modal.show, .medium-zoom-overlay--opened")) return;
+      var bounds = stage.getBoundingClientRect();
+      var center = bounds.top + bounds.height / 2;
+      if (center < 64 || center > window.innerHeight - 64) return;
       if (event.key === "ArrowLeft") move(-1);
       else if (event.key === "ArrowRight") move(1);
       else if (event.key === "Home") choose(pool[0]);
@@ -257,7 +432,8 @@
       else return;
       event.preventDefault();
       if (steps.contains(event.target)) active.step.focus({ preventScroll: true });
-    });
+    }
+    document.addEventListener("keydown", onArrow);
 
     // Leave vertical scrolling and pinch zoom to the browser.
     stage.addEventListener("pointerdown", function (event) {
@@ -327,6 +503,9 @@
     window.addEventListener("hashchange", showLinkedPaper);
     document.addEventListener("atelier:navigated", function cleanup() {
       if (archive.isConnected) return;
+      player.destroy();
+      document.removeEventListener("atelier:language", localize);
+      document.removeEventListener("keydown", onArrow);
       if (art) art.destroy();
       window.removeEventListener("hashchange", showLinkedPaper);
       document.removeEventListener("atelier:navigated", cleanup);
@@ -348,7 +527,7 @@
     options.forEach(function (option) {
       var kind = option.dataset.kind;
       var count = kind === "all" ? items.length : archive.querySelectorAll('[data-paper="' + kind + '"]').length;
-      option.querySelector("span").textContent = count;
+      option.querySelector(".paper-count").textContent = count;
       option.hidden = !count;
       option.addEventListener("click", function () {
         options.forEach(function (other) {

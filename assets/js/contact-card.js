@@ -9,7 +9,6 @@
   var copy = card.querySelector("[data-card-copy]");
   var label = copy.querySelector("span");
   var manual = card.querySelector("input");
-  var ready = label.textContent;
   var restore;
   var count = 0;
   var previous;
@@ -181,7 +180,7 @@
   card.addEventListener("close", function () {
     cancelAnimationFrame(request);
     window.clearTimeout(restore);
-    label.textContent = ready;
+    label.textContent = window.atelierText("profile.copy", "Copy link");
     manual.hidden = true;
     reset();
   });
@@ -198,9 +197,9 @@
     navigator.clipboard.writeText(profile).then(function () {
       if (!card.open) return;
       window.clearTimeout(restore);
-      label.textContent = "Copied";
+      label.textContent = window.atelierText("profile.copied", "Copied");
       restore = window.setTimeout(function () {
-        label.textContent = ready;
+        label.textContent = window.atelierText("profile.copy", "Copy link");
       }, 2000);
     }, showLink);
   }
@@ -208,9 +207,11 @@
   if (navigator.share) {
     share.hidden = false;
     share.addEventListener("click", function () {
-      navigator.share({ title: "Ignacio Meza de la Jara on LinkedIn", url: profile }).catch(function (error) {
-        if (error.name !== "AbortError") showLink();
-      });
+      navigator
+        .share({ title: window.atelierText("profile.shareTitle", "Ignacio Meza de la Jara on LinkedIn"), url: profile })
+        .catch(function (error) {
+          if (error.name !== "AbortError") showLink();
+        });
     });
   }
 })();

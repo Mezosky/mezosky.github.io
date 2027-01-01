@@ -16,18 +16,19 @@
 {% if tracks and tracks.size > 0 and audio.invite %}
   <div class="atelier-entry" data-entry hidden>
     <div class="atelier-entry__panel" role="dialog" aria-modal="true" aria-labelledby="atelier-entry-prompt">
+      {% include atelier/language.liquid %}
       {% if audio.epigraph %}
         <blockquote class="atelier-entry__epigraph">
-          <p>&ldquo;{{ audio.epigraph | escape }}&rdquo;</p>
+          <p data-i18n="entry.verse">&ldquo;{{ audio.epigraph | escape }}&rdquo;</p>
           {% if audio.epigraph_source %}
-            <cite>&mdash; {{ audio.epigraph_source | escape }}</cite>
+            <cite data-i18n="entry.source">&mdash; {{ audio.epigraph_source | escape }}</cite>
           {% endif %}
         </blockquote>
       {% endif %}
-      <p class="atelier-entry__prompt" id="atelier-entry-prompt">{{ audio.prompt | default: 'Descend with me' }}</p>
+      <p class="atelier-entry__prompt" id="atelier-entry-prompt" data-i18n="entry.prompt">{{ audio.prompt | default: 'Descend with me' }}</p>
       <div class="atelier-entry__actions">
-        <button class="atelier-token atelier-entry__accept" type="button" data-entry-accept>[ Enter ]</button>
-        <button class="atelier-entry__decline" type="button" data-entry-decline>
+        <button class="atelier-token atelier-entry__accept" type="button" data-entry-accept data-i18n="entry.enter">[ Enter ]</button>
+        <button class="atelier-entry__decline" type="button" data-entry-decline data-i18n="entry.decline">
           {{ audio.decline | default: 'Continue in silence' }}
         </button>
       </div>

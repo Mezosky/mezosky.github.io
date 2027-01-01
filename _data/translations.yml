@@ -1,0 +1,336 @@
+nav.research:
+  es: Investigación
+  zh: 研究
+nav.publications:
+  es: Publicaciones
+  zh: 论文
+nav.about:
+  es: Sobre mí
+  zh: 关于我
+nav.top:
+  es: Volver arriba
+  zh: 返回顶部
+entry.verse:
+  es: «En lo desconocido hallaremos lo nuevo»
+  zh: “深入未知，寻觅新奇。”
+entry.source:
+  es: — Charles Baudelaire, Las flores del mal
+  zh: ——夏尔·波德莱尔《恶之花》
+entry.prompt:
+  es: Desciende conmigo
+  zh: 与我一同下潜
+entry.enter:
+  es: "[ Entrar ]"
+  zh: "[ 进入 ]"
+entry.decline:
+  es: Continuar en silencio
+  zh: 静音进入
+music.player:
+  es: Reproductor de música
+  zh: 音乐播放器
+music.track:
+  es: Pista
+  zh: 曲目
+music.play:
+  es: Reproducir
+  zh: 播放
+music.pause:
+  es: Pausar
+  zh: 暂停
+music.seek:
+  es: Ajustar la posición de
+  zh: 调整播放进度
+music.next:
+  es: Siguiente pista
+  zh: 下一首
+artwork.raft:
+  es: La balsa de la Medusa
+  zh: 《梅杜萨之筏》
+artwork.credit:
+  es: Museo del Louvre, París. Dominio público.
+  zh: 巴黎卢浮宫藏。作品已进入公有领域。
+footer.copyright:
+  es: Derechos de autor
+  zh: 版权所有
+footer.credits:
+  es: Sitio creado con <a href="https://jekyllrb.com/" target="_blank" rel="noopener noreferrer">Jekyll</a> y alojado en <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>.
+  zh: 使用 <a href="https://jekyllrb.com/" target="_blank" rel="noopener noreferrer">Jekyll</a> 构建，托管于 <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>。
+profile.location:
+  es: Adelaida, Australia
+  zh: 澳大利亚阿德莱德
+profile.intro:
+  es: Soy investigador chileno en computación. Estudio cómo las redes neuronales reconocen lo que nunca han visto. Estoy haciendo un doctorado en Adelaide University con una beca de Naval Group.
+  zh: 我是一名来自智利的计算机科学家，研究神经网络如何识别陌生事物。我目前在阿德莱德大学攻读博士学位，受 Naval Group 奖学金资助。
+profile.vision:
+  es: Cuando un modelo se equivoca, me gusta reconstruir sus pasos. ¿En qué se fijó? ¿Qué pasó por alto? Estudio cómo toman decisiones los modelos de visión y cuándo podemos confiar en sus predicciones.
+  zh: 模型出错时，我喜欢从结果往回推。它注意到了什么？又忽略了什么？我研究视觉模型如何做出判断，以及我们何时可以相信它们的预测。
+profile.study:
+  es: Estudié Ciencias de la Computación en la Universidad de Chile, donde fui profesor de
+  zh: 我在智利大学学习计算机科学，也曾在那里教授
+profile.work:
+  es: . También trabajé como científico de datos en
+  zh: 。我还曾在
+profile.position:
+  es: .
+  zh: " 担任数据科学家。"
+profile.credit:
+  es: Créditos de la obra
+  zh: 画作信息
+profile.links:
+  es: Contacto y perfiles
+  zh: 联系方式与个人主页
+profile.email:
+  es: Correo
+  zh: 邮箱
+profile.cv:
+  es: CV
+  zh: 简历
+profile.scholar:
+  es: Google Académico
+  zh: 谷歌学术
+profile.university:
+  es: Adelaide University
+  zh: 阿德莱德大学
+profile.close:
+  es: Cerrar tarjeta
+  zh: 关闭名片
+profile.role:
+  es: Investigador en visión por computador
+  zh: 计算机视觉研究员
+profile.scan:
+  es: Escanea el código para abrir el perfil de Ignacio en LinkedIn
+  zh: 扫码查看 Ignacio 的 LinkedIn 个人主页
+profile.copy:
+  es: Copiar enlace
+  zh: 复制链接
+profile.copied:
+  es: Enlace copiado
+  zh: 已复制
+profile.share:
+  es: Compartir
+  zh: 分享
+profile.link:
+  es: Enlace al perfil de LinkedIn
+  zh: LinkedIn 个人主页链接
+profile.shareTitle:
+  es: Ignacio Meza de la Jara en LinkedIn
+  zh: Ignacio Meza de la Jara 的 LinkedIn 个人主页
+hero.line1:
+  es: Estudio qué predicen los modelos
+  zh: 我研究模型会做出什么预测，
+hero.line2:
+  es: y cómo llegan a esa predicción.
+  zh: 也研究它们如何得出这些预测。
+hero.role:
+  es: Investigador en aprendizaje de representaciones
+  zh: 表征学习研究员
+hero.scroll:
+  es: "[ Desplázate para explorar ]"
+  zh: "[ 向下探索 ]"
+hero.publications:
+  es: "[ Todas las publicaciones ]"
+  zh: "[ 查看全部论文 ]"
+research.heading:
+  es: Investigación
+  zh: 研究
+research.topics:
+  es: Temas de investigación
+  zh: 研究方向
+research.paper:
+  es: Ver artículo
+  zh: 查看论文
+research.I.label:
+  es: Capas
+  zh: 网络层
+research.I.title:
+  es: <span>I</span> Trayectorias de representación
+  zh: <span>I</span> 表征轨迹
+research.I.question:
+  es: ¿Qué se pierde en el camino a <em>la última capa?</em>
+  zh: 到达<em>最后一层</em>时，哪些信息已经丢失？
+research.I.summary:
+  es: Sigo una imagen capa a capa para ver qué pistas ayudan a identificarla y cuáles se pierden al final.
+  zh: 我逐层追踪图像的表征，找出哪些有助于辨认图像的线索在最后一层消失了。
+research.II.label:
+  es: Atípicos
+  zh: 异常样本
+research.II.title:
+  es: <span>II</span> Detección fuera de distribución
+  zh: <span>II</span> 分布外检测
+research.II.question:
+  es: ¿Sabe un modelo cuándo ve <em>algo nuevo?</em>
+  zh: 模型能察觉自己看到了<em>新事物</em>吗？
+research.II.summary:
+  es: Voyager elige qué capas usar en cada imagen para detectar casos desconocidos que la última capa da por válidos.
+  zh: Voyager 为每张图像选择合适的层，识别出那些被最后一层误当作已知样本的陌生图像。
+research.III.label:
+  es: Máscaras
+  zh: 掩码
+research.III.title:
+  es: <span>III</span> Segmentación y selección latente
+  zh: <span>III</span> 图像分割与潜在特征选择
+research.III.question:
+  es: ¿Qué máscara delimita mejor <em>el objeto?</em>
+  zh: 哪张掩码最能勾勒出<em>物体的轮廓</em>？
+research.III.summary:
+  es: Estudio cómo elegir entre varias máscaras con las características que el modelo ya calcula, sin modificar sus pesos.
+  zh: 我研究如何利用模型已经算出的特征，从多张掩码中选出一张，同时保持模型权重不变。
+research.IV.label:
+  es: Razonar
+  zh: 推理
+research.IV.title:
+  es: <span>IV</span> Razonamiento en modelos de lenguaje
+  zh: <span>IV</span> 语言模型推理
+research.IV.question:
+  es: ¿En qué paso surge <em>el primer error?</em>
+  zh: 回答从哪一步开始<em>出错</em>？
+research.IV.summary:
+  es: Comparo los estados internos de un modelo de lenguaje al acertar y al fallar para ver cuándo se separan sus trayectorias.
+  zh: 我追踪语言模型的推理过程，观察它在答对和答错时的内部状态从哪一步开始分化。
+site.language:
+  es: Cambiar idioma
+  zh: 切换语言
+site.menu:
+  es: Menú de navegación
+  zh: 导航菜单
+site.search:
+  es: Buscar
+  zh: 搜索
+site.placeholder:
+  es: Escribe para buscar
+  zh: 输入关键词搜索
+site.social:
+  es: Contacto y redes
+  zh: 联系方式
+site.pages:
+  es: Navegación
+  zh: 导航
+site.home:
+  es: Inicio
+  zh: 首页
+site.mail:
+  es: Enviar correo
+  zh: 发送邮件
+site.bio:
+  es: Ignacio Meza de la Jara estudia cómo los modelos de visión reconocen imágenes desconocidas.
+  zh: 智利计算机科学家 Ignacio Meza de la Jara 研究视觉模型如何识别陌生图像。
+site.pubs:
+  es: Publicaciones y trabajo académico de Ignacio M. De la Jara.
+  zh: Ignacio M. De la Jara 的论文与学术成果。
+papers.views:
+  es: Vista de publicaciones
+  zh: 论文展示方式
+papers.covers:
+  es: Portadas
+  zh: 封面
+papers.list:
+  es: Lista
+  zh: 列表
+papers.filter:
+  es: Filtrar publicaciones
+  zh: 筛选论文
+papers.all:
+  es: Todas
+  zh: 全部
+papers.conference:
+  es: Congresos
+  zh: 会议论文
+papers.preprint:
+  es: Preprints
+  zh: 预印本
+papers.coverArts:
+  es: Portadas de las publicaciones
+  zh: 论文封面
+papers.carousel:
+  es: carrusel
+  zh: 轮播
+papers.prev:
+  es: Publicación anterior
+  zh: 上一篇论文
+papers.next:
+  es: Publicación siguiente
+  zh: 下一篇论文
+papers.choose:
+  es: Elegir publicación
+  zh: 选择论文
+papers.open:
+  es: Abrir
+  zh: 打开
+papers.show:
+  es: Mostrar
+  zh: 显示
+papers.zoom:
+  es: Ampliar la primera página de
+  zh: 放大论文首页
+papers.project:
+  es: Proyecto
+  zh: 项目
+papers.code:
+  es: Código
+  zh: 代码
+papers.abstract:
+  es: Resumen
+  zh: 摘要
+papers.cite:
+  es: Citar
+  zh: 引用
+papers.copy:
+  es: Copiar BibTeX
+  zh: 复制 BibTeX
+papers.copied:
+  es: Copiado
+  zh: 已复制
+papers.selected:
+  es: Texto seleccionado para copiar
+  zh: 已选中，可复制
+papers.arxiv:
+  es: Preprint de arXiv
+  zh: arXiv 预印本
+papers.voyager:
+  es: Voyager aprende a elegir una combinación de capas de CLIP para cada imagen. Así detecta ejemplos fuera de distribución sin modificar los pesos del modelo.
+  zh: Voyager 为每张图像选择不同的 CLIP 层组合，在冻结模型参数的情况下检测分布外样本。
+papers.level:
+  es: Evaluamos siete detectores en diecisiete conjuntos de datos y tres modelos de visión y lenguaje. El orden de rendimiento de los detectores sin ejemplos cambia entre entornos.
+  zh: 我们在 17 个数据集和 3 个视觉语言模型上评估了 7 种零样本分布外检测器，发现它们的性能排名在不同部署环境中会发生逆转。
+papers.paths:
+  es: Seguimos cada imagen a través de las capas del modelo. La secuencia de transformaciones conserva información que se pierde en la representación final.
+  zh: 我们逐层追踪同一样本的表征变化，发现这一计算路径保留了最终表征丢失的信息。
+reader.listen:
+  es: Escuchar
+  zh: 播放
+reader.pause:
+  es: Pausar
+  zh: 暂停
+reader.resume:
+  es: Reanudar
+  zh: 继续
+reader.name:
+  es: Escuchar el resumen
+  zh: 朗读摘要
+reader.voice:
+  es: Escuchar el resumen con voz sintética
+  zh: 使用合成语音朗读摘要
+reader.language:
+  es: Idioma del resumen
+  zh: 摘要语言
+reader.position:
+  es: Posición de la lectura
+  zh: 朗读进度
+reader.error:
+  es: Audio no disponible. Vuelve a intentarlo o abre el resumen.
+  zh: 暂时无法播放。请重试或展开下方摘要。
+site.missing:
+  es: Página no encontrada
+  zh: 找不到页面
+site.missingDesc:
+  es: Esta página no existe.
+  zh: 这个页面不存在。
+site.redirect:
+  es: Volverás al inicio en tres segundos. Si no ocurre, abre la <a href="/">portada</a>.
+  zh: 三秒后将返回首页。若未自动跳转，请点击<a href="/">首页</a>。
+papers.note.voyager:
+  es: Versión final
+  zh: 终稿
+papers.note.truth:
+  es: Presentación destacada en la conferencia principal de ACL 2026
+  zh: ACL 2026 主会亮点论文

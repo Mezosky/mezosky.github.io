@@ -1,0 +1,246 @@
+Basics:
+  es: Datos personales
+  zh: 基本信息
+Name:
+  es: Nombre
+  zh: 姓名
+Label:
+  es: Perfil
+  zh: 身份
+PhD Candidate, Computer Science — Computer Vision & Machine Learning Research:
+  es: Doctorando en Ciencias de la Computación. Investigación en visión por computador y aprendizaje automático
+  zh: 计算机科学博士候选人，研究方向为计算机视觉和机器学习
+Email:
+  es: Correo electrónico
+  zh: 电子邮箱
+Phone:
+  es: Teléfono
+  zh: 电话
+Url:
+  es: Sitio web
+  zh: 个人网站
+Summary:
+  es: Resumen
+  zh: 简介
+PhD researcher at the Australian Institute for Machine Learning (University of Adelaide) working on the reliability of vision-language models, out-of-distribution detection, and mechanistic interpretability of large language models. Author of six papers submitted or published at NeurIPS, ACL, WACV, and an ICCV workshop, several with measurable double-digit accuracy gains over prior state of the art. Complements this research with hands-on experience shipping machine learning systems to production, including fraud-detection and credit-risk models deployed at a national bank, and with teaching graduate-level machine learning and MLOps as a part-time university lecturer.:
+  es: Investigador doctoral en el Australian Institute for Machine Learning de la University of Adelaide. Estudia la fiabilidad de los modelos de visión y lenguaje, la detección fuera de distribución y la interpretabilidad mecanicista de los grandes modelos de lenguaje. Es autor de seis artículos presentados o publicados en NeurIPS, ACL, WACV y un taller de ICCV. Varios de estos trabajos mejoran la exactitud en dos dígitos frente a los mejores métodos previos. También ha llevado a producción modelos de detección de fraude y riesgo crediticio en un banco de alcance nacional y ha impartido clases de aprendizaje automático y MLOps en posgrado como profesor a tiempo parcial.
+  zh: 在 University of Adelaide 的 Australian Institute for Machine Learning 攻读博士，研究视觉语言模型的可靠性、分布外检测和大语言模型的机制可解释性。已向 NeurIPS、ACL、WACV 和 ICCV 研讨会投稿或发表六篇论文，其中多项工作的准确率较此前最佳方法取得两位数提升。曾在一家全国性银行部署欺诈检测和信用风险模型，也曾担任兼职大学讲师，向研究生讲授机器学习和 MLOps。
+Work:
+  es: Experiencia laboral
+  zh: 工作经历
+2024.08 - Present:
+  es: 2024.08 - Actualidad
+  zh: 2024.08 至今
+Adelaide, Australia:
+  es: Adelaida, Australia
+  zh: 澳大利亚阿德莱德
+PhD Researcher:
+  es: Investigador doctoral
+  zh: 博士研究生
+Lead independent research on out-of-distribution detection, vision-language model adaptation, and LLM interpretability, producing six papers submitted to NeurIPS, ACL, and WACV within the first two years of candidature.:
+  es: Investigación independiente sobre detección fuera de distribución, adaptación de modelos de visión y lenguaje e interpretabilidad de grandes modelos de lenguaje. Durante los dos primeros años de doctorado presentó seis artículos a NeurIPS, ACL y WACV.
+  zh: 独立开展分布外检测、视觉语言模型适配和大语言模型可解释性研究。博士前两年向 NeurIPS、ACL 和 WACV 共提交六篇论文。
+Part-Time Lecturer:
+  es: Profesor a tiempo parcial
+  zh: 兼职讲师
+MSc in Data Science, University of Chile:
+  es: Magíster en Ciencia de Datos, Universidad de Chile
+  zh: University of Chile 数据科学硕士项目
+"Taught advanced Python, machine learning, and MLOps to graduate students, after being promoted from teaching assistant to part-time professor in 2023 (course materials: github.com/MDS7202/MDS7202).":
+  es: Impartió clases de Python avanzado, aprendizaje automático y MLOps a estudiantes de posgrado, tras pasar de ayudante a profesor a tiempo parcial en 2023. Material del curso en github.com/MDS7202/MDS7202.
+  zh: 2023 年从助教晋升为兼职讲师，为研究生讲授高级 Python、机器学习和 MLOps。课程资料见 github.com/MDS7202/MDS7202。
+Data Scientist / Machine Learning Engineer:
+  es: Científico de datos e ingeniero de aprendizaje automático
+  zh: 数据科学家兼机器学习工程师
+Built anomaly-detection models (isolation forests, k-means clustering) for production fraud detection.:
+  es: Desarrolló modelos de detección de anomalías con bosques de aislamiento y agrupamiento k-means para detectar fraude en producción.
+  zh: 使用孤立森林和 k-means 聚类开发异常检测模型，用于生产环境中的欺诈检测。
+Assessed client credit risk using gradient-boosting models as a financial risk analyst at Mach-BCI.:
+  es: Como analista de riesgo financiero en Mach-BCI, evaluó el riesgo crediticio de los clientes mediante modelos de potenciación por gradiente.
+  zh: 在 Mach-BCI 担任金融风险分析师，使用梯度提升模型评估客户信用风险。
+Designed and shipped an internal financial-risk Python library adopted by the data science team.:
+  es: Diseñó e implementó una biblioteca interna de Python para evaluar el riesgo financiero que adoptó el equipo de ciencia de datos.
+  zh: 设计并交付内部金融风险分析 Python 库，供数据科学团队使用。
+Research Assistant:
+  es: Asistente de investigación
+  zh: 研究助理
+Applied language models to study topic variation on a New Zealand donation platform.:
+  es: Utilizó modelos de lenguaje para analizar cómo variaban los temas en una plataforma de donaciones de Nueva Zelanda.
+  zh: 利用语言模型研究新西兰一个捐款平台上的话题变化。
+Education:
+  es: Formación académica
+  zh: 教育背景
+PhD:
+  es: Doctorado
+  zh: 博士
+Computer Science & Mathematics:
+  es: Ciencias de la Computación y Matemáticas
+  zh: 计算机科学与数学
+Australian Institute for Machine Learning (AIML). Naval Group-funded scholarship.:
+  es: Australian Institute for Machine Learning (AIML). Beca financiada por Naval Group.
+  zh: Australian Institute for Machine Learning（AIML）。获 Naval Group 资助的奖学金。
+"Focus: computer vision, out-of-distribution detection, VLM/LLM reliability.":
+  es: Investigación en visión por computador, detección fuera de distribución y fiabilidad de modelos de visión y lenguaje y grandes modelos de lenguaje.
+  zh: 研究方向包括计算机视觉、分布外检测以及视觉语言模型和大语言模型的可靠性。
+M.S.:
+  es: Magíster
+  zh: 理学硕士
+Computer Science:
+  es: Ciencias de la Computación
+  zh: 计算机科学
+Graduated with highest honors; ranked top student in the Master's in Computer Science program.:
+  es: Se graduó con distinción máxima y obtuvo el primer lugar de su promoción en el Magíster en Ciencias de la Computación.
+  zh: 以最高荣誉毕业，在计算机科学硕士项目中排名第一。
+B.Eng.:
+  es: Ingeniería
+  zh: 工学学士
+Civil Electrical Engineering:
+  es: Ingeniería Civil Eléctrica
+  zh: 电气工程
+Graduated with maximum distinction.:
+  es: Se tituló con distinción máxima.
+  zh: 以最高荣誉毕业。
+Awards:
+  es: Premios y distinciones
+  zh: 奖项与荣誉
+Naval Group Scholarship:
+  es: Beca Naval Group
+  zh: Naval Group 奖学金
+Funds PhD studies at the Australian Institute for Machine Learning, University of Adelaide.:
+  es: Financia los estudios de doctorado en el Australian Institute for Machine Learning de la University of Adelaide.
+  zh: 资助在 University of Adelaide 的 Australian Institute for Machine Learning 攻读博士学位。
+Graduated with maximum distinction:
+  es: Título con distinción máxima
+  zh: 以最高荣誉毕业
+B.Eng. Electrical Engineering.:
+  es: Ingeniería Civil Eléctrica.
+  zh: 电气工程学士。
+Top student, M.S. Computer Science:
+  es: Primer lugar del Magíster en Ciencias de la Computación
+  zh: 计算机科学硕士项目第一名
+Graduated with highest honors.:
+  es: Se graduó con los máximos honores.
+  zh: 以最高荣誉毕业。
+Outstanding student, three consecutive years:
+  es: Estudiante destacado durante tres años consecutivos
+  zh: 连续三年获评优秀学生
+Publications:
+  es: Publicaciones
+  zh: 论文
+ACL 2026 — spotlight, main conference:
+  es: ACL 2026 — presentación destacada en la conferencia principal
+  zh: ACL 2026 主会亮点报告
+Modeled transformer inference as a geometric trajectory rather than a static activation, distinguishing valid from spurious reasoning purely from layer-wise displacement; outperformed conventional linear probing on dense and Mixture-of-Experts LLMs across commonsense reasoning, question answering, and toxicity-detection benchmarks.:
+  es: Representó la inferencia de un transformer como una trayectoria geométrica. El desplazamiento entre capas bastó para distinguir el razonamiento válido del espurio. El método superó a los clasificadores lineales convencionales en modelos de lenguaje densos y de mezcla de expertos en pruebas de sentido común, respuesta a preguntas y detección de toxicidad.
+  zh: 将 Transformer 推理过程建模为几何轨迹，仅凭逐层位移就能区分有效推理和伪推理。在常识推理、问答和有害内容检测基准上，该方法在稠密和混合专家大语言模型中的表现均优于传统线性探针。
+Replaced fixed layer-fusion rules with a lightweight, per-input router over CLIP's layer depth; achieved 18.86 FPR@95 on ImageNet-1K, beating the strongest prompt-learning baseline by 8.8 points, while training ~20x faster (under 1 GB memory, ~2 minutes).:
+  es: Desarrolló un enrutador ligero que elige las capas de CLIP para cada entrada. En ImageNet-1K logró un FPR@95 de 18,86, una mejora de 8,8 puntos frente al mejor método de aprendizaje de prompts. El entrenamiento fue unas 20 veces más rápido y requirió unos dos minutos y menos de 1 GB de memoria.
+  zh: 采用轻量级路由器为每个输入选择 CLIP 层，取代固定的层融合规则。在 ImageNet-1K 上，FPR@95 为 18.86，比最强的提示学习基线低 8.8 个百分点。训练速度约为基线的 20 倍，耗时约两分钟，内存占用不到 1 GB。
+NeurIPS 2026 — under review:
+  es: NeurIPS 2026 — en revisión
+  zh: NeurIPS 2026 审稿中
+Trained a small selector on cached, frozen segmenter outputs to recover masks the deployed selection rule suppresses; improved Mask2Former, MaskDINO, and OneFormer by up to +7.41 mIoU on ADE20K/COCO and SAM 3 by +9.4 prompt-IoU points across eight domains, with no backbone changes or retraining.:
+  es: Entrenó un selector ligero con las salidas almacenadas de un modelo de segmentación congelado para recuperar máscaras que la regla habitual descartaba. Sin modificar ni reentrenar el modelo base, mejoró hasta 7,41 puntos de mIoU en Mask2Former, MaskDINO y OneFormer en ADE20K y COCO. En SAM 3, la mejora fue de 9,4 puntos de prompt-IoU en ocho dominios.
+  zh: 利用冻结分割模型的缓存输出训练小型选择器，找回原有选择规则过滤掉的掩码。无需修改或重新训练骨干网络，Mask2Former、MaskDINO 和 OneFormer 在 ADE20K 和 COCO 上的 mIoU 最高提升 7.41 个点，SAM 3 在八个领域的 prompt-IoU 提升 9.4 个点。
+Bypassed the prompt-realizable embedding constraint by searching text-embedding space directly; delivered +7.75 mIoU average on SAM 3 (up to +16.18 under domain mismatch), with gains transferring to CLIP, Perception Encoder, and SigLIP.:
+  es: Exploró directamente el espacio de representaciones textuales, más allá de las que puede generar un prompt. En SAM 3, la mIoU mejoró 7,75 puntos en promedio y hasta 16,18 cuando los dominios no coincidían. Las mejoras también se observaron en CLIP, Perception Encoder y SigLIP.
+  zh: 直接搜索文本嵌入空间，突破只能使用提示词生成嵌入的限制。在 SAM 3 上，mIoU 平均提升 7.75 个点，领域不匹配时最高提升 16.18 个点。该方法在 CLIP、Perception Encoder 和 SigLIP 上也取得了提升。
+Showed that intermediate transformer layers carry complementary out-of-distribution signal and introduced a training-free, entropy-based criterion to select them; improved detection accuracy by up to 10% (far-OOD) and 7% (near-OOD) over state-of-the-art training-free methods across seven backbones (CLIP, DINOv2, MAE, MoCo-v3, SigLIP-v2, Perception Encoder, supervised ViT).:
+  es: Demostró que las capas intermedias de los transformers aportan señales complementarias para detectar muestras fuera de distribución. Propuso un criterio basado en la entropía para elegirlas sin entrenamiento. Frente a los mejores métodos sin entrenamiento, la exactitud mejoró hasta un 10 % en far-OOD y un 7 % en near-OOD en siete arquitecturas (CLIP, DINOv2, MAE, MoCo-v3, SigLIP-v2, Perception Encoder y ViT supervisado).
+  zh: 发现 Transformer 中间层为分布外检测提供互补信号，并提出无需训练的熵准则来选择这些层。在七种骨干网络（CLIP、DINOv2、MAE、MoCo-v3、SigLIP-v2、Perception Encoder 和有监督的 ViT）上，与此前最佳的免训练方法相比，远分布外检测准确率最高提升 10%，近分布外检测准确率最高提升 7%。
+ICCV 2023 Workshops:
+  es: Talleres de ICCV 2023
+  zh: ICCV 2023 研讨会
+Skills:
+  es: Competencias
+  zh: 技能
+Research:
+  es: Investigación
+  zh: 研究
+Out-of-Distribution Detection:
+  es: Detección fuera de distribución
+  zh: 分布外检测
+Vision-Language Models:
+  es: Modelos de visión y lenguaje
+  zh: 视觉语言模型
+LLM Interpretability:
+  es: Interpretabilidad de grandes modelos de lenguaje
+  zh: 大语言模型可解释性
+Segmentation:
+  es: Segmentación
+  zh: 图像分割
+Computer Vision:
+  es: Visión por computador
+  zh: 计算机视觉
+Languages:
+  es: Idiomas
+  zh: 语言
+ML / DL:
+  es: Aprendizaje automático y profundo
+  zh: 机器学习与深度学习
+Data & Analysis:
+  es: Datos y análisis
+  zh: 数据与分析
+Cloud & DevOps:
+  es: Nube y DevOps
+  zh: 云计算与 DevOps
+Other:
+  es: Otros
+  zh: 其他
+Spanish:
+  es: Español
+  zh: 西班牙语
+Native:
+  es: Lengua materna
+  zh: 母语
+English:
+  es: Inglés
+  zh: 英语
+Professional Working Proficiency:
+  es: Competencia profesional
+  zh: 可作为工作语言
+Interests:
+  es: Intereses
+  zh: 兴趣方向
+Out-of-distribution detection:
+  es: Detección fuera de distribución
+  zh: 分布外检测
+Vision-language model reliability:
+  es: Fiabilidad de los modelos de visión y lenguaje
+  zh: 视觉语言模型的可靠性
+Mechanistic interpretability:
+  es: Interpretabilidad mecanicista
+  zh: 机制可解释性
+Teaching:
+  es: Docencia
+  zh: 教学
+Graduate machine learning:
+  es: Aprendizaje automático en posgrado
+  zh: 研究生机器学习课程
+Scientific communication:
+  es: Comunicación científica
+  zh: 科学传播
+Projects:
+  es: Proyectos
+  zh: 项目
+Wheat Seed Segmentation:
+  es: Segmentación de granos de trigo
+  zh: 小麦籽粒分割
+University of Nottingham. Image segmentation of wheat seed components (aleurone, germ, endosperm).:
+  es: University of Nottingham. Segmentación en imágenes de las partes del grano de trigo (aleurona, germen y endospermo).
+  zh: University of Nottingham。对小麦籽粒图像中的糊粉层、胚和胚乳进行分割。
+LLM Memorization & Data Extraction:
+  es: Memorización y extracción de datos en grandes modelos de lenguaje
+  zh: 大语言模型的记忆与数据提取
+University of Adelaide. Studied extraction of memorized training data from large language models and the resulting privacy risks.:
+  es: University of Adelaide. Estudió cómo extraer datos de entrenamiento memorizados por grandes modelos de lenguaje y los riesgos para la privacidad que esto implica.
+  zh: University of Adelaide。研究如何从大语言模型中提取其记住的训练数据，以及由此产生的隐私风险。
+Teaching material and course work for the MSc in Data Science course at the University of Chile.:
+  es: Material docente y trabajos del curso del Magíster en Ciencia de Datos de la Universidad de Chile.
+  zh: University of Chile 数据科学硕士项目的课程教材和作业。
+Research-oriented work around temporal video grounding and video representations.:
+  es: Investigación sobre localización temporal en videos y representaciones de video.
+  zh: 研究视频时序定位与视频表征。
+Programming languages:
+  es: Lenguajes
+  zh: 编程语言

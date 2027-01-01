@@ -491,3 +491,116 @@ ninja-keys::part(ninja-input) {
     transition: none;
   }
 }
+
+/* The same native language menu is available before and after entry. */
+.site-language {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: none;
+  color: var(--atelier-ivory);
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+.site-language[hidden] {
+  display: none;
+}
+.site-language select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+.site-language:hover,
+.site-language:focus-within {
+  color: var(--atelier-bronze-bright);
+}
+.site-language:focus-within {
+  outline: 1px solid currentColor;
+  outline-offset: -4px;
+  border-radius: 50%;
+}
+.atelier-entry .site-language {
+  position: absolute;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: var(--atelier-gutter);
+}
+.navbar .site-language {
+  order: 2;
+  margin-left: 0.4rem;
+  margin-right: -0.6rem;
+}
+@media (max-width: 575.98px) {
+  .navbar .site-language {
+    order: 0;
+    margin-left: auto;
+    margin-right: 0;
+  }
+  .navbar .site-language:not([hidden]) + .navbar-toggler {
+    margin-left: 0 !important;
+  }
+}
+@media (max-width: 23em), (min-width: 576px) and (max-width: 53em) {
+  .navbar .atelier-brand__full {
+    display: none;
+  }
+  .navbar .atelier-brand__mark {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (min-width: 576px) and (max-width: 62em) {
+  .atelier-nav__index {
+    display: none;
+  }
+  .atelier-nav {
+    gap: 1.8vw;
+  }
+}
+html[lang="zh"] .atelier-prose,
+.paper-abstract p[lang="zh"] {
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  line-height: 1.9;
+}
+html[lang="zh"] .depth-study h3 em {
+  font-style: normal;
+  color: var(--atelier-bronze-bright);
+}
+@media (max-width: 30em) {
+  html[lang="es"] .atelier-section__title,
+  html[lang="es"] .paper-mast .atelier-section__title {
+    font-size: 6.8vw;
+  }
+  html[lang="es"] .paper-filter {
+    gap: 0.68rem;
+    font-size: 0.76rem;
+  }
+  html[lang="es"] .depth-choices button {
+    font-size: 0.7rem;
+  }
+}
+
+/* Keep a translated CV readable without a horizontally scrolling table. */
+.cv .table-cv-map td {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 48em) {
+  .cv .table-cv-map tr {
+    display: grid;
+    gap: 0.15rem;
+    margin-bottom: 0.9rem;
+  }
+  .cv .table-cv-map td {
+    display: block;
+    padding: 0 !important;
+    line-height: 1.6;
+  }
+  .cv .table-cv-map td:first-child {
+    color: var(--atelier-bronze-bright);
+    font-size: 0.85rem;
+  }
+}

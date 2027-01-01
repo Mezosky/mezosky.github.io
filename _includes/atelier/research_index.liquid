@@ -1,6 +1,6 @@
 <div class="depth-atlas">
   <canvas class="depth-field" width="1000" height="800" aria-hidden="true"></canvas>
-  <div class="depth-choices" role="tablist" aria-label="Research topics" hidden>
+  <div class="depth-choices" role="tablist" aria-label="Research topics" data-i18n-aria-label="research.topics" hidden>
     {% for theme in site.data.research %}
       <button
         type="button"
@@ -40,24 +40,28 @@
               <circle cx="61" cy="9" r="2.6" fill="currentColor"/><circle cx="61" cy="37" r="2.5"/>
           {% endcase %}
         </svg>
-        {{ theme.label }}
+        <span data-i18n="research.{{ theme.index }}.label">{{ theme.label }}</span>
       </button>
     {% endfor %}
   </div>
   <div class="depth-studies">
     {% for theme in site.data.research %}
       <article class="depth-study" id="study-{{ theme.index }}">
-        <p class="depth-name">
+        <p class="depth-name" data-i18n-html="research.{{ theme.index }}.title">
           <span>{{ theme.index }}</span> {{ theme.title }}
         </p>
-        <h3>
+        <h3 data-i18n-html="research.{{ theme.index }}.question">
           {{ theme.question }}
           <em>{{ theme.emphasis }}</em>
         </h3>
-        <p class="depth-copy">{{ theme.summary }}</p>
+        <p class="depth-copy" data-i18n="research.{{ theme.index }}.summary">{{ theme.summary }}</p>
         {% if theme.paper %}
           <a href="{{ '/publications/' | relative_url }}#{{ theme.paper }}" class="depth-paper">
-            {{ theme.link }}
+            {% if theme.index == 'I' %}
+              <span data-i18n="research.paper">{{ theme.link }}</span>
+            {% else %}
+              {{ theme.link }}
+            {% endif %}
             <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
               <path d="M4 16 16 4M5 4h11v11"/>
             </svg>

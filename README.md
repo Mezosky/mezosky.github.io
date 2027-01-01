@@ -184,12 +184,27 @@ Edit:
 - `_data/navigation.yml` and `_data/research.yml` for the nav and research themes
 - `_layouts/about.liquid` only to add, remove or reorder whole sections
 
+### Languages
+
+English is the source language. Add a `data-i18n` key to plain text elements and put their Spanish
+and simplified Chinese versions in `_data/translations.yml`. Use `data-i18n-html` only for trusted
+inline markup. Keep the web CV entries in `_data/cv_text.yml` keyed to the matching English resume
+text. The globe remembers the visitor’s choice locally. The abstract language can be changed
+independently for the current shelf.
+
 ### Add or update publications
 
 The homepage and archive use the same record shelf. To give a paper a cover, put a square WebP in
 `assets/img/sleeves/` and map its bibliography key to the filename without the extension in `_data/sleeves.yml`.
 Optional animations in `assets/js/sleeves.js` use that same name and a 960 × 960 drawing area.
 The static print remains visible for readers who prefer reduced motion.
+
+The arrows and keyboard move between covers. To add narration, put the original English abstract in
+`_bibliography/papers.bib` and use the sleeve name as a key in `_data/abstracts.yml`. Include the Spanish
+and simplified Chinese translations, the three durations in seconds, and the matching
+`assets/abstracts/<sleeve>-{en,zh,es}.mp3` files. The existing readings use synthesized voices from
+Kokoro-82M. The player loads only the chosen recording after a click. A paper without a narration
+entry still has the usual text view.
 
 Edit:
 

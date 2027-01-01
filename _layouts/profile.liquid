@@ -15,7 +15,7 @@ layout: default
           <path d="M12 12V3.5"/>
         </svg>
         <time data-zone="{{ page.timezone }}" hidden></time>
-        {{ page.location }}
+        <span data-i18n="profile.location">{{ page.location }}</span>
       </p>
     </div>
   </header>
@@ -28,7 +28,7 @@ layout: default
 </article>
 {% if page.backdrop == 'medusa' %}
   <details class="about-credit">
-    <summary>Artwork credit</summary>
+    <summary data-i18n="profile.credit">Artwork credit</summary>
     {% include atelier/colophon.liquid %}
   </details>
 {% endif %}

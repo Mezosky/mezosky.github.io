@@ -3,53 +3,109 @@
   <header class="paper-mast">
     {% if include.selected %}
       <span class="atelier-section__index" aria-hidden="true" data-scramble>02</span>
-      <h2 class="atelier-section__title" id="publications-title" data-scramble>Publications</h2>
+      <h2 class="atelier-section__title" id="publications-title" data-i18n="nav.publications" data-scramble>Publications</h2>
     {% else %}
-      <h1 class="post-title" data-scramble>{{ page.title }}</h1>
+      <h1 class="post-title" data-i18n="nav.publications" data-scramble>{{ page.title }}</h1>
     {% endif %}
-    <div class="paper-views" role="group" aria-label="Publication view" hidden>
-      <button type="button" data-view="covers" aria-label="Cover view" aria-pressed="true" title="Cover view">
+    <div class="paper-views" role="group" aria-label="Publication view" data-i18n-aria-label="papers.views" hidden>
+      <button
+        type="button"
+        data-view="covers"
+        aria-label="Cover view"
+        data-i18n-aria-label="papers.covers"
+        aria-pressed="true"
+        title="Cover view"
+        data-i18n-title="papers.covers"
+      >
         <svg viewBox="0 0 24 20" aria-hidden="true">
           <path d="M6 4h12v12H6zM3 5 1 6v8l2 1M21 5l2 1v8l-2 1"/>
         </svg>
-        <span>Covers</span>
+        <span data-i18n="papers.covers">Covers</span>
       </button>
-      <button type="button" data-view="list" aria-label="List view" aria-pressed="false" title="List view">
+      <button
+        type="button"
+        data-view="list"
+        aria-label="List view"
+        data-i18n-aria-label="papers.list"
+        aria-pressed="false"
+        title="List view"
+        data-i18n-title="papers.list"
+      >
         <svg viewBox="0 0 24 20" aria-hidden="true">
           <path d="M2 4h2m4 0h14M2 10h2m4 0h14M2 16h2m4 0h14"/>
         </svg>
-        <span>List</span>
+        <span data-i18n="papers.list">List</span>
       </button>
     </div>
   </header>
   {% unless include.selected %}
     <div class="paper-tools">
-      <div class="paper-filter" role="group" aria-label="Filter publications" hidden>
-        <button type="button" data-kind="all" aria-pressed="true">All<span></span></button>
-        <button type="button" data-kind="conference" aria-pressed="false">Conferences<span></span></button>
-        <button type="button" data-kind="preprint" aria-pressed="false">Preprints<span></span></button>
+      <div class="paper-filter" role="group" aria-label="Filter publications" data-i18n-aria-label="papers.filter" hidden>
+        <button type="button" data-kind="all" aria-pressed="true"><span data-i18n="papers.all">All</span><span class="paper-count"></span></button>
+        <button type="button" data-kind="conference" aria-pressed="false">
+          <span data-i18n="papers.conference">Conferences</span><span class="paper-count"></span>
+        </button>
+        <button type="button" data-kind="preprint" aria-pressed="false">
+          <span data-i18n="papers.preprint">Preprints</span><span class="paper-count"></span>
+        </button>
       </div>
       {% if site.scholar_userid %}
         <a class="paper-scholar" href="https://scholar.google.com/citations?user={{ site.scholar_userid }}"
-          >Google Scholar {% include atelier/paper-icon.liquid icon="external" -%}
+          ><span data-i18n="profile.scholar">Google Scholar</span> {% include atelier/paper-icon.liquid icon="external" -%}
         </a>
       {% endif %}
     </div>
   {% endunless %}
-  <div class="paper-flow" role="region" aria-label="Publication covers" aria-roledescription="carousel" hidden>
+  <div
+    class="paper-flow"
+    role="region"
+    aria-label="Publication covers"
+    data-i18n-aria-label="papers.coverArts"
+    aria-roledescription="carousel"
+    data-i18n-aria-roledescription="papers.carousel"
+    hidden
+  >
     <div class="sleeve-stage"></div>
     <div class="sleeve-nav">
-      <button type="button" class="sleeve-prev" aria-label="Previous paper">
+      <button type="button" class="sleeve-prev" aria-label="Previous paper" data-i18n-aria-label="papers.prev" aria-keyshortcuts="ArrowLeft">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="m15 4-8 8 8 8"/>
         </svg>
       </button>
-      <div class="sleeve-steps" role="group" aria-label="Choose a paper"></div>
-      <button type="button" class="sleeve-next" aria-label="Next paper">
+      <div class="sleeve-steps" role="group" aria-label="Choose a paper" data-i18n-aria-label="papers.choose"></div>
+      <button type="button" class="sleeve-next" aria-label="Next paper" data-i18n-aria-label="papers.next" aria-keyshortcuts="ArrowRight">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="m9 4 8 8-8 8"/>
         </svg>
       </button>
+    </div>
+    <div class="abstract-reader" role="group" aria-label="Listen to the abstract" data-i18n-aria-label="reader.name" hidden>
+      <button type="button" class="abstract-toggle" title="Listen to the abstract · Synthetic voice" data-i18n-title="reader.voice">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path class="abstract-play" d="M3 1.5 14 8 3 14.5z"/>
+          <path class="abstract-pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/>
+        </svg>
+        <span>Listen</span>
+      </button>
+      <input
+        type="range"
+        class="abstract-seek"
+        min="0"
+        max="1"
+        step="1"
+        value="0"
+        aria-label="Abstract playback position"
+        data-i18n-aria-label="reader.position"
+        disabled
+      >
+      <span class="abstract-time" aria-hidden="true"></span>
+      <div class="abstract-languages" role="group" aria-label="Abstract language" data-i18n-aria-label="reader.language">
+        <button type="button" lang="en" aria-label="English" title="English" aria-pressed="true">EN</button>
+        <button type="button" lang="zh" aria-label="普通话" title="中文 · Mandarin" aria-pressed="false">中文</button>
+        <button type="button" lang="es" aria-label="Español" title="Español" aria-pressed="false">ES</button>
+      </div>
+      <audio preload="none"></audio>
+      <span class="abstract-error" data-i18n="reader.error" role="alert" hidden>Audio unavailable. Try again or open the text below.</span>
     </div>
     <span class="sr-only" role="status" aria-atomic="true"></span>
   </div>

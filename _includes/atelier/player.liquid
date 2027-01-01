@@ -9,7 +9,15 @@
     {% assign sources = sources | push: entry %}
   {% endfor %}
 
-  <div class="atelier-player" data-player data-player-tracks="[{{ sources | join: ',' | escape }}]" role="group" aria-label="Music player" hidden>
+  <div
+    class="atelier-player"
+    data-player
+    data-player-tracks="[{{ sources | join: ',' | escape }}]"
+    role="group"
+    aria-label="Music player"
+    data-i18n-aria-label="music.player"
+    hidden
+  >
     <button type="button" data-player-toggle aria-label="Play">
       <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path class="player-play" d="M5 3.8Q5 2.4 6.3 3.1L17 9.2Q18.3 10 17 10.8L6.3 16.9Q5 17.6 5 16.2Z"/>

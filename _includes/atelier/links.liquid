@@ -1,18 +1,20 @@
-<ul class="atelier-links" aria-label="Contact and profiles">
+<ul class="atelier-links" aria-label="Contact and profiles" data-i18n-aria-label="profile.links">
   {% if site.email %}
     <li>
-      <a href="mailto:{{ site.email | encode_email }}">Email {% include atelier/paper-icon.liquid icon="external" %}</a>
+      <a href="mailto:{{ site.email | encode_email }}"
+        ><span data-i18n="profile.email">Email</span> {% include atelier/paper-icon.liquid icon="external" -%}
+      </a>
     </li>
   {% endif %}
   {% if page.cv_link != false %}
     <li>
-      <a href="{{ '/cv/' | relative_url }}">CV {% include atelier/paper-icon.liquid icon="paper" %}</a>
+      <a href="{{ '/cv/' | relative_url }}"><span data-i18n="profile.cv">CV</span> {% include atelier/paper-icon.liquid icon="paper" %}</a>
     </li>
   {% endif %}
   {% if site.scholar_userid %}
     <li>
       <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}"
-        >Google Scholar {% include atelier/paper-icon.liquid icon="external" -%}
+        ><span data-i18n="profile.scholar">Google Scholar</span> {% include atelier/paper-icon.liquid icon="external" -%}
       </a>
     </li>
   {% endif %}

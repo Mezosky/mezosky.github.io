@@ -246,7 +246,7 @@ footer.fixed-bottom {
   padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
 }
 
-@media (max-width: 47.9em) {
+@media (max-width: 47.9em), (orientation: landscape) and (max-height: 34em) {
   html {
     scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
   }

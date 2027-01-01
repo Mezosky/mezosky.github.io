@@ -11,7 +11,7 @@
       <p class="atelier-hero__statement" data-scramble>
         <span class="atelier-hero__prompt" aria-hidden="true">&gt;</span>
         {% for line in hero.statement %}
-          <span class="atelier-hero__statement-line">{{ line }}</span>
+          <span class="atelier-hero__statement-line" data-i18n="hero.line{{ forloop.index }}">{{ line }}</span>
         {% endfor %}
       </p>
     {% endif %}
@@ -34,13 +34,13 @@
     </h1>
 
     {% if hero.role %}
-      <p class="atelier-hero__role" data-scramble>{{ hero.role }}</p>
+      <p class="atelier-hero__role" data-i18n="hero.role" data-scramble>{{ hero.role }}</p>
     {% endif %}
   </div>
 
   {% assign first_section = site.data.navigation | first %}
   <a class="atelier-hero__scroll" href="{{ first_section.url | relative_url }}">
-    <span class="atelier-hero__scroll-label">[ {{ hero.scroll_label | default: 'Scroll to explore' }} ]</span>
+    <span class="atelier-hero__scroll-label" data-i18n="hero.scroll">[ {{ hero.scroll_label | default: 'Scroll to explore' }} ]</span>
     <span class="atelier-hero__scroll-arrow" aria-hidden="true">&darr;</span>
   </a>
 </section>

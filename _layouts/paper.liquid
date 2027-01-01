@@ -34,16 +34,16 @@
       {% if venue.url %}
         <a href="{{ venue.url }}" title="{{ entry.booktitle | escape }}">{{ entry.abbr }}</a>
       {% elsif kind == 'preprint' %}
-        arXiv preprint
+        <span class="preprint-label" data-i18n="papers.arxiv">arXiv preprint</span>
       {% else %}
         {{ entry.abbr | default: entry.journal | default: entry.booktitle }}
       {% endif %}
       <time class="sleeve-year">{{ entry.year }}</time>
       {% if entry.note -%}
-        <span>{{ entry.note }}</span>
+        <span data-i18n="papers.note.{{ sleeve }}">{{ entry.note }}</span>
       {%- endif %}
     </div>
-    <h3 id="{{ entry.key }}-title">
+    <h3 id="{{ entry.key }}-title" lang="en">
       {% if paper_url %}
         <a href="{{ paper_url }}">{{ entry.title }}</a>
       {% else %}
@@ -91,7 +91,7 @@
       {% endfor %}
     </p>
     {% if entry.summary %}
-      <p class="paper-summary">{{ entry.summary }}</p>
+      <p class="paper-summary" data-i18n="papers.{{ sleeve }}">{{ entry.summary }}</p>
     {% endif %}
     <div class="paper-actions">
       {% if pdf %}
@@ -101,33 +101,57 @@
         <a href="{{ preprint }}">arXiv {% include atelier/paper-icon.liquid icon="external" %}</a>
       {% endif %}
       {% if entry.website %}
-        <a href="{{ entry.website }}" data-no-page-transition>Project {% include atelier/paper-icon.liquid icon="external" %}</a>
+        <a href="{{ entry.website }}" data-no-page-transition
+          ><span data-i18n="papers.project">Project</span> {% include atelier/paper-icon.liquid icon="external" -%}
+        </a>
       {% endif %}
       {% if entry.code %}
-        <a href="{{ entry.code }}">{% include atelier/paper-icon.liquid icon="code" %}Code</a>
+        <a href="{{ entry.code }}">
+          {%- include atelier/paper-icon.liquid icon="code" -%}
+          <span data-i18n="papers.code">Code</span></a
+        >
       {% endif %}
       {% if entry.abstract %}
         <button type="button" aria-expanded="false" aria-controls="{{ entry.key }}-abstract">
-          Abstract {% include atelier/paper-icon.liquid icon="plus" %}
+          <span data-i18n="papers.abstract">Abstract</span> {% include atelier/paper-icon.liquid icon="plus" %}
         </button>
       {% endif %}
       {% if entry.bibtex_show %}
         <button type="button" aria-expanded="false" aria-controls="{{ entry.key }}-cite">
-          Cite {% include atelier/paper-icon.liquid icon="plus" %}
+          <span data-i18n="papers.cite">Cite</span> {% include atelier/paper-icon.liquid icon="plus" %}
         </button>
       {% endif %}
     </div>
   </div>
   {% if entry.abstract %}
     <div class="paper-panel paper-abstract" id="{{ entry.key }}-abstract" hidden>
-      <p>{{ entry.abstract }}</p>
+      {% assign readings = site.data.abstracts[sleeve] %}
+      {% if readings %}
+        {% assign languages = 'en,zh,es' | split: ',' %}
+        {% for language in languages %}
+          {% assign reading = readings[language] %}
+          {% assign track = sleeve | append: '-' | append: language | append: '.mp3' %}
+          <p
+            lang="{{ language }}"
+            data-track="{{ track | prepend: '/assets/abstracts/' | relative_url }}"
+            data-seconds="{{ reading.seconds }}"
+            {% unless language == 'en' %}
+              hidden
+            {% endunless %}
+          >
+            {{ reading.text | default: entry.abstract | escape }}
+          </p>
+        {% endfor %}
+      {% else %}
+        <p>{{ entry.abstract }}</p>
+      {% endif %}
     </div>
   {% endif %}
   {% if entry.bibtex_show %}
     <div class="paper-panel paper-citation" id="{{ entry.key }}-cite" hidden>
       <button type="button" data-copy-bib>
         {% include atelier/paper-icon.liquid icon="copy" -%}
-        <span aria-live="polite">Copy BibTeX</span>
+        <span aria-live="polite" data-i18n="papers.copy">Copy BibTeX</span>
       </button>
       <pre>{{ entry.bibtex | hideCustomBibtex | strip | escape }}</pre>
     </div>

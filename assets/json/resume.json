@@ -141,7 +141,7 @@
     },
     {
       "name": "Voyager: Learning to Select Layers for Reliable OOD Detection",
-      "publisher": "WACV 2027 — under review",
+      "publisher": "WACV 2027",
       "releaseDate": "2026",
       "summary": "Replaced fixed layer-fusion rules with a lightweight, per-input router over CLIP's layer depth; achieved 18.86 FPR@95 on ImageNet-1K, beating the strongest prompt-learning baseline by 8.8 points, while training ~20x faster (under 1 GB memory, ~2 minutes)."
     },
