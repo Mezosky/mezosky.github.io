@@ -106,7 +106,7 @@
 
   // The sea is a stack of etched profiles. Each frequency travels at its
   // own speed. Keep the irregularities tied to the paper to avoid flicker.
-  function waves(ctx) {
+  function waves(ctx, viewport) {
     var cols = 220,
       rows = 63;
     var ripples = [];
@@ -120,7 +120,14 @@
     return function (t) {
       ctx.fillStyle = "#131d30";
       ctx.fillRect(0, 399, 960, 561);
-      dot(ctx, 474, 491, 152, "#f2dbc4");
+      // The card has a flexible horizon. Keep the moon circular even
+      // when its canvas fills a tall phone or a wide landscape layout.
+      var ratio = viewport ? (viewport.clientHeight * 960) / (viewport.clientWidth * 448) : 1;
+      ctx.save();
+      ctx.translate(474, 491);
+      if (ratio > 0) ctx.scale(Math.min(1, ratio), Math.min(1, 1 / ratio));
+      dot(ctx, 0, 0, 152, "#f2dbc4");
+      ctx.restore();
       for (var i = 0; i < rows; i++) {
         var h = i / 62;
         var a = 4 * h + 0.43 * t,
@@ -371,4 +378,6 @@
       },
     };
   };
+  // The calling card shares the animated sea from Mysteries of the Deep.
+  window.atelierSleeves.waves = waves;
 })();

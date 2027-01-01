@@ -3,20 +3,22 @@ layout: default
 ---
 <article class="atelier-about{% if page.portrait == false %} without-portrait{% endif %}">
   <header class="about-heading">
-    <h1>{{ page.display_name | default: site.title }}</h1>
-    <p class="about-place">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" hidden>
-        <circle cx="12" cy="12" r="10"/>
-        <path d="M12 12V6"/>
-        <path d="M12 12V3.5"/>
-      </svg>
-      <time data-zone="{{ page.timezone }}" hidden></time>
-      {{ page.location }}
-    </p>
+    {% unless page.portrait == false %}
+      {% include atelier/portrait.liquid %}
+    {% endunless %}
+    <div class="about-heading__text">
+      <h1>{{ page.display_name | default: site.title }}</h1>
+      <p class="about-place">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" hidden>
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 12V6"/>
+          <path d="M12 12V3.5"/>
+        </svg>
+        <time data-zone="{{ page.timezone }}" hidden></time>
+        {{ page.location }}
+      </p>
+    </div>
   </header>
-  {% unless page.portrait == false %}
-    {% include atelier/portrait.liquid %}
-  {% endunless %}
   <div class="about-copy">
     <div class="atelier-prose">{{ content }}</div>
     {% if page.social %}

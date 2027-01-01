@@ -126,15 +126,21 @@
   // back to the classes it toggles if the plugin is not there.
   function closeMenu() {
     var menu = document.getElementById("navbarNav");
-    if (!menu || menu.className.indexOf("show") === -1) {
+    if (!menu) return;
+    var toggler = document.querySelector('[data-target="#navbarNav"]');
+    var bootstrap = window.jQuery && window.jQuery.fn && window.jQuery.fn.collapse;
+    // A nearby destination can arrive before the expanding menu finishes.
+    // Bootstrap ignores hide during that transition, leaving the heading covered.
+    if (bootstrap && menu.classList.contains("collapsing") && toggler && toggler.getAttribute("aria-expanded") === "true") {
+      window.jQuery(menu).one("shown.bs.collapse", closeMenu);
       return;
     }
-    if (window.jQuery && window.jQuery.fn && window.jQuery.fn.collapse) {
+    if (!menu.classList.contains("show")) return;
+    if (bootstrap) {
       window.jQuery(menu).collapse("hide");
       return;
     }
     menu.classList.remove("show");
-    var toggler = document.querySelector('[data-target="#navbarNav"]');
     if (toggler) {
       toggler.classList.add("collapsed");
       toggler.setAttribute("aria-expanded", "false");

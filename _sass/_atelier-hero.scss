@@ -352,3 +352,298 @@ body:not(.atelier-home) .ascii-field {
     padding-bottom: 3rem;
   }
 }
+
+/* A hidden sleeve for sharing a profile. Its scan area stays still. */
+body.atelier-home .atelier-brand,
+.atelier-hero,
+.about-heading h1 {
+  touch-action: manipulation;
+}
+body.atelier-home .atelier-brand,
+.atelier-hero__name,
+.about-heading h1 {
+  -webkit-user-select: none;
+  user-select: none;
+}
+html:has(.calling-card[open]),
+body:has(.calling-card[open]) {
+  overflow: hidden;
+}
+.calling-card {
+  --card-sea: #131d30;
+  --card-ink: #ffedcf;
+  --card-gold: #efc789;
+  --card-gutter: clamp(1.35rem, 5.7vw, 2rem);
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 0;
+  border: none;
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+  width: min(30rem, 66vh);
+  height: min(49rem, 95vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--card-sea);
+  color: var(--card-ink);
+  font-family: var(--atelier-mono);
+  box-shadow: 0 24px 96px rgba(0, 0, 0, 0.52);
+}
+.calling-card:not([open]),
+.calling-card [hidden] {
+  display: none;
+}
+.calling-card::backdrop {
+  background: rgba(6, 7, 10, 0.82);
+  backdrop-filter: blur(6px);
+}
+.calling-card__sheet {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  justify-items: center;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-height: 100%;
+  overflow: hidden;
+  padding: max(0.6rem, env(safe-area-inset-top)) var(--card-gutter) max(0.5rem, env(safe-area-inset-bottom));
+}
+.calling-card__sheet::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 223, 183, 0.22);
+}
+.calling-card__sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+.calling-card__sea {
+  position: relative;
+  width: calc(100% + 2 * var(--card-gutter));
+  grid-row: 4;
+  grid-column: 1;
+  min-height: 4.4rem;
+  mask-image: linear-gradient(to bottom, #000 86%, transparent);
+  align-self: stretch;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.calling-card__sea canvas {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.calling-card__school,
+.calling-card__close {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+.calling-card__school {
+  justify-self: start;
+  font-size: 0.78rem;
+  color: var(--card-gold);
+  letter-spacing: 0.05em;
+}
+.calling-card button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+.calling-card button[hidden] {
+  display: none;
+}
+.calling-card__close {
+  justify-self: end;
+  margin-right: -0.68rem;
+}
+.calling-card__identity {
+  grid-area: 2 / 1;
+  text-align: center;
+  margin: clamp(0.5rem, 1.7vh, 1.25rem) 0 clamp(1.1rem, 3.25vh, 1.85rem);
+}
+.calling-card__identity h2 {
+  margin: 0;
+  color: var(--card-ink);
+  font: 400 min(14vw, 7.4vh, 4rem) / 0.89 var(--atelier-serif);
+  letter-spacing: -0.038em;
+}
+.calling-card__identity h2 span {
+  display: block;
+}
+.calling-card__identity p {
+  margin: clamp(0.7rem, 2.1vh, 1.12rem) 0 0;
+  color: #d0d9e4;
+  line-height: 1.35;
+  font-size: clamp(0.73rem, 1.65vh, 0.87rem);
+}
+.calling-card__profile {
+  grid-area: 3 / 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.3rem;
+  color: var(--card-ink);
+}
+.calling-card__profile img {
+  display: block;
+  width: min(70vw, 33vh, 17.6rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 3px;
+}
+.calling-card__profile span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+}
+.calling-card__profile svg {
+  width: 0.9em;
+  height: 0.9em;
+  color: var(--card-gold);
+}
+.calling-card__actions {
+  grid-area: 5 / 1;
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 8vw, 3rem);
+  width: 100%;
+  padding: 0.35rem 0 0;
+}
+.calling-card__actions button {
+  font-size: 0.83rem;
+  gap: 0.54rem;
+  padding-inline: 0.3rem;
+}
+.calling-card__actions svg {
+  color: var(--card-gold);
+}
+.calling-card button:hover,
+.calling-card a:hover {
+  color: var(--card-gold);
+}
+.calling-card__actions input {
+  position: absolute;
+  width: 100%;
+  bottom: 100%;
+  font-size: 1rem;
+  padding: 0.5rem;
+}
+@media (max-width: 47.99em), (max-height: 32rem), (pointer: coarse) and (max-width: 64rem) {
+  .calling-card {
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    max-height: none;
+  }
+  .calling-card__sheet::after {
+    display: none;
+  }
+  .calling-card__identity h2 {
+    font-size: min(14vw, 7.6dvh, 5.1rem);
+  }
+  .calling-card__identity {
+    margin-block: 2.8dvh 3.8dvh;
+  }
+  .calling-card__profile img {
+    width: min(72vw, 34dvh, 23rem);
+  }
+}
+@media (max-height: 38rem) {
+  .calling-card__identity {
+    margin-block: 0.25rem 1rem;
+  }
+  .calling-card__identity p {
+    margin-top: 0.58rem;
+  }
+  .calling-card__profile {
+    gap: 0.4rem;
+  }
+  .calling-card__sea {
+    min-height: 2.9rem;
+  }
+}
+@media (orientation: landscape) and (max-height: 32rem), (orientation: landscape) and (pointer: coarse) and (max-width: 64rem) {
+  .calling-card__sheet {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr 1fr auto;
+    column-gap: 0.8rem;
+    padding-inline: max(var(--card-gutter), env(safe-area-inset-right), env(safe-area-inset-left));
+  }
+  .calling-card__school {
+    justify-self: center;
+    font-size: min(2vw, 0.78rem);
+  }
+  .calling-card__close {
+    grid-area: 1 / 2;
+    z-index: 1;
+  }
+  .calling-card__identity {
+    margin: 0;
+    align-self: center;
+  }
+  .calling-card__identity h2 {
+    font-size: min(7.2vw, 12dvh, 4.3rem);
+  }
+  .calling-card__identity p {
+    font-size: min(2vw, 0.84rem);
+    margin-top: 0.6rem;
+  }
+  .calling-card__profile {
+    grid-area: 1 / 2 / 5 / 3;
+    align-self: center;
+    margin: 0;
+    transform: translateY(0.75rem);
+  }
+  .calling-card__profile img {
+    width: min(33vw, 63dvh, 22rem);
+  }
+  .calling-card__sea {
+    grid-row: 3;
+    width: 108%;
+    mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent), linear-gradient(#000 82%, transparent);
+    mask-composite: intersect;
+  }
+  .calling-card__actions {
+    grid-area: 4 / 1;
+    gap: 0.75rem;
+    padding: 0;
+  }
+  .calling-card__actions button {
+    font-size: min(2vw, 0.78rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .calling-card[open] .calling-card__identity {
+    animation: calling-title 420ms ease-out;
+  }
+}
+@keyframes calling-title {
+  from {
+    transform: translateY(0.6rem);
+    opacity: 0;
+  }
+}
