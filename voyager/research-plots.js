@@ -268,4 +268,32 @@
   }
   window.addEventListener("hashchange", fromLink);
   fromLink();
+
+  // Loading the fonts and building the plots can shift an initial deep link.
+  // Respect any input from the reader while the first layout settles.
+  const initial = location.hash;
+  if (["#gallery", "#webcontex", "#webcontex-umap", "#routed-examples", "#sparse-experts", "#layer-use", "#demo"].includes(initial)) {
+    const target = get(initial);
+    // Avoid racing the browser's smooth fragment scroll to a stale position.
+    document.documentElement.classList.add("landing-on-figure");
+    const events = ["pointerdown", "wheel", "keydown", "touchstart", "hashchange"];
+    let interrupted = false;
+    const cancel = () => {
+      interrupted = true;
+    };
+    events.forEach((name) => window.addEventListener(name, cancel, { passive: true }));
+    window.addEventListener(
+      "load",
+      async () => {
+        await document.fonts.ready;
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        events.forEach((name) => window.removeEventListener(name, cancel));
+        document.documentElement.classList.remove("landing-on-figure");
+        if (!interrupted && initial === location.hash && target && !target.hidden) {
+          target.scrollIntoView({ block: "start", behavior: "instant" });
+        }
+      },
+      { once: true }
+    );
+  }
 })();

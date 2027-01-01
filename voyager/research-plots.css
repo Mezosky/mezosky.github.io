@@ -730,3 +730,21 @@
     animation: none;
   }
 }
+/* Keep the full results readable when the column selector cannot run. */
+.results:has(#shift-comparison[hidden]) .table-wrap {
+  overflow-x: auto;
+}
+.results:has(#shift-comparison[hidden]) .table-wrap table {
+  table-layout: auto;
+  min-width: 670px;
+}
+.results:has(#shift-comparison[hidden]) .table-wrap th:first-child {
+  width: auto;
+}
+.results:has(#shift-comparison[hidden]) .mobile-dataset,
+.results:has(#shift-comparison[hidden]) .results-toolbar label {
+  display: none !important;
+}
+html.landing-on-figure {
+  scroll-behavior: auto;
+}
