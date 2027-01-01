@@ -1,6 +1,6 @@
 ---
 ---
-{% comment %}Archive presentation of a Jekyll Scholar entry. Home uses the compact bib template.{% endcomment %}
+{% comment %}One Jekyll Scholar entry for both the cover and list views.{% endcomment %}
 {% assign kind = entry.type %}
 {% if entry.abbr == 'arXiv' %}
   {% assign kind = 'preprint' %}
@@ -19,7 +19,16 @@
 {% endif %}
 {% assign paper_url = pdf | default: preprint | default: entry.url | default: entry.website %}
 {% assign venue = site.data.venues[entry.abbr] %}
-<section class="paper" id="{{ entry.key }}" data-paper="{{ kind }}" aria-labelledby="{{ entry.key }}-title">
+{% assign sleeve = site.data.sleeves[entry.key] %}
+<section
+  class="paper"
+  id="{{ entry.key }}"
+  data-paper="{{ kind }}"
+  {% if sleeve %}
+    data-sleeve="{{ sleeve | prepend: '/assets/img/sleeves/' | append: '.webp' | relative_url }}"
+  {% endif %}
+  aria-labelledby="{{ entry.key }}-title"
+>
   <div class="paper-heading">
     <div class="paper-venue">
       {% if venue.url %}
@@ -29,6 +38,7 @@
       {% else %}
         {{ entry.abbr | default: entry.journal | default: entry.booktitle }}
       {% endif %}
+      <time class="sleeve-year">{{ entry.year }}</time>
       {% if entry.note -%}
         <span>{{ entry.note }}</span>
       {%- endif %}

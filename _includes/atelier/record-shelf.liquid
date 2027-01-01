@@ -1,0 +1,63 @@
+{% comment %}The list remains the source of each title, link, citation and reader view.{% endcomment %}
+<div class="paper-archive">
+  <header class="paper-mast">
+    {% if include.selected %}
+      <span class="atelier-section__index" aria-hidden="true" data-scramble>02</span>
+      <h2 class="atelier-section__title" id="publications-title" data-scramble>Publications</h2>
+    {% else %}
+      <h1 class="post-title" data-scramble>{{ page.title }}</h1>
+    {% endif %}
+    <div class="paper-views" role="group" aria-label="Publication view" hidden>
+      <button type="button" data-view="covers" aria-label="Cover view" aria-pressed="true" title="Cover view">
+        <svg viewBox="0 0 24 20" aria-hidden="true">
+          <path d="M6 4h12v12H6zM3 5 1 6v8l2 1M21 5l2 1v8l-2 1"/>
+        </svg>
+        <span>Covers</span>
+      </button>
+      <button type="button" data-view="list" aria-label="List view" aria-pressed="false" title="List view">
+        <svg viewBox="0 0 24 20" aria-hidden="true">
+          <path d="M2 4h2m4 0h14M2 10h2m4 0h14M2 16h2m4 0h14"/>
+        </svg>
+        <span>List</span>
+      </button>
+    </div>
+  </header>
+  {% unless include.selected %}
+    <div class="paper-tools">
+      <div class="paper-filter" role="group" aria-label="Filter publications" hidden>
+        <button type="button" data-kind="all" aria-pressed="true">All<span></span></button>
+        <button type="button" data-kind="conference" aria-pressed="false">Conferences<span></span></button>
+        <button type="button" data-kind="preprint" aria-pressed="false">Preprints<span></span></button>
+      </div>
+      {% if site.scholar_userid %}
+        <a class="paper-scholar" href="https://scholar.google.com/citations?user={{ site.scholar_userid }}"
+          >Google Scholar {% include atelier/paper-icon.liquid icon="external" -%}
+        </a>
+      {% endif %}
+    </div>
+  {% endunless %}
+  <div class="paper-flow" role="region" aria-label="Publication covers" aria-roledescription="carousel" hidden>
+    <div class="sleeve-stage"></div>
+    <div class="sleeve-nav">
+      <button type="button" class="sleeve-prev" aria-label="Previous paper">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m15 4-8 8 8 8"/>
+        </svg>
+      </button>
+      <div class="sleeve-steps" role="group" aria-label="Choose a paper"></div>
+      <button type="button" class="sleeve-next" aria-label="Next paper">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 4 8 8-8 8"/>
+        </svg>
+      </button>
+    </div>
+    <span class="sr-only" role="status" aria-atomic="true"></span>
+  </div>
+  <div class="paper-index">
+    {% if include.selected %}
+      {% bibliography --template paper --query @*[selected=true]* %}
+    {% else %}
+      {% bibliography --template paper %}
+    {% endif %}
+  </div>
+</div>

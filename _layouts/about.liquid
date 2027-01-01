@@ -17,15 +17,8 @@ layout: default
 
   {% if page.selected_papers %}
     <section class="atelier-section" id="publications" aria-labelledby="publications-title">
-      {%
-        include atelier/section.liquid
-        id="publications"
-        index="02"
-        title="Publications"
-        note="Selected work. Use Cite for ready-to-copy BibTeX."
-      %}
-      <div class="atelier-publications">{% include selected_papers.liquid %}</div>
-      <a class="atelier-more" href="{{ '/publications/' | relative_url }}">[ All publications ]</a>
+      {% include atelier/record-shelf.liquid selected=true %}
+      <a class="atelier-more" href="{{ '/publications/' | relative_url }}#list">[ All publications ]</a>
     </section>
   {% endif %}
 
