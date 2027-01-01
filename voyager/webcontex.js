@@ -9,28 +9,28 @@
     [
       "Define what counts as familiar",
       "Start with the known classes. On ImageNet, that means 1,000 names, including “daisy”.",
-      "The search needs no images or labels from the target outlier test set."
+      "The search needs no images or labels from the target outlier test set.",
     ],
     [
       "Find concepts outside the label set",
       "WordNet links words by meaning. We exclude known classes, their ancestors and their descendants. A candidate must be at least two links from the nearest known class.",
-      "“Rose” survives the filter and becomes a search term."
+      "“Rose” survives the filter and becomes a search term.",
     ],
     [
       "Search for photos",
       "We turn a surviving concept into queries such as “rose photo” and search Wikimedia Commons. We discard small, invalid or duplicate files within each retrieval batch.",
-      "The search term can match several subjects, as the three photos below show."
+      "The search term can match several subjects, as the three photos below show.",
     ],
     [
       "Save the scores once",
       "Frozen CLIP extracts features and layer scores for both the known images and the retrieved examples. We cache them for training.",
-      "All 5,078 retrieved training images share one label, “outlier”."
+      "All 5,078 retrieved training images share one label, “outlier”.",
     ],
     [
       "Teach the router what to trust",
       "Each expert averages a different set of layer scores. The router learns which experts favor acceptance on known images and rejection on web images.",
-      "CLIP stays frozen. At test time, Voyager needs only the input image and the known class prompts."
-    ]
+      "CLIP stays frozen. At test time, Voyager needs only the input image and the known class prompts.",
+    ],
   ];
   function select(i, pan) {
     var part = stages[i];

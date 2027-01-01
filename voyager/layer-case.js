@@ -5,15 +5,27 @@
   // SSB-Hard n01565345_1058.JPEG, frozen ViT-B/16, five-router ensemble.
   // Stored contributions are w_i * (score_i - threshold), in millionths.
   const terms = {
-    12: { value: 1.7934245988726616, weight: 17/30, note: "responds most to blur on the bird’s body. It pushes the score toward acceptance, even though this species is outside the known classes." },
-    3: { value: 0.543193891644478, weight: 1/6, note: "responds most near the branch to the bird’s right. Its small positive contribution also favors acceptance." },
-    11: { value: -5.31173621614774, weight: 4/15, note: "responds most to blur across the lower branches and foliage. Its negative contribution outweighs both positive ones." },
+    12: {
+      value: 1.7934245988726616,
+      weight: 17 / 30,
+      note: "responds most to blur on the bird’s body. It pushes the score toward acceptance, even though this species is outside the known classes.",
+    },
+    3: {
+      value: 0.543193891644478,
+      weight: 1 / 6,
+      note: "responds most near the branch to the bird’s right. Its small positive contribution also favors acceptance.",
+    },
+    11: {
+      value: -5.31173621614774,
+      weight: 4 / 15,
+      note: "responds most to blur across the lower branches and foliage. Its negative contribution outweighs both positive ones.",
+    },
   };
   const buttons = [...study.querySelectorAll("[data-layer]")];
   const explanation = study.querySelector(".case-region");
   const toggle = study.querySelector(".case-ablate");
   const total = study.querySelector(".case-total");
-  const signed = n => (n < 0 ? "−" : "+") + Math.abs(n).toFixed(2);
+  const signed = (n) => (n < 0 ? "−" : "+") + Math.abs(n).toFixed(2);
   let without11 = false;
   function show(layer) {
     for (const btn of buttons) btn.setAttribute("aria-pressed", String(btn.dataset.layer === layer));
@@ -36,7 +48,7 @@
       margin += share;
       button.disabled = skip;
       button.querySelector("b").textContent = skip ? "Off" : signed(share);
-      button.querySelector("i").style.setProperty("--extent", Math.abs(share) / 11.4 * 100 + "%");
+      button.querySelector("i").style.setProperty("--extent", (Math.abs(share) / 11.4) * 100 + "%");
     }
     study.classList.toggle("without-11", without11);
     total.querySelector("span").textContent = without11 ? "Without layer 11" : "Voyager";
@@ -45,18 +57,22 @@
     toggle.textContent = without11 ? "Restore layer 11" : "Remove layer 11";
     show(without11 ? "12" : "11");
     if (without11) {
-      explanation.textContent = "With only layers 12 and 3, the bird passes as familiar. We rescaled their weights to sum to one and kept Voyager’s threshold fixed.";
+      explanation.textContent =
+        "With only layers 12 and 3, the bird passes as familiar. We rescaled their weights to sum to one and kept Voyager’s threshold fixed.";
     }
   });
 
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const once = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("entered");
-        once.unobserve(entry.target);
-      });
-    }, { threshold: .18 });
+    const once = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("entered");
+          once.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.18 }
+    );
     once.observe(study.querySelector(".case-terms"));
     once.observe(document.querySelector(".rose-images"));
   }

@@ -41,7 +41,7 @@
   color: var(--flight, #9fe3c8);
   font-size: clamp(17px, 2.3vw, 26px);
   font-weight: 600;
-  letter-spacing: -.025em;
+  letter-spacing: -0.025em;
 }
 .bird-voyage figcaption span + span strong {
   color: #ffb18b;

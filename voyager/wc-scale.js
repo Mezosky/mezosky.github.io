@@ -12,11 +12,11 @@
   }
   buttons.forEach((button, index) => {
     button.addEventListener("click", () => select(button));
-    button.addEventListener("pointerenter", event => {
+    button.addEventListener("pointerenter", (event) => {
       if (event.pointerType === "mouse") select(button);
     });
     button.addEventListener("focus", () => select(button));
-    button.addEventListener("keydown", event => {
+    button.addEventListener("keydown", (event) => {
       const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
       if (!step) return;
       event.preventDefault();
@@ -25,12 +25,15 @@
   });
   points.hidden = false;
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) {
-        section.classList.add("wc-scale-draw");
-        observer.disconnect();
-      }
-    }, { threshold: .25 });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          section.classList.add("wc-scale-draw");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
     observer.observe(section.querySelector("figure"));
   }
 })();

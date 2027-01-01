@@ -50,7 +50,8 @@
   const figures = {
     routes: {
       alt: "Paper figure showing Voyager’s distribution of selected layers.",
-      caption: "Voyager favors middle layers for ImageNet and earlier layers for textures. The lower panel compares each layer with the average for that dataset and router, so choosing more layers does not inflate the comparison.",
+      caption:
+        "Voyager favors middle layers for ImageNet and earlier layers for textures. The lower panel compares each layer with the average for that dataset and router, so choosing more layers does not inflate the comparison.",
     },
     sparsity: {
       alt: "Random-selection diagnostic plotting AUROC and FPR95 against sparsity level, compared with the last-layer baseline.",
