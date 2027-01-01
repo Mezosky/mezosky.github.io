@@ -7,13 +7,13 @@ The explorer loads four precomputed, real model traces. It runs entirely from th
 | OOD correction | iNaturalist flowers                | OOD-like | ID-like            |
 | ID recovery    | ImageNet validation, folding chair | ID-like  | OOD-like           |
 | Texture shift  | DTD honeycomb texture              | OOD-like | ID-like            |
-| OOD failure    | Places lionfish scene              | ID-like  | ID-like            |
+| OOD correction | SSB-Hard yellow bird               | OOD-like | ID-like            |
 
-These cases were deliberately selected for contrasting decisions, including a failure. They are not an unbiased sample or a performance estimate. Reference labels indicate benchmark dataset membership; OOD datasets can contain familiar ImageNet concepts.
+We selected four cases where Voyager corrects a last-layer error. Reference labels reflect benchmark membership. Use full-set results to estimate performance.
 
 ## Provenance
 
-Traces were recorded on 2026-11-02 using the project's CLIP ViT-B/16 backbone and five trained routers from the WACV context-free, 1,981-expert recipe. Model fingerprint: `vitb16-n5-20a178a9b137`. Screening used the experiment's cached ImageNet validation, DTD, iNaturalist, Places and SUN scores. Candidate images were extracted from the matching dataset ordering; each published 224-pixel crop was rerun through the actual model to verify its decision pair. Full images and training checkpoints are not part of this website.
+The four traces use the project's CLIP ViT-B/16 backbone and five trained routers from the WACV context-free, 1,981-expert recipe. Model fingerprint: `vitb16-n5-20a178a9b137`. The SSB-Hard case uses the same bird crop and recorded scores as the layer-11 walkthrough. The other cases come from ImageNet validation, DTD and iNaturalist. Candidate images were extracted from the matching dataset ordering; each published 224-pixel crop was rerun through the actual model to verify its decision pair. Full images and training checkpoints are not part of this website.
 
 The ensemble threshold is the fifth percentile of 50,000 cached ImageNet validation scores. The final-layer baseline has its own fifth-percentile threshold. Both thresholds and all router weights stay fixed during example selection and inference. Reported retention applies to the reference set. This interactive reproduction does not replace the paper's benchmark results.
 

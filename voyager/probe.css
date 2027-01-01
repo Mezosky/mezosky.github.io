@@ -121,6 +121,7 @@
   color: var(--flight);
   font-weight: 600;
   margin-bottom: 10px;
+  text-wrap: balance;
 }
 #probe-title {
   font-size: clamp(31px, 3.25vw, 48px);
@@ -258,10 +259,10 @@
   gap: 20px;
 }
 .probe-models button {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 6px;
+  gap: 2px 6px;
   padding: 12px 0;
   border-block: 1px solid var(--sky-line);
   color: var(--quiet);
@@ -269,9 +270,15 @@
 .probe-models button strong {
   font-weight: 600;
   font-size: clamp(18px, 1.55vw, 23px);
+  color: white;
+}
+.probe-models small {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--peach);
 }
-.probe-models [data-correct="true"] strong {
+.probe-models [data-correct="true"] small {
   color: var(--flight);
 }
 .probe-models button:is([aria-pressed="true"], :hover) {
@@ -409,10 +416,6 @@
   #probe-view {
     column-gap: 36px;
   }
-  .probe-models button {
-    flex-direction: column;
-    gap: 0;
-  }
 }
 @media (max-width: 820px) {
   .probe-heading {
@@ -440,10 +443,7 @@
     max-width: 540px;
     margin: auto;
   }
-  .probe-models button {
-    flex-direction: row;
-    gap: 6px;
-  }
+
   .probe-figure {
     width: 100%;
     max-width: 460px;
@@ -541,5 +541,20 @@
   }
   .probe-figure {
     max-width: 360px;
+  }
+}
+
+#probe-story a {
+  color: var(--flight);
+  white-space: nowrap;
+  text-underline-offset: 3px;
+}
+@media (max-width: 370px) {
+  .probe .probe-models button {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .probe .probe-models small {
+    font-size: 13px;
   }
 }

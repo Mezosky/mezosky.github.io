@@ -9,9 +9,9 @@
     />
     <title>Voyager | Explore the layer evidence</title>
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="demo.css?v=orlando-2" />
+    <link rel="stylesheet" href="demo.css?v=plots-1" />
     <link rel="stylesheet" href="../space-theme.css" />
-    <script src="demo.js?v=orlando-2" defer></script>
+    <script src="demo.js?v=plots-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#analysis">Skip to analysis</a>
@@ -32,10 +32,10 @@
           <button type="button" data-example="routing-win" class="selected" aria-pressed="true">Flowers</button>
           <button type="button" data-example="id-rescue" aria-pressed="false">Chair</button>
           <button type="button" data-example="texture-win" aria-pressed="false">Honeycomb</button>
-          <button type="button" data-example="failure" aria-pressed="false">Lionfish</button>
+          <button type="button" data-example="bird-win" aria-pressed="false">Bird</button>
         </fieldset>
         <p class="small selection-note">
-          These four recorded cases illustrate different decisions. <a href="../#layer-evidence">See how layer 11 catches an unfamiliar bird.</a>
+          Each example shows a last-layer error that Voyager corrects. <a href="../#results">See overall results.</a>
         </p>
       </aside>
 
@@ -54,6 +54,7 @@
             <div class="decision-main">
               <h2 id="decision-title">Voyager decision</h2>
               <p id="decision" class="decision">—</p>
+              <strong class="trace-verdict" id="routed-verdict"></strong>
               <p id="decision-description" class="small"></p>
             </div>
             <dl class="score-values">
@@ -71,8 +72,9 @@
               </div>
             </dl>
             <div class="baseline">
-              <h3>Final-layer GL-MCM</h3>
+              <h3>Last layer · GL-MCM</h3>
               <p id="baseline-decision"></p>
+              <strong class="trace-verdict" id="last-verdict"></strong>
               <p id="baseline-detail" class="small"></p>
             </div>
           </section>
@@ -214,8 +216,8 @@
               </p>
               <p>
                 <strong>Selected examples.</strong> ID/OOD reference labels describe membership in the ImageNet-ID versus OOD benchmark datasets. OOD
-                datasets can contain familiar ImageNet objects. Cases were chosen at fixed thresholds to show contrasting outcomes, including a
-                failure; they do not estimate aggregate performance. Every published crop was rerun through the trained model.
+                datasets can contain familiar ImageNet objects. We chose four examples where Voyager corrects a mistake at fixed thresholds. Aggregate
+                performance is reported on the full benchmarks. Every published crop was rerun through the trained model.
               </p>
               <p>
                 <strong>Exact arithmetic.</strong> A layer’s weight is its membership in the five selected experts, divided by each expert’s subset

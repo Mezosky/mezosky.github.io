@@ -101,7 +101,8 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 14px;
 }
-.case-images img {
+.case-images img,
+.case-map canvas {
   width: 100%;
   display: block;
   aspect-ratio: 1;
@@ -110,10 +111,11 @@
 .case-map {
   display: grid;
 }
-.case-map img {
+.case-map img,
+.case-map canvas {
   grid-area: 1/1;
 }
-.case-map img[aria-hidden="true"] {
+.case-map [data-blur][aria-hidden="true"] {
   opacity: 0;
 }
 .case-images figcaption {
@@ -273,7 +275,7 @@
   color: var(--starlight);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .case-map img {
+  .case-map [data-blur] {
     transition: opacity 0.36s ease;
   }
   .case-track i {
