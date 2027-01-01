@@ -15,6 +15,6 @@ timezone: Australia/Adelaide
 
 I’m a Chilean computer scientist studying how neural networks recognise the unfamiliar. I’m pursuing a PhD at Adelaide University with support from a Naval Group scholarship.
 
-When a model makes a mistake, I like to work backwards. What did it see along the way? In [Voyager](/voyager/), we found that earlier layers can flag an unfamiliar image even when the last layer accepts it.
+When a model makes a mistake, I like to work backwards. What did it notice, and what did it miss? I study how vision models make decisions and when we can trust their predictions.
 
-I studied computer science at the University of Chile, where I now teach [MDS7202](https://github.com/MDS7202/MDS7202) part time. I was a data scientist at [BCI](https://www.bci.cl/).
+I studied computer science at the University of Chile, where I taught [MDS7202](https://github.com/MDS7202/MDS7202). I also worked as a data scientist at [BCI](https://www.bci.cl/).
