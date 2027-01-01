@@ -7,30 +7,30 @@
   }
   var stages = [
     [
-      "Start from the ID class names",
-      "The ID label set defines which concepts belong to the task. WebContEX uses those names to establish a semantic exclusion set, without needing target-OOD examples.",
-      "Few-shot ID examples have domain label y = 0; retrieved context images later receive y = 1.",
+      "Define what counts as familiar",
+      "Start with the known classes. On ImageNet, that means 1,000 names, including “daisy”.",
+      "The search needs no images or labels from the target outlier test set."
     ],
     [
-      "Keep semantically separated candidate concepts",
-      "Map ID names and candidate web concepts into WordNet. Reject direct overlaps, ID ancestors and ID descendants. Remaining candidates must be at least two hops from the nearest ID synset.",
-      "The deployed builder also filters WordNet depth, allowed lexical categories and simple, mid-frequency lemmas.",
+      "Find concepts outside the label set",
+      "WordNet links words by meaning. We exclude known classes, their ancestors and their descendants. A candidate must be at least two links from the nearest known class.",
+      "“Rose” survives the filter and becomes a search term."
     ],
     [
-      "Retrieve diverse images, then clean the pool",
-      "Form search variants from retained concepts and retrieve images from Wikimedia Commons. Per-label, per-query and aspect-ratio caps limit domination by a few concepts. Invalid, small and duplicate images are removed.",
-      "The deployed recipe targets 20 images per synset. Duplicate checks operate within each independently retrieved shard; they are not a cross-dataset disjointness guarantee.",
+      "Search for photos",
+      "We turn a surviving concept into queries such as “rose photo” and search Wikimedia Commons. We discard small, invalid or duplicate files within each retrieval batch.",
+      "The search term can match several subjects, as the three photos below show."
     ],
     [
-      "Cache frozen visual evidence",
-      "Accepted images receive a binary proxy-OOD label. Frozen CLIP features and per-layer OOD scores are cached for router fitting, just as fixed evidence is extracted for the few-shot ID images.",
-      "The deployed pool contains 5,078 entries. Retrieved concept names form search queries, not classification targets.",
+      "Save the scores once",
+      "Frozen CLIP extracts features and layer scores for both the known images and the retrieved examples. We cache them for training.",
+      "All 5,078 retrieved training images share one label, “outlier”."
     ],
     [
-      "Train the router to choose experts",
-      "ID images and retrieved context favor experts with opposite signs of ID-boundary-normalized margins. Soft top-32 expert targets train the router, while a small balancing term discourages route collapse.",
-      "Only the router learns. CLIP, prompts and expert score weights stay fixed. No WebContEX image is needed at inference.",
-    ],
+      "Teach the router what to trust",
+      "Each expert averages a different set of layer scores. The router learns which experts favor acceptance on known images and rejection on web images.",
+      "CLIP stays frozen. At test time, Voyager needs only the input image and the known class prompts."
+    ]
   ];
   function select(i, pan) {
     var part = stages[i];

@@ -65,11 +65,19 @@ The author-requested rocket emoji is Voyager’s brand symbol in the project pag
 
 ## Bird send-off
 
-The closing scene illustrates the paper penguin/ID and puffin/OOD pairing with original SVG characters. A flying puffin carries an OOD tag to the right outpost; a waddling penguin carries an ID tag left. Both travellers sample the exact SVG paths used by their visible trails. The scene loops automatically, using an out-and-back journey with the birds facing their travel direction. There are no playback buttons; labels stay upright. The loop runs for the lifetime of the open page; browser-native background-tab throttling handles hidden tabs. Reduced-motion and no-JavaScript modes show the completed destinations without movement. This is a teaching illustration, not model inference.
+The opening and ending share the six poses of the conference presentation’s puffin. The perched pose uses its original head and bill. The final scene animates takeoff, wing beats, gliding, landing and walking back to the launch point, alongside the walking penguin. Each character has its own motion, and the scene starts when visible. A reduced-motion setting keeps the birds perched. This is an illustration of the penguin and puffin example in the method diagram.
 
-The bird silhouettes and six-colour plumage palette were refined with Claude Desktop design critique at the author’s request. The penguin now has a continuous emperor-style back/neck, narrow bill, amber neck patch, rigid flippers and a short shuffle. The puffin has a compact body, framed face patch, eye ring, deep slate/amber/coral bill, a separate horizontal flight drawing with trailing feet, and a settled pose. Wing beats, pose blending, tag lag and landing compression share the continuous requestAnimationFrame timeline; reduced-motion still shows the final perched state. Fine bill/face grooves are hidden and the characters enlarged on phones.
+## Recorded layer contributions
 
-The continuous loop is explicitly requested by the author. The scene and characters stay visible through each turn, with no fade-out or reset jump. Reduced-motion and no-JavaScript views retain the completed illustration. The fixed ID/OOD caption is not an announcing live region.
+The SSB-Hard example (n01565345_1058.JPEG) is a precomputed CLIP ViT-B/16 run. The GL-MCM final-layer detector accepts it. Voyager combines layers 3, 11 and 12 with weights 1/6, 4/15 and 17/30. Removing layer 11 recalculates the margin with the remaining weights normalized, keeping the same threshold. There is no new inference or router training. Each heatmap averages absolute score changes across the 48 × 48 blur windows covering each pixel, with a stride of 4 on a 224 × 224 crop. Maps have independent color scales.
+
+## WebContEX plots
+
+The paired UMAP shows one joint projection before and after revealing the web points. It uses the paper’s frozen CLIP ViT-B/16 features and original sampling script with seed 42, cosine distance, 45 neighbors and minimum distance 0.08. All 537 visible bins and 2,488 masked bins match the paper before rounding the coordinates to four decimals for the browser. The similarity plot uses a common bin width of 0.01 for 12,007 web and 50,000 ImageNet images. The separate pool-size experiment uses the four nested subsamples and full 5,078-image result from the paper.
+
+The three images returned for “rose photo” come from the training manifest. The page links to each Wikimedia Commons source and licence under the corresponding image. Photos by Ashuti Pandey (CC BY-SA 4.0), Ludwig Schneider / Wikimedia (CC BY-SA 3.0) and Giles Laurent (CC BY-SA 4.0) have been resized and are displayed cropped.
+
+The histogram and UMAP share 22 curated pairs from the retrieved pool. Both members of each pair appear in the projection. The paired ID photograph is the retrieved image’s nearest neighbor among the 50,000 ImageNet validation images, using cosine similarity in the original CLIP feature space. The blue histogram marker shows the ID image’s similarity to its own nearest other ID neighbor. The orange marker shows the pair similarity. The ID photographs are small validation-set excerpts for this scientific comparison. Web thumbnails link to the original Commons page, attribution and licence. Selecting a location on either map reveals the closest marked example on that map, with the same alternatives accessible by keyboard.
 
 ## November visual polish
 
