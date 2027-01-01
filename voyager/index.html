@@ -22,8 +22,8 @@
     <script src="method-interactive.js?v=20261103" defer></script>
     <link rel="stylesheet" href="layer-lesson.css" />
     <script src="layer-lesson.js?v=20261103-paper" defer></script>
-    <link rel="stylesheet" href="webcontex.css?v=20261103-fixed" />
-    <link rel="stylesheet" href="space-theme.css?v=20261103-images" />
+    <link rel="stylesheet" href="webcontex.css?v=rose-1" />
+    <link rel="stylesheet" href="space-theme.css?v=rose-1" />
     <link rel="stylesheet" href="web-story.css?v=wacv27-1" />
     <link rel="stylesheet" href="wc-scale.css?v=wacv27-1" />
     <script src="wc-scale.js?v=wacv27-1" defer></script>
@@ -35,7 +35,7 @@
     <script src="starlight.js?v=20261103-stars" defer></script>
     <script src="hero-voyager.js?v=20261103-images" defer></script>
     <script src="bird-finale.js?v=wacv27-2" defer></script>
-    <script src="webcontex.js?v=wacv27-1" defer></script>
+    <script src="webcontex.js?v=rose-1" defer></script>
   </head>
   <body class="voyager-page">
     <a class="skip" href="#main">Skip to content</a>
@@ -1504,137 +1504,53 @@
           </section>
           <section data-ui id="webcontex" class="ctx-section" aria-labelledby="ctx-title">
             <div class="ctx-heading">
-              <div>
-                <h3 id="ctx-title">How does WebContEX find outliers?</h3>
-                <p>The router needs examples of what to reject. We start with the names of the classes it should accept.</p>
-              </div>
-              <a href="assets/manuscript.pdf#page=13">Construction in the paper ↗</a>
+              <h3 id="ctx-title">How WebContEX finds outliers</h3>
+              <a href="assets/manuscript.pdf#page=13">Read the method ↗</a>
             </div>
-            <p class="ctx-intro">
-              WebContEX uses WordNet to find concepts outside those classes, then searches Wikimedia Commons. Only the router learns from the
-              retrieved photos. Select a step to follow the process.
-            </p>
-            <div class="ctx-pipeline-scroll" role="region" tabindex="0" aria-label="WebContEX pipeline, horizontally scrollable">
-              <svg class="ctx-pipeline" viewBox="0 0 1080 180" role="group" aria-label="WebContEX construction pipeline">
-                <defs>
-                  <marker id="ctx-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M0 0L10 5L0 10Z" fill="#6d8778" />
-                  </marker>
-                  <path id="ctx-link-0" d="M190 85H220" />
-                  <path id="ctx-link-1" d="M410 85H440" />
-                  <path id="ctx-link-2" d="M630 85H660" />
-                  <path id="ctx-link-3" d="M850 85H880" />
-                </defs>
-                <g
-                  class="ctx-step"
-                  data-context-step="0"
-                  role="button"
-                  tabindex="0"
-                  aria-label="Explain id labels"
-                  aria-controls="ctx-explanation"
-                  transform="translate(0 0)"
-                >
-                  <rect class="ctx-step-frame" x="2" y="6" width="186" height="155" rx="8" />
-                  <rect x="38" y="45" width="114" height="30" rx="3" />
-                  <text x="95" y="65">penguin</text>
-                  <rect x="38" y="82" width="114" height="30" rx="3" />
-                  <text x="95" y="102">other ID names</text>
-                  <text class="ctx-node-title" x="95" y="148">ID labels</text>
-                </g>
-                <use href="#ctx-link-0" class="ctx-link" marker-end="url(#ctx-arrow)" />
-                <g
-                  class="ctx-step"
-                  data-context-step="1"
-                  role="button"
-                  tabindex="0"
-                  aria-label="Explain wordnet filter"
-                  aria-controls="ctx-explanation"
-                  transform="translate(220 0)"
-                >
-                  <rect class="ctx-step-frame" x="2" y="6" width="186" height="155" rx="8" />
-                  <path d="M95 48V75M55 98V75H135V98" />
-                  <circle cx="95" cy="45" r="12" />
-                  <text x="95" y="28">candidate nouns</text>
-                  <circle cx="55" cy="105" r="12" />
-                  <circle cx="135" cy="105" r="12" />
-                  <text class="ctx-node-title" x="95" y="148">WordNet filter</text>
-                </g>
-                <use href="#ctx-link-1" class="ctx-link" marker-end="url(#ctx-arrow)" />
-                <g
-                  class="ctx-step"
-                  data-context-step="2"
-                  role="button"
-                  tabindex="0"
-                  aria-label="Explain retrieve & clean"
-                  aria-controls="ctx-explanation"
-                  transform="translate(440 0)"
-                >
-                  <rect class="ctx-step-frame" x="2" y="6" width="186" height="155" rx="8" />
-                  <image href="assets/context-bell.png" x="36" y="42" width="55" height="70" preserveAspectRatio="xMidYMid slice" />
-                  <image href="assets/context-hut.png" x="99" y="42" width="55" height="70" preserveAspectRatio="xMidYMid slice" />
-                  <text class="ctx-node-title" x="95" y="148">Retrieve &amp; clean</text>
-                </g>
-                <use href="#ctx-link-2" class="ctx-link" marker-end="url(#ctx-arrow)" />
-                <g
-                  class="ctx-step"
-                  data-context-step="3"
-                  role="button"
-                  tabindex="0"
-                  aria-label="Explain freeze & cache"
-                  aria-controls="ctx-explanation"
-                  transform="translate(660 0)"
-                >
-                  <rect class="ctx-step-frame" x="2" y="6" width="186" height="155" rx="8" />
-                  <rect x="35" y="42" width="120" height="22" rx="3" />
-                  <rect x="35" y="73" width="120" height="22" rx="3" />
-                  <rect x="35" y="104" width="120" height="22" rx="3" />
-                  <text x="95" y="58">CLIP features</text>
-                  <text x="95" y="89">layer scores</text>
-                  <text x="95" y="120">fixed cache</text>
-                  <text class="ctx-node-title" x="95" y="148">Freeze &amp; cache</text>
-                </g>
-                <use href="#ctx-link-3" class="ctx-link" marker-end="url(#ctx-arrow)" />
-                <g
-                  class="ctx-step"
-                  data-context-step="4"
-                  role="button"
-                  tabindex="0"
-                  aria-label="Explain train router"
-                  aria-controls="ctx-explanation"
-                  transform="translate(880 0)"
-                >
-                  <rect class="ctx-step-frame" x="2" y="6" width="186" height="155" rx="8" />
-                  <rect x="35" y="43" width="120" height="28" rx="3" />
-                  <rect x="35" y="91" width="120" height="34" rx="3" class="ctx-router" />
-                  <text x="95" y="63">ID + context</text>
-                  <text x="95" y="113">Router Gθ</text>
-                  <path d="M95 71V90" />
-                  <text class="ctx-node-title" x="95" y="148">Train router</text>
-                </g>
-              </svg>
-            </div>
-            <label class="ctx-step-select"
-              >Explore a construction step<select id="ctx-step-select" disabled>
-                <option value="0">1. ID labels</option>
-                <option value="1">2. WordNet filter</option>
-                <option value="2">3. Retrieve & clean</option>
-                <option value="3">4. Freeze & cache</option>
-                <option value="4">5. Train router</option>
-              </select></label
-            >
-            <div class="ctx-explanation" id="ctx-explanation" aria-live="polite">
-              <div>
-                <p id="ctx-stage" class="ctx-stage">Step 1 of 5</p>
-                <h4 id="ctx-part-title">Define what counts as familiar</h4>
-              </div>
-              <div>
-                <p id="ctx-part-copy">Start with the known classes. On ImageNet, that means 1,000 names, including “daisy”.</p>
-                <p id="ctx-part-note" class="ctx-note">The search needs no images or labels from the target outlier test set.</p>
+            <div class="ctx-example">
+              <figure class="ctx-daisy">
+                <img src="assets/pairs/0-id.webp" width="360" height="242" alt="A yellow daisy from the ImageNet validation set." loading="lazy" />
+                <figcaption>ImageNet <span>Known class · Daisy</span></figcaption>
+              </figure>
+              <div class="ctx-wordnet">
+                <h4>Why search for a rose?</h4>
+                <p>
+                  ImageNet includes <b>daisy</b>. To find examples outside its 1,000 classes, we use WordNet to rule out familiar concepts and their
+                  close relatives.
+                </p>
+                <dl>
+                  <div>
+                    <dt>Flower</dt>
+                    <dd>Broader than daisy</dd>
+                    <dd>Exclude</dd>
+                  </div>
+                  <div>
+                    <dt>Common daisy</dt>
+                    <dd>A type of daisy</dd>
+                    <dd>Exclude</dd>
+                  </div>
+                  <div>
+                    <dt>Rose</dt>
+                    <dd>Seven steps from the nearest ID class</dd>
+                    <dd>Keep</dd>
+                  </div>
+                </dl>
+                <details>
+                  <summary>Follow the seven steps in WordNet</summary>
+                  <p class="ctx-path">Daisy → flower → angiosperm → seed plant → vascular plant → woody plant → shrub → rose</p>
+                  <p>
+                    We exclude known classes, their ancestors and their descendants. Remaining candidates must be at least two links from any ImageNet
+                    class. “Rose” passes this check.
+                  </p>
+                </details>
               </div>
             </div>
             <section aria-labelledby="rose-title" class="rose-study">
-              <h4 id="rose-title">What does “rose photo” bring back?</h4>
-              <p>One query found three subjects. The router learns that each is an outlier, regardless of what “rose” means in the photo.</p>
+              <h4 id="rose-title">One search for “rose photo”</h4>
+              <p>
+                Wikimedia Commons returned three very different subjects. We use each photo as a weak outlier example to train the router. The search
+                term never becomes a class label.
+              </p>
               <div class="rose-images">
                 <figure>
                   <img loading="lazy" width="540" height="336" src="assets/rose0.webp" alt="A close-up of a red rose." />
@@ -1846,23 +1762,23 @@
               </div>
             </section>
             <details class="ctx-details">
-              <summary>What the deployed construction checks</summary>
+              <summary>How we clean the images and train the router</summary>
               <div>
                 <p>
-                  <strong>Balanced retrieval.</strong> Up to five query variants per synset; target 20 images per synset, with per-query and
-                  aspect-ratio caps.
+                  <strong>Balanced retrieval.</strong> We try up to five searches per concept and aim for 20 photos, limiting the number from any one
+                  query or aspect ratio.
                 </p>
                 <p>
-                  <strong>Image quality.</strong> At least 256 × 256 pixels; valid decoding, orientation normalization and photographic-quality
-                  checks.
+                  <strong>Image quality.</strong> We check that each photo opens correctly, has the right orientation and measures at least 256 × 256
+                  pixels.
                 </p>
                 <p>
                   <strong>Within-shard duplicates.</strong> URL/page-ID checks, exact JPEG SHA-256 checks and an 8 × 8 perceptual hash with a
                   Hamming-distance cutoff of 8.
                 </p>
                 <p>
-                  <strong>Training-only cache.</strong> The deployed pool has 5,078 entries. Frozen features and layer scores supervise soft expert
-                  targets; query names are not classification targets, and context images are not required at inference.
+                  <strong>Training-only cache.</strong> We cache frozen CLIP features and layer scores for 5,078 web images and the few-shot ID
+                  images. The router learns which experts to select. It needs no web images at test time.
                 </p>
               </div>
               <p class="ctx-note">
@@ -1890,7 +1806,7 @@
                 /><img src="assets/context-hut.png" alt="A woven hut in a WebContEX retrieval." loading="lazy" width="256" height="200" />
               </div>
             </details>
-            <noscript><p>The pipeline and examples remain visible. Exploring construction steps requires JavaScript.</p></noscript>
+            <noscript><p>The interactive plots require JavaScript. The paper includes the full results.</p></noscript>
           </section>
           <div class="method-details">
             <details open>

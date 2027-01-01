@@ -55,7 +55,7 @@ The router inset is an enlarged view of the narrow Voyager block, joined by a st
 
 ## WebContEX walkthrough
 
-The training-context section follows paper Section 5 and Algorithm C.1, with five interactive stages: ID vocabulary, WordNet filtering, Wikimedia retrieval/cleaning, frozen caching, and router fitting. It presents WebContEX only; ID-only crop and feature-synthesis baselines are not part of this walkthrough.
+The training-context section follows paper Section 5 and Algorithm C.1 through a worked example. WordNet links daisy (n11939491) and rose (n12620196) in seven steps. The expanded path uses plain English for spermatophyte. The images, retrieval settings, feature caching and router fitting follow the original recipe. It presents WebContEX only; ID-only crop and feature-synthesis baselines are not part of this walkthrough.
 
 `context-floor.png`, `context-bell.png`, `context-shore.png` and `context-hut.png` are unmodified image objects extracted from Figure C.1 in the camera-ready paper. They illustrate the retrieved training context, not new retrievals or target-OOD inputs. Their original image rights remain with their respective owners. The construction settings and 5,078-entry pool count match the paper. Semantic and within-shard duplicate checks are not described as a cross-dataset image-disjointness guarantee.
 

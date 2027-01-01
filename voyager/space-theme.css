@@ -222,8 +222,7 @@ body.voyager-page {
 :where(.voyager-page) .method-part-buttons button,
 :where(.voyager-page) .layer-lesson button,
 :where(.voyager-page) .method-walkthrough button,
-:where(.voyager-page) .method-walkthrough select,
-:where(.voyager-page) .ctx-step-select select {
+:where(.voyager-page) .method-walkthrough select {
   border-color: #b6c4d4;
   border-radius: 4px;
   background: var(--panel);
@@ -250,13 +249,11 @@ body.voyager-page {
 :where(.voyager-page) .lesson-key,
 :where(.voyager-page) .lesson-disclosure,
 :where(.voyager-page) #lesson-inputs legend,
-:where(.voyager-page) .ctx-stage,
 :where(.voyager-page) .ctx-note {
   color: var(--muted);
   font-size: 14px;
 }
-:where(.voyager-page) .lesson-wiring text,
-:where(.voyager-page) .ctx-pipeline text {
+:where(.voyager-page) .lesson-wiring text {
   fill: var(--ink);
 }
 :where(.voyager-page) .lesson-node,
@@ -295,25 +292,6 @@ body.voyager-page {
 }
 :where(.voyager-page) #lesson-inputs input {
   accent-color: #1b2a48;
-}
-:where(.voyager-page) .ctx-step .ctx-step-frame {
-  fill: var(--panel);
-  stroke: #c3cfde;
-}
-:where(.voyager-page) .ctx-step.is-selected .ctx-step-frame {
-  stroke: #426486;
-}
-:where(.voyager-page) .ctx-step rect {
-  fill: #e8eff6;
-  stroke: #91a6be;
-}
-:where(.voyager-page) .ctx-step .ctx-router {
-  fill: #dce8f2;
-  stroke: #426486;
-}
-:where(.voyager-page) .ctx-step circle {
-  fill: #e8eff6;
-  stroke: #91a6be;
 }
 :where(.voyager-page) .method-details details {
   background: #233552;
