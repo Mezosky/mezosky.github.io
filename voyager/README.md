@@ -4,7 +4,7 @@ Standalone, buildless project page for the existing `Mezosky/mezosky.github.io` 
 
 ## Preview and publication
 
-From the website repository root, run `python3 -m http.server 8765`, then open `http://localhost:8765/voyager/`. The page also uses relative asset URLs so it can be opened directly from `index.html`.
+From the website repository root, run `python3 -m http.server 8765`, then open `http://localhost:8765/voyager/`. Use HTTP to let the browser load the JSON traces and binary measurements.
 
 The published page is https://mezosky.github.io/voyager/. The original checkout is `/mnt/bkp2/Ignacio_projects/mezosky.github.io` on AIML-PC. Merge updates into `master` to invoke the existing deployment workflow. Changes in a feature branch are not published until merged and deployed.
 
@@ -17,9 +17,9 @@ The published page is https://mezosky.github.io/voyager/. The original checkout 
 - All headline results are explicitly ImageNet-1K / CLIP ViT-B/16 / four ID shots per class **plus WebContEX**. Local-Prompt's four-shot average is 27.66; Voyager's is 18.86. The 8.8-point difference is rounded. One-shot Local-Prompt is the authors' rerun.
 - `method.webp` is extracted from Figure 4 in the completed camera-ready PDF, including the corrected context label.
 - The linked heatmaps at `#layer-use` use the aggregate measurements from `voyager_layer_distribution.json`. Inclusion is a percentage. Enrichment is the mean of five differences in percentage points, each relative to that router’s dataset average over layers 1–11. The orange outlines use the original five-router agreement flags. Layer 12 is always included. Without JavaScript the page shows HTML tables.
-- `#routed-examples` pairs the OOD rates in `#route-data` with the 12 unfiltered samples in Figure Q.1. The 132 counts in the twelve `.route-counts` rows come from `imagenet_voyager_route_evidence.json` and the crops come from the vector figure. The orange bars mark the three highest rates per dataset. These random samples are separate from the four selected demo cases.
+- `#routed-examples` pairs the OOD rates in `#route-data` with the 12 unfiltered samples in Figure Q.1. The 132 counts in the twelve `.route-counts` rows come from `imagenet_voyager_route_evidence.json` and the images are the corresponding 224 × 224 model inputs. The orange bars mark the three highest rates per dataset. These random samples are separate from the five selected demo cases.
 - `#sparse-experts` reproduces the separate random-subset experiment in `fig_sparsity_analysis.pdf`. Both metrics in `#sparse-data` are percentages across five runs, with sample standard deviations in percentage points. Each run averages DTD, iNaturalist, Places and SUN equally. This comparison uses MCM with CLIP ViT-B/32. The learned Voyager results appear in the benchmark section. Browsers without JavaScript use an HTML table.
-- The twelve crops in `assets/routes/` are photographic excerpts from the recorded routing figure: DTD, iNaturalist, Places, and SUN. They are reproduced as paper research examples, not newly sourced stock photos or new model predictions. The page credits the authors' paper; underlying benchmark-image rights remain with their respective rights holders. No separate photography licence is asserted.
+- The twelve crops in `assets/routes/` come from DTD, iNaturalist, Places and SUN. The underlying benchmark images remain the property of their respective rights holders.
 - Albert Sans is self-hosted, by Rodrigo Fuenzalida; its SIL Open Font License is included in `assets/AlbertSans-OFL.txt`. The implementation repository has an MIT licence.
 - `social.png` is a screenshot of this page. No stock footage or generated photography is used.
 
@@ -41,11 +41,19 @@ Citation metadata is provisional camera-ready metadata, with no fabricated DOI o
 
 Design direction: **One motif**, seed **1931247166**. The sparse, final-layer-anchored expert supplies the recurring layer-stack shape. The proof layout was redrawn to a table because the content is quantitative evidence, not partner logos; the palette was mapped to the paper's scientific figures and the navy/teal consultation direction. The folder-stack hero geometry is expressed as actual CLIP layers, and a manually selected figure replaces automatic cycling so readers control scientific comparisons. The live element is the binary routing explainer. Motion is limited to layer entrances, section entrances, and control feedback; no unrelated footage was added.
 
+## Layer maps in Figure Q.1
+
+Selecting a photo opens its layer viewer. The outer plot covers layers 1–11. The viewer includes the mandatory layer 12. The signed bars use the routes produced from the cached experiment features and the original unblurred scores in `assets/routes/layers.json`. Each router gives equal weight to every layer it selects, then the five routers are averaged. The chart checks all 132 auxiliary counts against the paper. The thresholds come from the same ImageNet validation calibration as the demo.
+
+A fresh CLIP ViT-B/16 pass on each original crop produced the reference for the sensitivity test. The last iNaturalist photo changed router choices on the fresh pass, so we kept the paper routes for the bars and used only the fresh layer scores for the maps. Baseline and ensemble decisions agreed on all twelve photos. No sample was replaced.
+
+Each `assets/routes/*.bin` contains 2,026 records of twelve little-endian Float32 GL-MCM layer scores. The first record is the matching unblurred reference. The remaining 2,025 records use the same blur window, raster order, stride, aggregation and independent normalization as the demo below. A layer can respond to blur while contributing zero to the recorded prediction. These maps measure sensitivity to local blur, and do not assign causal credit to pixels.
+
 ## Recorded sensitivity demo
 
-The expandable `#demo` section accepts `?example=routing-win`, `id-rescue`, `texture-win` or `bird-win` before the fragment. The image wipe compares the original 224 × 224 crop with its score sensitivity to local blur. Both detectors and the selected layer bars use the same image. The readout distinguishes the baseline’s independently calibrated margin from layer 12’s weighted contribution to Voyager.
+The expandable `#demo` section accepts `?example=routing-win`, `id-rescue`, `texture-win`, `bird-win` or `puffin-win` before the fragment. The image wipe compares the original 224 × 224 crop with its score sensitivity to local blur. Both detectors and the selected layer bars use the same image. The readout distinguishes the baseline’s independently calibrated margin from layer 12’s weighted contribution to Voyager.
 
-Each `demo/examples/*-blur.bin` stores a 45 × 45 grid in row-major order with 13 little-endian Float32 scores per position. Each record contains the recomputed Voyager ensemble score followed by CLIP layer scores 1–12. For each position we replaced one 48 × 48 window with the same area of the Gaussian-blurred crop (radius 15). Top-left coordinates run from 0 through 176 in steps of 4. These measurements use the same model and original crops as the four JSON traces. The unperturbed scores, thresholds and routes matched the original traces. The browser averages absolute score changes for all windows covering a pixel and scales each map independently. The outline marks the top decile.
+Each `demo/examples/*-blur.bin` stores a 45 × 45 grid in row-major order with 13 little-endian Float32 scores per position. Each record contains the recomputed Voyager ensemble score followed by CLIP layer scores 1–12. For each position we replaced one 48 × 48 window with the same area of the Gaussian-blurred crop (radius 15). Top-left coordinates run from 0 through 176 in steps of 4. These measurements use the same model and original crops as the five JSON traces. The unperturbed scores, thresholds and routes matched the original traces. The demo and Figure Q.1 average the unblurred score minus the perturbed score over windows covering each pixel. Higher scores are more ID-like. Negative differences favor OOD (teal), positive differences favor ID (orange), and zero means no net change. The scale is symmetric around zero with limits set by the largest absolute mean difference on this map. The white contour marks the top decile by absolute mean difference. These local perturbations can overlap and do not add up to the score. The separate yellow-bird walkthrough uses absolute sensitivity and its gold outline as before.
 
 The detailed explorer at `demo/` has a second wipe for patch-level class matches. Its map and the blur test answer different questions. All outputs are recorded and no images are uploaded.
 
@@ -71,11 +79,11 @@ The training-context section follows paper Section 5 and Algorithm C.1 through a
 
 ## Space identity
 
-The author-requested rocket emoji is Voyager’s brand symbol in the project page, demo header, router inset and favicon. A midnight-blue hero and footer use a small local SVG star field. The opening now centres four genuine recorded benchmark images inside an open arc ordered from layer 1 to layer 12. Highlighting shows router 1's actual selected subset; its equal treatment of selected nodes encodes membership, not score magnitude or confidence. The ensemble decision is labelled separately because the deployed model uses five routers. Image transitions replace the travelling rocket; the emoji remains the brand mark. Scientific method panels retain their light surfaces and original frozen/trainable icon meanings.
+The author-requested rocket emoji is Voyager’s brand symbol in the project page, demo header, router inset and favicon. A midnight-blue hero and footer use a small local SVG star field. The opening now centres five recorded examples inside an open arc ordered from layer 1 to layer 12. Highlighting shows router 1's actual selected subset; its equal treatment of selected nodes encodes membership, not score magnitude or confidence. The ensemble decision is labelled separately because the deployed model uses five routers. Image transitions replace the travelling rocket; the emoji remains the brand mark. Scientific method panels retain their light surfaces and original frozen/trainable icon meanings.
 
 ## Bird send-off
 
-The opening and ending share the six poses of the conference presentation’s puffin. The perched pose uses its original head and bill. The final scene animates takeoff, wing beats, gliding, landing and walking back to the launch point, alongside the walking penguin. Each character has its own motion, and the scene starts when visible. A reduced-motion setting keeps the birds perched. This is an illustration of the penguin and puffin example in the method diagram.
+The opening puffin remains perched and tilts its head. The closing animation uses the same artwork with separate wing motion. The final scene animates takeoff, wing beats, gliding, landing and walking back to the launch point, alongside the walking penguin. Each character has its own motion, and the scene starts when visible. A reduced-motion setting keeps the birds perched. This is an illustration of the penguin and puffin example in the method diagram.
 
 ## Recorded layer contributions
 
@@ -95,11 +103,11 @@ Claude Desktop reviewed screenshots of the opening, method and results. The page
 
 ## Fixed evidence explorer
 
-The public demo serves only four precomputed model traces. Upload controls, live API requests, availability checks and endpoint configuration were removed. The WebContEX walkthrough retains the retrieval pipeline, construction details and paper examples; its toy semantic-filter widget was removed.
+The public demo serves only five precomputed model traces. Upload controls, live API requests, availability checks and endpoint configuration were removed. The WebContEX walkthrough retains the retrieval pipeline, construction details and paper examples; its toy semantic-filter widget was removed.
 
 ## Image-led opening
 
-Refined with Claude Desktop visual critique. The hero uses metadata transcribed from `demo/examples/{routing-win,id-rescue,texture-win,bird-win}.json` and their existing benchmark crops. We selected four cases where Voyager corrects a final-layer error. For the SSB-Hard bird, router 1 selects layers 11 and 12. The arc is a depth-order layout, not a model-space trajectory or a claim that unselected layers are skipped. Images crossfade every 7.5 seconds until a visitor focuses or chooses a case. Native buttons are keyboard accessible, manual selection has a polite status message, and reduced-motion disables automatic changes and transitions. There is no live inference or service connection.
+Refined with Claude Desktop visual critique. The hero uses metadata transcribed from `demo/examples/{routing-win,id-rescue,texture-win,bird-win,puffin-win}.json` and their existing benchmark crops. We selected five cases where Voyager corrects a final-layer error. For the SSB-Hard bird, router 1 selects layers 11 and 12. The arc is a depth-order layout, not a model-space trajectory or a claim that unselected layers are skipped. Images crossfade every 7.5 seconds until a visitor focuses or chooses a case. Native buttons are keyboard accessible, manual selection has a polite status message, and reduced-motion disables automatic changes and transitions. There is no live inference or service connection.
 
 ## Conference page
 

@@ -1,0 +1,421 @@
+/* The layer controls follow the horizontal order in Figure Q.1. */
+.wg-viewer.wg-routes {
+  --peach: #ffb590;
+  width: min(940px, 96vw);
+  padding: 10px clamp(15px, 2vw, 30px);
+  background: var(--space);
+}
+.wg-routes [hidden] {
+  display: none;
+}
+.wg-routes .wg-stage {
+  text-align: left;
+  margin: 12px 0 16px;
+}
+.atlas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(315px, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 40px);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.atlas-photo {
+  align-self: start;
+  min-width: 0;
+}
+.wg-routes .atlas-wipe {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  color: var(--starlight);
+}
+.wg-routes .atlas-wipe img,
+.atlas-wipe canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.atlas-wipe[aria-pressed="true"] canvas,
+.atlas-wipe:disabled span {
+  visibility: hidden;
+}
+.atlas-wipe span {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: rgba(7, 17, 37, 0.84);
+  padding: 7px 11px;
+  border-radius: 18px;
+}
+.atlas-wipe span b {
+  font-weight: 500;
+  font-size: 14px;
+}
+.wg-routes .atlas-wipe svg {
+  width: 18px;
+  height: 18px;
+}
+.atlas-scale,
+.atlas-head,
+.atlas-results {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.atlas-scale {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+.atlas-scale i {
+  height: 6px;
+  flex: 1;
+}
+.atlas-head label {
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.atlas-head span {
+  color: var(--quiet);
+}
+.atlas-track {
+  margin: 16px 0 0;
+  --cell: calc(100% / 12);
+}
+.atlas-bars {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.atlas-bars button {
+  height: auto;
+  width: 100%;
+  font-size: 14px;
+  gap: 3px;
+  font-weight: 500;
+  color: #edf5ff;
+  padding-bottom: 3px;
+}
+.atlas-bars button[data-side="unused"] {
+  color: #a1b0c6;
+}
+.atlas-bars button:is(:hover, [aria-pressed="true"]) {
+  background: #263c59;
+  color: white;
+}
+.atlas-bars button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px 0 var(--flight);
+  font-weight: 700;
+}
+.atlas-bars i {
+  position: relative;
+  width: 100%;
+  height: clamp(65px, 10vh, 100px);
+}
+.atlas-bars i::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: #8295ae;
+}
+.atlas-bars i::after {
+  content: "";
+  position: absolute;
+  left: 23%;
+  width: 54%;
+  height: var(--height);
+  bottom: 50%;
+  background: var(--peach);
+}
+.atlas-bars [data-side="ood"] i::after {
+  top: 50%;
+  bottom: auto;
+  background: var(--flight);
+}
+#atlas-layer {
+  display: block;
+  appearance: none;
+  cursor: ew-resize;
+  margin: 0 0 0 calc(var(--cell) / 2 - 9px);
+  width: calc(100% - var(--cell) + 18px);
+  height: 40px;
+  touch-action: pan-y;
+  background: linear-gradient(to right, var(--flight) var(--filled), #546c88 var(--filled)) center / calc(100% - 18px) 3px no-repeat;
+}
+#atlas-layer::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid var(--space);
+  box-shadow: 0 0 0 1.5px var(--flight);
+  background: var(--flight);
+}
+#atlas-layer::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 3px solid var(--space);
+  box-shadow: 0 0 0 1.5px var(--flight);
+  background: var(--flight);
+}
+.atlas-share {
+  font-size: 15px;
+}
+.atlas-share strong {
+  margin-right: 4px;
+  font-weight: 600;
+}
+.atlas-share strong[data-side="ood"],
+.atlas-results b[data-correct="true"] {
+  color: var(--flight);
+}
+.atlas-share strong[data-side="id"],
+.atlas-results b[data-correct="false"] {
+  color: var(--peach);
+}
+.atlas-results {
+  margin: 20px 0 13px;
+  padding: 13px 0;
+  border-block: 1px solid var(--sky-line);
+}
+.atlas-results div {
+  flex: 1;
+}
+.atlas-results span {
+  color: var(--quiet);
+  font-size: 14px;
+}
+.atlas-results b {
+  display: block;
+  margin-top: 3px;
+  letter-spacing: -0.02em;
+  font-size: clamp(16px, 1.45vw, 20px);
+  font-weight: 600;
+}
+#atlas-note,
+.atlas-data details,
+.atlas-loading {
+  font-size: 15px;
+  color: var(--quiet);
+}
+.atlas-data summary {
+  width: fit-content;
+  color: var(--flight);
+  cursor: pointer;
+  padding-block: 9px 4px;
+}
+.atlas-data details p {
+  margin: 8px 0 0;
+}
+@media (max-width: 740px) and (orientation: portrait), (max-width: 619px) {
+  .wg-viewer.wg-routes {
+    width: min(456px, 96vw);
+    max-height: 98dvh;
+    padding-block: 4px;
+  }
+  .wg-routes .wg-stage {
+    margin: 4px 0 8px;
+  }
+  .atlas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .atlas-info {
+    width: 100%;
+  }
+  .atlas-photo {
+    align-self: center;
+    width: min(100%, max(198px, 100dvh - 459px));
+  }
+  .atlas-scale {
+    font-size: 12px;
+    margin-top: 5px;
+    gap: 7px;
+  }
+  .atlas-head label {
+    font-size: 23px;
+  }
+  .atlas-head span {
+    font-size: 14px;
+  }
+  .atlas-track {
+    margin-top: 7px;
+  }
+  .atlas-bars button {
+    font-size: 13px;
+  }
+  .atlas-bars i {
+    height: clamp(38px, 7vh, 65px);
+  }
+  .atlas-results {
+    margin: 10px 0 8px;
+    padding: 7px 0;
+  }
+  .atlas-results b {
+    font-size: 16px;
+    margin-top: 0;
+  }
+  .atlas-results span {
+    font-size: 13px;
+  }
+  .atlas-share,
+  .atlas-data details,
+  #atlas-note {
+    font-size: 14px;
+  }
+  .atlas-data summary {
+    padding-top: 6px;
+  }
+  .wg-routes .wg-navigation {
+    padding-top: 0;
+  }
+}
+@media (max-width: 371px) {
+  .atlas-share,
+  #atlas-note,
+  .atlas-results span,
+  .atlas-data details {
+    font-size: 13px;
+  }
+  .atlas-results b {
+    font-size: 14px;
+  }
+  .atlas-results {
+    gap: 5px;
+  }
+  .atlas-share strong {
+    margin: 0;
+  }
+}
+@media (max-height: 560px) and (min-width: 620px) {
+  .wg-viewer.wg-routes {
+    padding-block: 0;
+    max-height: 99dvh;
+  }
+  .wg-routes .wg-stage {
+    margin: 0;
+  }
+  .atlas {
+    grid-template-columns: minmax(0, min(38vw, 100dvh - 136px)) 1fr;
+    align-items: start;
+  }
+  .atlas-photo {
+    position: sticky;
+    top: 0;
+  }
+  .atlas-data summary {
+    padding-block: 3px;
+  }
+  .atlas-head label {
+    font-size: 22px;
+  }
+  .atlas-track {
+    margin-top: 4px;
+  }
+  .atlas-bars i {
+    height: 35px;
+  }
+  .atlas-results {
+    margin: 3px 0;
+    padding: 4px 0;
+  }
+  #atlas-note,
+  .atlas-share,
+  .atlas-data details {
+    font-size: 13px;
+  }
+  .atlas-results b {
+    margin-top: 0;
+    font-size: 15px;
+  }
+  .wg-routes .wg-navigation {
+    padding-top: 0;
+  }
+}
+
+/* Keep the input visible under the layer response. */
+.atlas-wipe canvas {
+  opacity: 0.84;
+}
+.atlas-photo .atlas-wipe:focus-visible {
+  outline-offset: -3px;
+}
+.atlas-info {
+  min-width: 0;
+}
+@media (max-width: 619px) and (max-height: 695px) {
+  .atlas {
+    gap: 5px;
+  }
+  .atlas-photo {
+    width: min(100%, max(152px, 100dvh - 416px));
+  }
+  .atlas-scale {
+    margin-inline: clamp(-42px, 50% - 118px, 0px);
+    font-size: 11px;
+    gap: 4px;
+  }
+  .atlas-track {
+    margin-top: 3px;
+  }
+  .atlas-results {
+    margin-block: 6px;
+    padding: 4px 0;
+  }
+  .atlas-bars i {
+    height: 35px;
+  }
+  .atlas-wipe span {
+    padding: 4px 8px;
+    right: 5px;
+    bottom: 5px;
+  }
+  .atlas-wipe span b {
+    font-size: 12px;
+  }
+  .wg-routes .wg-stage {
+    margin: 0;
+  }
+  #atlas-note {
+    font-size: 12px;
+  }
+  .atlas-data summary {
+    font-size: 13px;
+  }
+  .wg-routes .wg-navigation {
+    font-size: 14px;
+  }
+}
+
+/* Shared by the quick demo and the Figure Q.1 layer viewer. */
+.direction-key span:first-child {
+  color: #76ead3;
+}
+.direction-key span:last-child {
+  color: #ffba80;
+}
+.direction-key i {
+  position: relative;
+  background: linear-gradient(90deg, #00ebd2, #00c8bf, #00a4b0, #252f45, #f5873c, #ff8337, #ffb254);
+}
+.direction-key i::after {
+  position: absolute;
+  content: "";
+  left: 50%;
+  top: -3px;
+  bottom: -3px;
+  width: 1px;
+  background: #ecf5ff;
+}

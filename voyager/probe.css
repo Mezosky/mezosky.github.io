@@ -151,7 +151,7 @@
   margin-bottom: 10px;
 }
 #probe-map-name {
-  color: var(--gold);
+  color: var(--starlight);
 }
 .probe-wipe {
   position: relative;
@@ -247,7 +247,6 @@
 .probe-key i {
   flex: 1;
   height: 7px;
-  background: linear-gradient(to right, #0a1539, #31266b, #82316f, #d4423f, #ff9428, #ffe264, #fff8ae);
 }
 #probe-read {
   color: var(--quiet);
@@ -407,7 +406,7 @@
 #probe-error {
   grid-column: 1/-1;
 }
-@media (max-width: 1050px) {
+@media (max-width: 1170px) {
   .probe-picker button {
     flex-direction: column;
     gap: 8px;
@@ -423,13 +422,15 @@
     align-items: start;
   }
   .probe-picker {
+    display: grid;
     width: 100%;
     max-width: 520px;
-    justify-content: space-around;
     gap: 0;
+    grid-template-columns: 1fr 1fr 1.45fr 1fr 1fr;
   }
   .probe-picker button {
-    width: 25%;
+    min-width: 0;
+    font-size: clamp(11px, 3.5vw, 14px);
   }
   #probe-view {
     grid-template-areas: "title" "models" "photo" "controls";
@@ -489,8 +490,8 @@
   }
 }
 @media (max-width: 365px) {
-  .probe-picker button {
-    font-size: 12px;
+  .probe-picker button img {
+    width: 41px;
   }
   .probe-models button strong {
     font-size: 16px;

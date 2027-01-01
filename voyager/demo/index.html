@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Explore selected real Voyager examples: inspect twelve CLIP layer scores, five expert routes, and local ID-match maps. Four precomputed model traces."
+      content="Explore selected real Voyager examples: inspect twelve CLIP layer scores, five expert routes, and local ID-match maps. Five precomputed model traces."
     />
     <title>Voyager | Explore the layer evidence</title>
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="demo.css?v=plots-1" />
+    <link rel="stylesheet" href="demo.css?v=puffins-1" />
     <link rel="stylesheet" href="../space-theme.css" />
-    <script src="demo.js?v=plots-1" defer></script>
+    <script src="demo.js?v=puffins-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#analysis">Skip to analysis</a>
@@ -33,6 +33,7 @@
           <button type="button" data-example="id-rescue" aria-pressed="false">Chair</button>
           <button type="button" data-example="texture-win" aria-pressed="false">Honeycomb</button>
           <button type="button" data-example="bird-win" aria-pressed="false">Bird</button>
+          <button type="button" data-example="puffin-win" aria-pressed="false">Puffins</button>
         </fieldset>
         <p class="small selection-note">
           Each example shows a last-layer error that Voyager corrects. <a href="../#results">See overall results.</a>
@@ -216,7 +217,7 @@
               </p>
               <p>
                 <strong>Selected examples.</strong> ID/OOD reference labels describe membership in the ImageNet-ID versus OOD benchmark datasets. OOD
-                datasets can contain familiar ImageNet objects. We chose four examples where Voyager corrects a mistake at fixed thresholds. Aggregate
+                datasets can contain familiar ImageNet objects. We chose five examples where Voyager corrects a mistake at fixed thresholds. Aggregate
                 performance is reported on the full benchmarks. Every published crop was rerun through the trained model.
               </p>
               <p>
