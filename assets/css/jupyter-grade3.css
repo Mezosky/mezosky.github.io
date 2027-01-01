@@ -210,6 +210,13 @@ body > #header .header-bar {
   transition: 200ms ease;
 }
 
+.dropdown-menu .divider {
+  height: 1px;
+  margin: 0px 0px;
+  overflow: hidden;
+  background-color: rgba(180, 180, 180, 0.3);
+}
+
 .dropdown-menu > .disabled > a,
 .dropdown-menu > .disabled > a:hover,
 .dropdown-menu > .disabled > a:focus {
@@ -468,6 +475,36 @@ a {
   text-rendering: geometricPrecision;
   -webkit-font-smoothing: subpixel-antialiased;
   font-weight: 400;
+}
+
+div.cell {
+  padding: 0px;
+  background: #ededed;
+  background-color: #ededed;
+  border: medium solid #ffffff;
+  border-radius: 4px;
+  top: 0;
+}
+
+div.cell.selected {
+  background: #ededed;
+  background-color: #ededed;
+  border: medium solid #ffffff;
+  padding: 0px;
+  border-radius: 5px;
+}
+
+div.cell.selected:before,
+div.cell.selected:before {
+  background: #ededed !important;
+  border: none;
+  border-radius: 3px;
+  position: absolute;
+  display: block;
+  top: 0px;
+  left: 0px;
+  width: 0px;
+  height: 100%;
 }
 
 pre,

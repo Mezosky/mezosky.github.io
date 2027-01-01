@@ -148,6 +148,11 @@ dd,
 .topbar > a:last-child {
   font-size: 13px;
   text-decoration: none;
+  color: var(--flight);
+  padding-block: 10px;
+}
+.topbar > a:last-child:hover {
+  text-decoration: underline;
 }
 .workspace {
   display: grid;
@@ -440,20 +445,97 @@ select {
 #sum-check {
   margin-top: 12px;
 }
+.map-comparison {
+  width: min(100%, 300px);
+  margin-inline: auto;
+}
+.comparison-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.comparison-labels span:last-child {
+  color: var(--accent);
+}
 .crop-frame {
   position: relative;
   background: #eef2f6;
   border-radius: 6px;
   overflow: hidden;
-  width: min(100%, 300px);
-  margin-inline: auto;
   aspect-ratio: 1;
 }
-canvas {
+.crop-frame img,
+.crop-frame canvas,
+#patch-split {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+}
+.crop-frame canvas {
+  clip-path: inset(0 0 0 var(--split));
+}
+#patch-split {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  margin: 0;
+}
+#patch-split::-moz-range-track {
+  background: none;
+}
+#patch-split::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+#patch-split::-moz-range-thumb {
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.split-handle {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.split-handle::before {
+  content: "";
+  position: absolute;
+  left: var(--split);
+  width: 2px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: white;
+  box-shadow: 0 0 5px #0e1a3180;
+}
+.split-handle svg {
+  position: absolute;
+  top: 50%;
+  left: clamp(19px, var(--split), 100% - 19px);
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  padding: 5px;
+  border-radius: 50%;
+  color: var(--space);
+  background: white;
+  box-shadow: 0 1px 6px #0e1a3166;
+}
+#patch-split:focus-visible + .split-handle svg {
+  outline: 3px solid var(--space);
+  box-shadow: 0 0 0 5px var(--flight);
+}
+#patch-split:hover + .split-handle svg {
+  background: var(--flight);
 }
 .overlay-control {
   display: flex;
@@ -684,7 +766,7 @@ td:first-child {
   .patch-panel > .panel-heading {
     grid-column: 1/-1;
   }
-  .crop-frame {
+  .map-comparison {
     grid-row: 2/7;
     grid-column: 1;
     width: 230px;
@@ -916,7 +998,7 @@ td:first-child {
   .patch-panel h2 {
     font-size: 16px;
   }
-  .crop-frame {
+  .map-comparison {
     width: min(100%, 300px);
     margin-top: 12px;
   }

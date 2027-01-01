@@ -1,0 +1,333 @@
+/* Both panels keep the same axis, including on touch screens. */
+.evidence-layout [hidden] {
+  display: none;
+}
+@media (min-width: 1001px) {
+  .evidence-field .evidence-layout,
+  .evidence-field .scope {
+    grid-template-columns: minmax(232px, 0.56fr) minmax(0, 1.44fr);
+    column-gap: clamp(38px, 4.6vw, 70px);
+  }
+  .evidence-field .evidence-index {
+    gap: 0;
+  }
+  .evidence-field .evidence-index button {
+    padding-block: 16px;
+  }
+  .evidence-field .evidence-index button span {
+    margin-top: 4px;
+  }
+}
+.route-help {
+  color: #455672;
+  padding-top: 24px;
+  border-top: 1px solid var(--paper-line);
+  font-size: clamp(15px, 1.14vw, 17px);
+}
+.route-help h3 {
+  font-size: 21px;
+  color: var(--ink);
+}
+.route-help p {
+  margin: 12px 0 0;
+}
+.route-help a {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--teal);
+  font-weight: 600;
+}
+#route-map {
+  min-width: 0;
+  --line: #f19b48;
+  --row-title: clamp(100px, 8.5vw, 130px);
+  --size: clamp(15px, 1.28vw, 19px);
+  --height: clamp(36px, 3vw, 45px);
+}
+.route-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.route-head h3 {
+  font-size: clamp(21px, 1.85vw, 28px);
+  line-height: 1.15;
+}
+.route-head h3 span {
+  color: var(--teal);
+  display: inline-block;
+  margin-right: 12px;
+  font-size: 0.78em;
+}
+.route-scale {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  position: relative;
+  width: clamp(136px, 16vw, 220px);
+  background-repeat: no-repeat;
+  background-size: 100% 9px;
+  font-size: 13px;
+  color: #42516a;
+  padding-top: 12px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.route-scale span:nth-child(2) {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+#route-map table {
+  table-layout: fixed;
+  font-size: var(--size);
+  border-collapse: separate;
+  border-spacing: 2px;
+  margin-inline: -2px;
+  width: calc(100% + 4px);
+  line-height: 1.1;
+}
+#route-map thead {
+  background: none;
+}
+#route-map :is(th, td) {
+  padding: 0;
+  text-align: center;
+  border: 0;
+}
+#route-map th {
+  font-size: calc(var(--size) * 0.92);
+  color: #42516a;
+  font-weight: 500;
+}
+#route-map thead th {
+  height: 30px;
+}
+#route-map th:first-child {
+  width: var(--row-title);
+  text-align: left;
+}
+#route-map .current {
+  color: var(--teal);
+  font-weight: 700;
+}
+#route-map tr :is(th, td):nth-child(5),
+#route-map tr :is(th, td):nth-child(9) {
+  border-right: 3px solid transparent;
+}
+#route-map button {
+  width: 100%;
+  display: block;
+  position: relative;
+  height: var(--height);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+#route-map button.stable {
+  box-shadow: inset 0 0 0 3px var(--line);
+}
+#route-map button[aria-pressed="true"] {
+  outline: 2px solid #12233f;
+  outline-offset: 1px;
+  z-index: 1;
+  font-weight: 700;
+}
+#route-map button:focus-visible {
+  z-index: 2;
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+#route-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ink);
+  margin: 22px 0 26px;
+  gap: 8px;
+  border-block: 1px solid var(--paper-line);
+  padding-block: 14px;
+}
+#route-detail strong {
+  font-size: clamp(17px, 1.56vw, 22px);
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+#route-detail dl {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1.2fr;
+  margin: 0;
+  gap: 8px;
+  width: 58%;
+  text-align: right;
+  line-height: 1.25;
+}
+#route-detail dt {
+  color: #455672;
+  font-size: 14px;
+}
+#route-detail dd {
+  margin: 3px 0 0;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(21px, 1.84vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+#route-map figcaption {
+  margin-top: 16px;
+  color: #455672;
+  font-size: clamp(14px, 1.16vw, 17px);
+}
+#route-map figcaption span {
+  display: block;
+}
+#route-stability {
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+#route-stability::before {
+  content: "";
+  display: inline-block;
+  vertical-align: -0.09em;
+  width: 0.8em;
+  height: 0.8em;
+  border: 2px solid var(--line);
+  margin-right: 0.5em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #route-map .plotted button {
+    animation: route-arrive 0.38s ease-out var(--lag) backwards;
+  }
+  @keyframes route-arrive {
+    from {
+      opacity: 0.38;
+      transform: translateY(3px);
+    }
+  }
+}
+@media (max-width: 1000px) {
+  .evidence-field .evidence-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .figure-guide {
+    display: contents;
+  }
+  .route-help {
+    order: 3;
+    padding-top: 18px;
+  }
+  #route-map {
+    --size: clamp(14px, 2.35vw, 18px);
+    --height: clamp(34px, 5vw, 42px);
+  }
+}
+@media (max-width: 700px) {
+  #route-map {
+    --row-title: 55px;
+    --size: clamp(12px, 3.55vw, 16px);
+  }
+  #route-map tbody th:first-child {
+    font-size: 0;
+  }
+  #route-map tbody th:first-child::after {
+    content: attr(data-short);
+    font-size: clamp(12px, 3.15vw, 15px);
+  }
+  #route-map table {
+    border-spacing: 1px;
+    margin-inline: -1px;
+    width: calc(100% + 2px);
+  }
+  #route-map tr :is(th, td):nth-child(5),
+  #route-map tr :is(th, td):nth-child(9) {
+    border: none;
+  }
+  #route-map button.stable {
+    box-shadow: inset 0 0 0 2px var(--line);
+  }
+  #route-map button[aria-pressed="true"] {
+    outline-offset: 0;
+  }
+  #route-detail {
+    display: block;
+    margin-block: 16px 22px;
+    padding-block: 10px 12px;
+    line-height: 1.15;
+  }
+  #route-detail dl {
+    width: 100%;
+    margin-top: 10px;
+    text-align: left;
+  }
+  #route-detail dl div:nth-child(2) {
+    text-align: center;
+  }
+  #route-detail dl div:last-child {
+    text-align: right;
+  }
+  #route-detail dd {
+    font-size: clamp(18px, 5.3vw, 22px);
+    margin-top: 1px;
+  }
+  #route-detail dt {
+    font-size: 13px;
+  }
+  .route-head h3 {
+    font-size: clamp(17px, 4.6vw, 21px);
+  }
+  .route-head h3 span {
+    margin-right: 6px;
+  }
+  .route-head {
+    gap: 6px;
+  }
+  .route-scale {
+    flex: none;
+    width: clamp(92px, 28vw, 125px);
+    font-size: 11px;
+    padding-top: 10px;
+    background-size: 100% 7px;
+  }
+}
+@media (max-width: 450px) {
+  #route-map {
+    --row-title: 43px;
+    --size: clamp(11px, 3.28vw, 14px);
+  }
+  #route-map tbody th:first-child::after {
+    font-size: 11px;
+  }
+  #route-map thead th {
+    height: 24px;
+    font-size: 12px;
+  }
+  #route-map table {
+    letter-spacing: -0.025em;
+  }
+}
+@media (max-width: 360px) {
+  #route-map {
+    --row-title: 38px;
+    margin-inline: -9px;
+  }
+  #route-map button {
+    letter-spacing: -0.05em;
+  }
+  .route-head h3 {
+    font-size: 16px;
+  }
+  .route-scale {
+    width: 89px;
+  }
+}
+
+.route-help a.route-try {
+  display: inline;
+  margin: 0;
+}
